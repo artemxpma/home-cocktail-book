@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T22:01:05.730Z",
+  "updatedAt": "2026-12-11T23:29:04.191Z",
   "items": [
     {
       "id": "absolut",
@@ -208,7 +208,7 @@
     {
       "id": "orange",
       "name": "Orange / Orange Juice",
-      "available": false,
+      "available": true,
       "confirmed": true,
       "quantity": null
     },
