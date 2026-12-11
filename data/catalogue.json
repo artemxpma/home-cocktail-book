@@ -887,7 +887,8 @@
         "Double-strain into a chilled coupe."
       ],
       "notes": "Honey syrup is 2:1 or 1:1 honey to warm water; use 1:1 for this spec.",
-      "image": null
+      "image": null,
+      "description": "A Prohibition-era gin sour. Honey and lemon were said to tame the rough bathtub gin of the 1920s, and the name was period slang for “the very best”."
     },
     {
       "id": "margarita",
@@ -931,7 +932,8 @@
         "Double-strain into the coupe, or over fresh ice in a rocks glass."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "Mexico's most famous cocktail, with several competing origin stories from the 1930s–40s. Structurally it's a tequila daisy — and margarita is Spanish for daisy."
     },
     {
       "id": "daiquiri",
@@ -970,7 +972,8 @@
         "Double-strain into a chilled coupe."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "Named after a mining town near Santiago de Cuba, where American engineers mixed local rum, lime and sugar around 1900. Later a Hemingway favourite at Havana's El Floridita."
     },
     {
       "id": "sidecar",
@@ -1009,7 +1012,8 @@
         "Double-strain into a chilled coupe."
       ],
       "notes": "A sugared half-rim is traditional but optional.",
-      "image": null
+      "image": null,
+      "description": "Born around the end of the First World War in Paris or London. Cognac, orange liqueur and lemon became the template for a whole family of sours."
     },
     {
       "id": "whiskey_sour",
@@ -1059,7 +1063,8 @@
         "Strain into a rocks glass over fresh ice."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "Already in Jerry Thomas's 1862 bar guide, the Whiskey Sour descends from sailors' rations of spirit and citrus. Egg white is optional and gives a silky foam."
     },
     {
       "id": "gin_sour",
@@ -1104,7 +1109,8 @@
         "Strain into a rocks glass over fresh ice."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "The gin member of the sour family — spirit, citrus and sugar — one of the oldest templates in mixed drinks and the backbone of countless classics."
     },
     {
       "id": "casino",
@@ -1148,7 +1154,8 @@
         "Double-strain into a chilled coupe."
       ],
       "notes": "Traditionally made with Old Tom gin; London dry works with a touch more maraschino.",
-      "image": null
+      "image": null,
+      "description": "Recorded in Hugo Ensslin's 1916 Recipes for Mixed Drinks. A close cousin of the Aviation without the violet liqueur: gin, maraschino, lemon and orange bitters."
     },
     {
       "id": "old_fashioned",
@@ -1193,7 +1200,8 @@
         "Express the orange peel over the drink and drop it in."
       ],
       "notes": "Demerara syrup is better here than plain simple syrup.",
-      "image": null
+      "image": null,
+      "description": "The original definition of a “cocktail”: spirit, sugar, water and bitters. By the late 1800s drinkers asked for their whiskey cocktail the old-fashioned way, and the name stuck."
     },
     {
       "id": "fancy_free",
@@ -1237,7 +1245,8 @@
         "Strain into a chilled coupe."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "A little-known mid-century relative of the Old Fashioned, stirred up with maraschino and two kinds of bitters for a rounder, cherry-tinged finish."
     },
     {
       "id": "between_the_sheets",
@@ -1281,7 +1290,8 @@
         "Double-strain into a chilled coupe."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "A 1920s–30s riff on the Sidecar, usually credited to Harry MacElhone's bar in Paris, with rum splitting the base with cognac."
     },
     {
       "id": "amaretto_sour",
@@ -1331,7 +1341,8 @@
         "Strain into a rocks glass over fresh ice."
       ],
       "notes": "Variation (Morgenthaler): 45 ml amaretto + 22.5 ml cask-strength bourbon or rye, same lemon and syrup.",
-      "image": null
+      "image": null,
+      "description": "A 1970s favourite from the years when amaretto boomed in America. Long dismissed as too sweet, it was rescued by modern bartenders with fresh lemon and egg white."
     },
     {
       "id": "sazerac",
@@ -1376,7 +1387,8 @@
         "Express the lemon peel over the top and discard."
       ],
       "notes": "Adapted: Angostura replaces Peychaud's. Demerara syrup is better here than plain simple syrup.",
-      "image": null
+      "image": null,
+      "description": "New Orleans' signature drink, dating from the mid-1800s. First made with cognac, it switched to rye when phylloxera wiped out French vineyards; the absinthe rinse is essential."
     },
     {
       "id": "french_gimlet",
@@ -1415,7 +1427,8 @@
         "Double-strain into a chilled coupe."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "A modern twist on the Gimlet — the British navy's gin-and-lime — softened with elderflower liqueur."
     },
     {
       "id": "mai_tai",
@@ -1469,7 +1482,8 @@
         "Garnish with a mint sprig and the spent lime shell."
       ],
       "notes": "Cointreau version: Cointreau stands in for orange curaçao.",
-      "image": null
+      "image": null,
+      "description": "Trader Vic Bergeron's 1944 creation in Oakland; legend says a Tahitian guest called it “maita'i” — “good”. The cornerstone of tiki, served long over crushed ice."
     },
     {
       "id": "negroni",
@@ -1508,7 +1522,8 @@
         "Garnish with an orange peel."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "Florence, around 1919: Count Camillo Negroni asked for his Americano to be strengthened with gin instead of soda. Equal parts, endlessly copied."
     },
     {
       "id": "martini",
@@ -1552,7 +1567,8 @@
         "Garnish with a lemon twist or an olive."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "Grew out of the sweeter Martinez in the late 1800s and became steadily drier through the 20th century. The definitive stirred gin cocktail."
     },
     {
       "id": "manhattan",
@@ -1591,7 +1607,8 @@
         "Strain into a chilled coupe."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "Created in New York in the 1870s–80s. Whiskey, sweet vermouth and bitters — the template for a huge family of stirred drinks."
     },
     {
       "id": "martinez",
@@ -1635,7 +1652,8 @@
         "Strain into a chilled coupe."
       ],
       "notes": "Old Tom gin is traditional; London dry makes it drier. Orange bitters instead of Angostura is a common variation.",
-      "image": null
+      "image": null,
+      "description": "Usually called the Martini's ancestor, printed in the 1880s. Richer and sweeter than its descendant, with Old Tom gin, sweet vermouth and maraschino."
     },
     {
       "id": "toronto",
@@ -1679,7 +1697,8 @@
         "Strain into a chilled coupe."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "First recorded in 1922 as a Fernet cocktail popular in Toronto. Rye whiskey with a bracing dose of bitter, minty Fernet."
     },
     {
       "id": "americano",
@@ -1719,7 +1738,8 @@
         "Garnish with an orange slice."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "Born in Milan in the 1860s as the Milano-Torino — Campari from Milan, vermouth from Turin — lengthened with soda. The name is said to come from American visitors who loved it."
     },
     {
       "id": "french_75",
@@ -1764,7 +1784,8 @@
         "Garnish with a lemon twist."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "A First World War-era drink named after the French 75 mm field gun, for its kick. Gin sour topped with sparkling wine."
     },
     {
       "id": "gin_and_tonic",
@@ -1798,7 +1819,8 @@
         "Stir once and garnish."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "Born in British colonial India, where quinine-laced tonic fought malaria and gin made it palatable. Now the world's favourite highball."
     },
     {
       "id": "tom_collins",
@@ -1847,7 +1869,8 @@
         "Top with soda water and garnish."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "Printed in Jerry Thomas's 1876 guide: a gin sour lengthened with soda in a tall glass, which gave its name to the Collins glass."
     },
     {
       "id": "moscow_mule",
@@ -1891,7 +1914,8 @@
         "Top with ginger beer and stir gently."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "Created in Los Angeles in 1941 to sell two products nobody wanted — vodka and ginger beer. The copper mug was part of the marketing."
     },
     {
       "id": "dark_n_stormy",
@@ -1930,7 +1954,8 @@
         "Garnish with a lime wedge."
       ],
       "notes": "Traditionally a dark rum; the aged rum makes a lighter version.",
-      "image": null
+      "image": null,
+      "description": "Bermuda's national drink: dark rum floated on spicy ginger beer, said to look like a storm cloud."
     },
     {
       "id": "tequila_sunrise",
@@ -1974,7 +1999,8 @@
         "Garnish; do not stir."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "The modern version comes from a Sausalito bar in the early 1970s and spread worldwide after the Rolling Stones adopted it on tour. Grenadine sinks to form the sunrise."
     },
     {
       "id": "garibaldi",
@@ -2008,7 +2034,8 @@
         "Garnish."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "Named after Giuseppe Garibaldi, hero of Italian unification: Campari from the north meets oranges from the south."
     },
     {
       "id": "campari_soda",
@@ -2042,7 +2069,8 @@
         "Garnish."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "A Milanese aperitivo so popular that since 1932 it has also been sold pre-mixed in a bottle designed by futurist artist Fortunato Depero."
     },
     {
       "id": "screwdriver",
@@ -2075,7 +2103,8 @@
         "Top with orange juice and stir."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "A mid-20th-century classic; legend says oil workers stirred vodka into their orange juice with a screwdriver."
     },
     {
       "id": "cuba_libre",
@@ -2114,7 +2143,8 @@
         "Top with cola, stir gently and garnish."
       ],
       "notes": "Aged rum makes a richer version.",
-      "image": null
+      "image": null,
+      "description": "Havana, around 1900: rum, newly arrived American cola and lime, toasted as “¡Por Cuba libre!” — free Cuba."
     },
     {
       "id": "elderflower_collins",
@@ -2158,7 +2188,8 @@
         "Top with soda water."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "The Collins template with elderflower liqueur sharing the sweetening — a bright, floral long drink."
     },
     {
       "id": "gin_gin_highball",
@@ -2202,7 +2233,8 @@
         "Top with ginger ale and stir gently."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "A long gin-and-ginger drink in the spirit of the Gin-Gin Mule, the 2000s New York modern classic."
     },
     {
       "id": "st_germain_spritz",
@@ -2246,7 +2278,8 @@
         "Stir gently and garnish."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "A close cousin of the Hugo spritz from South Tyrol: elderflower, sparkling wine, soda and mint."
     },
     {
       "id": "strawberry_vodka_cooler",
@@ -2295,7 +2328,8 @@
         "Garnish."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "A house long drink — vodka and strawberry liqueur lifted with lime and soda, made for summer."
     },
     {
       "id": "godfather",
@@ -2323,7 +2357,8 @@
         "Strain over a large cube in a rocks glass."
       ],
       "notes": "Laphroaig makes a very smoky Godfather — reduce to 35 ml and add 10 ml more amaretto if it's too much.",
-      "image": null
+      "image": null,
+      "description": "A 1970s product of the amaretto craze, named after the 1972 film. Two ingredients: Scotch and almond liqueur."
     },
     {
       "id": "french_connection",
@@ -2351,7 +2386,8 @@
         "Strain over a large cube in a rocks glass."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "The Godfather's sibling, with cognac in place of Scotch, named after the 1971 film."
     },
     {
       "id": "jungle_bird",
@@ -2400,7 +2436,8 @@
         "Garnish."
       ],
       "notes": "Originally made with blackstrap rum. Demerara syrup is better here than plain simple syrup.",
-      "image": null
+      "image": null,
+      "description": "Created in 1978 at the Aviary bar of the Kuala Lumpur Hilton. Forgotten for decades, it was revived by the craft-cocktail movement as a bitter tiki classic."
     },
     {
       "id": "penicillin",
@@ -2445,7 +2482,8 @@
         "Float the Islay scotch on top."
       ],
       "notes": "Adapted: Irish whiskey base and plain honey syrup instead of honey-ginger. Add fresh ginger if you have it.",
-      "image": null
+      "image": null,
+      "description": "Created by Sam Ross at Milk & Honey in New York in 2005 and quickly a modern classic: whisky, lemon, honey and ginger with a smoky Islay float."
     },
     {
       "id": "improved_whiskey_cocktail",
@@ -2494,7 +2532,8 @@
         "Garnish with a lemon twist."
       ],
       "notes": "Demerara syrup is better here than plain simple syrup.",
-      "image": null
+      "image": null,
+      "description": "In the 1870s, “improving” a basic cocktail meant adding a touch of maraschino and absinthe. This is the whiskey version, a forerunner of the Sazerac style."
     },
     {
       "id": "irish_whiskey_highball",
@@ -2528,7 +2567,8 @@
         "Stir once and garnish."
       ],
       "notes": "Soda water makes a drier version.",
-      "image": null
+      "image": null,
+      "description": "A simple highball that shows off the smooth, light character of Irish whiskey."
     },
     {
       "id": "elder_fashioned",
@@ -2567,7 +2607,8 @@
         "Garnish with an orange twist."
       ],
       "notes": "The St-Germain gin version.",
-      "image": null
+      "image": null,
+      "description": "The Old Fashioned template sweetened with elderflower liqueur instead of sugar — floral, light and very easy to drink."
     },
     {
       "id": "revolver",
@@ -2606,7 +2647,8 @@
         "Strain into a chilled coupe."
       ],
       "notes": "Rye adaptation: rye in place of the original high-rye bourbon.",
-      "image": null
+      "image": null,
+      "description": "Created by Jon Santer in San Francisco in the mid-2000s. Whiskey, coffee liqueur and orange bitters, finished with a flamed orange peel."
     },
     {
       "id": "west_indian",
@@ -2645,7 +2687,8 @@
         "Add ice and stir until well chilled."
       ],
       "notes": "Built and stirred in the glass, Savoy-style. Originally made with a sugar cube muddled with the bitters; 5 ml syrup replaces it. 5 ml = 1 teaspoon.",
-      "image": null
+      "image": null,
+      "description": "An old recipe recorded in the Savoy era: essentially a gin Old Fashioned with a squeeze of lemon, built and stirred in the glass."
     },
     {
       "id": "japanese_cocktail",
@@ -2684,7 +2727,8 @@
         "Strain into a chilled coupe."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "One of the cocktails in Jerry Thomas's 1862 guide, probably named in honour of the first Japanese delegation to visit the United States in 1860. Nothing Japanese inside — just cognac, orgeat and bitters."
     },
     {
       "id": "hanky_panky",
@@ -2723,7 +2767,8 @@
         "Strain into a chilled coupe."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "Created by Ada Coleman, head bartender at the Savoy's American Bar in the early 1900s, for the actor Sir Charles Hawtrey. Fernet gives the sweet Martini a bitter edge."
     },
     {
       "id": "tuxedo",
@@ -2777,7 +2822,8 @@
         "Strain into a chilled coupe."
       ],
       "notes": "This is the Tuxedo No. 2.",
-      "image": null
+      "image": null,
+      "description": "Named after the Tuxedo Club in upstate New York around the 1880s–90s. A dry Martini dressed up with maraschino, absinthe and orange bitters."
     },
     {
       "id": "espresso_martini",
@@ -2822,7 +2868,8 @@
         "Garnish with three coffee beans."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "Created by Dick Bradsell in London in the 1980s for a guest who wanted a drink to wake her up and keep her going. Now a modern classic."
     },
     {
       "id": "black_russian",
@@ -2850,7 +2897,8 @@
         "Stir briefly."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "Created in 1949 by Gustave Tops at the Hotel Metropole in Brussels for the American ambassador to Luxembourg. Vodka and coffee liqueur, nothing else."
     },
     {
       "id": "white_russian",
@@ -2883,7 +2931,8 @@
         "Float lightly whipped cream on top."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "The Black Russian softened with cream, popular since the 1960s and made a cult drink by The Big Lebowski in 1998."
     },
     {
       "id": "mudslide",
@@ -2921,7 +2970,8 @@
         "Strain over fresh ice."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "Born in the Cayman Islands in the 1970s as a boozy take on a coffee milkshake."
     },
     {
       "id": "b_52",
@@ -2955,7 +3005,8 @@
         "Layer orange liqueur on top."
       ],
       "notes": "Grand Marnier is traditional; Cointreau layers less cleanly, so pour very slowly.",
-      "image": null
+      "image": null,
+      "description": "A 1970s layered shot, generally credited to Canada and named after the bomber — or the band. Three neat layers of coffee, cream and orange."
     },
     {
       "id": "irish_coffee",
@@ -3002,7 +3053,8 @@
         "Float the lightly whipped cream over the back of a spoon."
       ],
       "notes": "Demerara syrup is better here than plain simple syrup.",
-      "image": null
+      "image": null,
+      "description": "Created by chef Joe Sheridan at Foynes airbase in Ireland in the 1940s for chilled transatlantic passengers, and brought to San Francisco's Buena Vista Cafe in 1952."
     },
     {
       "id": "baby_guinness",
@@ -3030,7 +3082,8 @@
         "Gently float Irish cream on top over the back of a bar spoon."
       ],
       "notes": "",
-      "image": null
+      "image": null,
+      "description": "An Irish pub shot made to look like a tiny pint of stout: dark coffee liqueur with a cream “head”."
     },
     {
       "id": "brandy_plush",
@@ -3082,7 +3135,8 @@
         "Grate fresh nutmeg over the top."
       ],
       "notes": "Traditionally served in a Nick & Nora or a coupe. Demerara syrup is better here than plain simple syrup.",
-      "image": null
+      "image": null,
+      "description": "A creamy after-dinner drink in the Brandy Alexander family, with coffee liqueur and a dash of bitters, finished with fresh nutmeg."
     },
     {
       "id": "coffee_negroni",
@@ -3126,7 +3180,8 @@
         "Garnish with an orange peel."
       ],
       "notes": "Some versions infuse the Campari with coffee beans instead of using coffee liqueur.",
-      "image": null
+      "image": null,
+      "description": "A modern twist on the Negroni that pairs Campari's bitterness with coffee — rich, dark and perfect after dinner."
     },
     {
       "id": "japanese_coffee_cocktail",
@@ -3170,7 +3225,8 @@
         "Strain into a chilled coupe."
       ],
       "notes": "House build: the Japanese Cocktail (cognac, orgeat, bitters) with coffee liqueur.",
-      "image": null
+      "image": null,
+      "description": "A house variation on Jerry Thomas's Japanese Cocktail: cognac, orgeat and bitters with coffee liqueur for a dessert-friendly finish."
     }
   ]
 }

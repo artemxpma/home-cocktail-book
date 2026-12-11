@@ -47,6 +47,10 @@ test("every inventory item is used by a recipe (mint, saline and egg kept on pur
   for (const id of ["mint", "saline", "egg"]) assert.ok(catalogue.stockItems.some((s) => s.provides === id), id);
 });
 
+test("every cocktail has a short description", () => {
+  for (const c of catalogue.cocktails) assert.ok(typeof c.description === "string" && c.description.length > 40, c.id);
+});
+
 test("every recipe uses ml or a named small measure, and generic ingredients only", () => {
   const brands = /beefeater|monkey|absolut|russian standard|planteray|havana|olmeca|jameson|bulleit|laphroaig|hennessy|disaronno|kahl|baileys|xuxu/i;
   for (const c of catalogue.cocktails) {

@@ -81,7 +81,11 @@ await step("recipe dialog opens with ml, method, glass and bottle notes", async 
   await page.click('a[href="#/cocktail/negroni"]');
   await page.waitForSelector("#recipeDialog[open] .spec");
   const text = await page.locator("#recipeDialog").textContent();
-  for (const s of ["30 ml", "Gin", "Campari", "Sweet Vermouth", "Method", "Rocks glass", "Beefeater"]) assert.ok(text.includes(s), s);
+  for (const s of ["30 ml", "Gin", "Campari", "Sweet Vermouth", "Method", "Rocks glass", "Beefeater", "Count Camillo Negroni"]) assert.ok(text.includes(s), s);
+  // garnish is part of the ingredients table; no separate Garnish block
+  assert.equal(await page.locator("#recipeDialog .spec tr.is-garnish").count(), 1);
+  assert.match(await page.locator("#recipeDialog .spec tr.is-garnish").textContent(), /Orange peel.*garnish/);
+  assert.ok(!(await page.locator("#recipeDialog .recipe-side").textContent()).includes("Garnish"));
   await page.screenshot({ path: `${OUT}/02-recipe-desktop.png` });
   await page.keyboard.press("Escape");
   await page.waitForFunction(() => !document.querySelector("#recipeDialog").open && !location.hash.includes("cocktail"));

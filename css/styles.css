@@ -234,6 +234,8 @@ dialog::backdrop { background: rgba(5, 9, 7, 0.72); backdrop-filter: blur(3px); 
 .recipe-visual .photo-large { border-radius: var(--radius-sm); }
 .recipe-title .display { font-size: clamp(34px, 4.6vw, 48px); }
 .recipe-meta { margin: 10px 0 14px; color: var(--text-2); font-size: 13.5px; }
+.recipe-desc { margin: 22px 0 0; max-width: 68ch; font: italic 500 18px/1.5 var(--serif); color: var(--text-2); }
+.spec tr.is-garnish .ing a { color: var(--text-2); }
 .banner { margin: 20px 0 0; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13.5px; color: var(--text-2); }
 .banner-pending { border: 1px dashed rgba(141,151,143,.5); }
 .recipe-body { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-areas: "ing side" "method side"; gap: 26px 40px; margin-top: 26px; }
@@ -255,9 +257,6 @@ dialog::backdrop { background: rgba(5, 9, 7, 0.72); backdrop-filter: blur(3px); 
 .method { margin: 0; padding-left: 20px; color: var(--text-2); }
 .method li { padding: 3px 0 3px 4px; }
 .method li::marker { color: var(--brass); font-family: var(--serif); font-weight: 600; }
-.garnish { list-style: none; margin: 0; padding: 0; font-size: 14px; }
-.garnish li { padding: 2px 0; }
-.garnish li.out { color: var(--text-2); }
 .notes { font-style: italic; font-family: var(--serif); font-size: 16px !important; line-height: 1.45; }
 
 /* ---------------------------------------------------------------- inventory */

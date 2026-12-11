@@ -239,8 +239,8 @@ function refreshRecipe() {
   if (!c) return;
   const r = store.results.get(c.id);
   const dlg = $("#recipeDialog");
-  const lines = c.ingredients.filter((l) => l.role !== "garnish");
-  const garnish = c.ingredients.filter((l) => l.role === "garnish");
+  // Garnishes are listed with the ingredients, after the liquids.
+  const lines = [...c.ingredients.filter((l) => l.role !== "garnish"), ...c.ingredients.filter((l) => l.role === "garnish")];
   const meta = [store.catalogue.glasses[c.glass], c.technique, c.ice && `Ice: ${c.ice}`].filter(Boolean).map(h).join(" <span class=\"sep\">·</span> ");
 
   dlg.innerHTML = `
@@ -255,15 +255,16 @@ function refreshRecipe() {
         <div class="recipe-status">${statusChip(c, r, { long: true })}</div>
       </div>
     </header>
+    ${c.description ? `<p class="recipe-desc">${h(c.description)}</p>` : ""}
     ${c.status === "pending" ? `<p class="banner banner-pending"><strong>Recipe to confirm.</strong> This cocktail is on the agreed list, but its recipe hasn't been recorded. Add it to <code>data/catalogue.json</code> to include it in availability.</p>` : ""}
     ${c.status !== "pending" ? `
     <div class="recipe-body">
       <section class="recipe-block">
         <h3>Ingredients</h3>
         <table class="spec"><tbody>
-          ${lines.map((l) => `<tr class="${store.available.has(l.ingredient) ? "in" : "out"}">
-            <td class="amt">${h(formatAmount(l))}</td>
-            <td class="ing"><a class="ing-link" href="#/ingredient/${h(l.ingredient)}">${h(l.label || ingRecipeName(l.ingredient))}</a>${l.role === "optional" ? ` <span class="tag-opt">optional</span>` : ""}</td>
+          ${lines.map((l) => `<tr class="${store.available.has(l.ingredient) ? "in" : "out"}${l.role === "garnish" ? " is-garnish" : ""}">
+            <td class="amt">${l.role === "garnish" ? "" : h(formatAmount(l))}</td>
+            <td class="ing"><a class="ing-link" href="#/ingredient/${h(l.ingredient)}">${h(l.label || ingRecipeName(l.ingredient))}</a>${l.role === "optional" ? ` <span class="tag-opt">optional</span>` : ""}${l.role === "garnish" ? ` <span class="tag-opt">garnish</span>` : ""}</td>
             <td class="stock">${bottleNote(l.ingredient)}</td></tr>`).join("")}
         </tbody></table>
       </section>
@@ -272,8 +273,6 @@ function refreshRecipe() {
         <ol class="method">${c.method.map((s) => `<li>${h(s)}</li>`).join("")}</ol>
       </section>
       <section class="recipe-block recipe-side">
-        <h3>Garnish</h3>
-        ${garnish.length ? `<ul class="garnish">${garnish.map((l) => `<li class="${store.available.has(l.ingredient) ? "in" : "out"}"><a class="ing-link" href="#/ingredient/${h(l.ingredient)}">${h(l.label || ingRecipeName(l.ingredient))}</a> ${store.available.has(l.ingredient) ? "" : `<span class="lack">— not in stock</span>`}</li>`).join("")}</ul>` : `<p class="muted">None</p>`}
         <h3>Glassware</h3>
         <p>${h(store.catalogue.glasses[c.glass] || "—")}</p>
         ${c.notes ? `<h3>Notes</h3><p class="notes">${h(c.notes)}</p>` : ""}
