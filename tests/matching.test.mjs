@@ -35,8 +35,8 @@ test("only the agreed glassware is used, and each one has a drawing", async () =
   for (const c of catalogue.cocktails) assert.ok(agreed.includes(c.glass), `${c.id}: ${c.glass}`);
 });
 
-test("four menu categories", () => {
-  assert.deepEqual(catalogue.categories, ["Classics", "Highballs", "Craft", "Desserts"]);
+test("three menu categories", () => {
+  assert.deepEqual(catalogue.categories, ["Spirit-Forward", "Highballs", "Desserts"]);
   for (const c of catalogue.cocktails) assert.ok(catalogue.categories.includes(c.category), c.id);
 });
 
