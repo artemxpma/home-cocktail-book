@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T21:30:41.095Z",
+  "updatedAt": "2026-12-11T21:31:25.717Z",
   "items": [
     {
       "id": "absolut",
@@ -236,8 +236,8 @@
     {
       "id": "simple_syrup",
       "name": "Simple Syrup",
-      "available": false,
-      "confirmed": false,
+      "available": true,
+      "confirmed": true,
       "quantity": null
     },
     {
