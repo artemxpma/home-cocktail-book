@@ -101,7 +101,7 @@ test("with everything in stock, every non-pending cocktail is available", () => 
   const results = evaluateAll(index, availFrom(new Set(catalogue.stockItems.map((s) => s.id))));
   const counts = { available: 0, missing: 0, pending: 0 };
   for (const r of results.values()) counts[r.status]++;
-  assert.deepEqual(counts, { available: 50, missing: 0, pending: 4 });
+  assert.deepEqual(counts, { available: 51, missing: 0, pending: 3 });
 });
 
 test("spirits-only bar → stirred drinks available, citrus drinks missing", () => {

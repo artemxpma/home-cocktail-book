@@ -262,6 +262,13 @@
       "quantity": null
     },
     {
+      "id": "sugar_cube",
+      "name": "Sugar Cubes",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
       "id": "tonic",
       "name": "Tonic Water",
       "available": false,

@@ -339,6 +339,16 @@
       ]
     },
     {
+      "id": "sugar_cube",
+      "name": "Sugar Cubes",
+      "recipeName": "Sugar cube",
+      "aliases": [
+        "Sugar cube",
+        "Sugar lump",
+        "Sugar"
+      ]
+    },
+    {
       "id": "tonic",
       "name": "Tonic Water",
       "recipeName": "Tonic Water",
@@ -791,6 +801,13 @@
       "section": "non_alcoholic",
       "category": "Syrups & sweeteners",
       "provides": "orgeat"
+    },
+    {
+      "id": "sugar_cube",
+      "name": "Sugar Cubes",
+      "section": "non_alcoholic",
+      "category": "Syrups & sweeteners",
+      "provides": "sugar_cube"
     },
     {
       "id": "tonic",
@@ -2598,13 +2615,40 @@
       "name": "West Indian",
       "category": "Whiskey & Spirit-Forward / Craft & Modern",
       "glass": "rocks",
-      "technique": "",
-      "ice": "",
-      "color": "#a07040",
-      "status": "pending",
-      "ingredients": [],
-      "method": [],
-      "notes": "Recipe to confirm — not in the agreed specification.",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#d9b878",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "4 dashes"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 5
+        },
+        {
+          "ingredient": "sugar_cube",
+          "role": "required",
+          "amount": "1 cube"
+        }
+      ],
+      "method": [
+        "Put the sugar cube in a rocks glass.",
+        "Add the bitters drop by drop onto the cube.",
+        "Muddle gently until the sugar dissolves.",
+        "Add the lemon juice and gin.",
+        "Add ice and stir until well chilled."
+      ],
+      "notes": "Built and stirred in the glass, Savoy-style. 5 ml lemon juice = 1 teaspoon.",
       "image": null
     },
     {

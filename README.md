@@ -91,7 +91,7 @@ data/inventory.json   shared availability (written by the app)
 
 ### Recipes that need your input
 
-- **To record** (`pending`): West Indian, Botanical White Sour, Velvet Room, Brandy Plush.
+- **To record** (`pending`): Botanical White Sour, Velvet Room, Brandy Plush.
 - **Drafts to confirm** (`draft`): Sazerac (adapted), Penicillin (adapted), Gin Gin Highball, Strawberry Vodka Cooler, Elder Fashioned, Coffee Negroni.
 
 To finish one, edit its entry in `data/catalogue.json`: fill in `ingredients`, `method`, `glass`, `technique`, then set `"status": "standard"`. Commit, and Pages redeploys.
