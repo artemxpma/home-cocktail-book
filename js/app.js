@@ -174,7 +174,7 @@ function updateMenu() {
   const list = $("#menuList");
   if (!list) return;
   const n = counts();
-  $("#menuSummary").innerHTML = `<span class="big">${n.available}</span> of ${n.available + n.missing} cocktails ready to make with what's on the shelf${n.pending ? ` · ${n.pending} recipes to confirm` : ""}`;
+  $("#menuSummary").innerHTML = `<span class="big">${n.available}</span> of ${n.available + n.missing} cocktails ready to make with what's on the shelf · <span class="made-star">★</span> ${store.madeCount} made${n.pending ? ` · ${n.pending} recipes to confirm` : ""}`;
   const { q, category } = ui.menu;
   const catOrder = new Map(store.catalogue.categories.map((c, i) => [c, i]));
   const matches = store.catalogue.cocktails.filter((c) =>
@@ -209,7 +209,7 @@ function card(c, note = "") {
     <div class="card-visual">${visual(c)}</div>
     <div class="card-body">
       <p class="card-cat">${h(c.category)}${note ? ` <span class="tag-opt">${h(note)}</span>` : ""}</p>
-      <h3 class="card-title">${h(c.name)}</h3>
+      <h3 class="card-title">${h(c.name)}${store.isMade(c.id) ? ` <span class="made-star" title="Made before" aria-label="Made before">★</span>` : ""}</h3>
       <p class="card-ings">${mains.map(h).join(" <span class=\"sep\">·</span> ")}</p>
       <div class="card-foot">${statusChip(c, r)}</div>
     </div></a>`;
@@ -252,7 +252,11 @@ function refreshRecipe() {
         <p class="eyebrow">${h(c.category)}</p>
         <h2 id="recipeTitle" class="display">${h(c.name)}</h2>
         <p class="recipe-meta">${meta}</p>
-        <div class="recipe-status">${statusChip(c, r, { long: true })}</div>
+        <div class="recipe-status">${statusChip(c, r, { long: true })}
+          <button type="button" class="made-toggle${store.isMade(c.id) ? " is-made" : ""}" id="madeToggle" aria-pressed="${store.isMade(c.id)}"
+            ${store.connected ? "" : `disabled title="Connect GitHub in Settings to mark cocktails as made"`}>
+            <span class="made-icon" aria-hidden="true">${store.isMade(c.id) ? "★" : "☆"}</span>${store.isMade(c.id) ? "Made it" : "Mark as made"}</button>
+        </div>
       </div>
     </header>
     ${c.description ? `<p class="recipe-desc">${h(c.description)}</p>` : ""}
@@ -279,6 +283,10 @@ function refreshRecipe() {
       </section>
     </div>` : ""}
   </article>`;
+  $("#madeToggle")?.addEventListener("click", () => {
+    const made = !store.isMade(c.id);
+    if (store.setMade(c.id, made)) toast(made ? `★ ${c.name} marked as made.` : `${c.name} unmarked.`);
+  });
 }
 
 // ------------------------------------------------------------------ INVENTORY

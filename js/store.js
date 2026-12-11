@@ -51,8 +51,9 @@ export class Store extends EventTarget {
     };
     this.detected = detected;
 
-    this.snapshot = { values: new Map(), extras: [], updatedAt: null, sha: null, source: "none", loadedAt: null };
-    this.changes = new Map(); // id -> {from, to}
+    this.snapshot = { values: new Map(), made: new Set(), extras: [], updatedAt: null, sha: null, source: "none", loadedAt: null };
+    this.changes = new Map(); // stock id -> {from, to}
+    this.madeChanges = new Map(); // cocktail id -> {from: bool, to: bool}  ("we've made this" stars)
     this.remoteMissing = false;
     this.conflict = null; // {items:[{id, mine, theirs}], remote}
     this.sync = { status: "loading", message: "", at: null };
@@ -74,7 +75,14 @@ export class Store extends EventTarget {
 
   get connected() { return this.auth.status === "connected"; }
   get hasToken() { return Boolean(this.#token); }
-  get dirtyCount() { return this.changes.size; }
+  get dirtyCount() { return this.changes.size + this.madeChanges.size; }
+
+  /** Has this cocktail been made before (the star)? */
+  isMade(id) {
+    const ch = this.madeChanges.get(id);
+    return ch ? ch.to : this.snapshot.made.has(id);
+  }
+  get madeCount() { return this.catalogue.cocktails.filter((c) => this.isMade(c.id)).length; }
 
   /** Effective value of a stock item (snapshot + local change). */
   value(id) {
@@ -118,10 +126,11 @@ export class Store extends EventTarget {
       }));
     }
     for (const s of this.catalogue.stockItems) if (!values.has(s.id)) values.set(s.id, blankValue());
-    return { values, extras, updatedAt: doc.updatedAt || null };
+    const made = new Set(Array.isArray(doc.made) ? doc.made.filter((x) => typeof x === "string") : []);
+    return { values, made, extras, updatedAt: doc.updatedAt || null };
   }
 
-  #buildDoc(values, updatedAt) {
+  #buildDoc(values, updatedAt, made = this.#effectiveMade()) {
     return {
       schemaVersion: SCHEMA_VERSION,
       updatedAt,
@@ -129,7 +138,14 @@ export class Store extends EventTarget {
         ...this.catalogue.stockItems.map((s) => ({ id: s.id, name: s.name, ...cleanValue(values.get(s.id)) })),
         ...this.snapshot.extras,
       ],
+      made: [...made].sort(),
     };
+  }
+
+  #effectiveMade() {
+    const made = new Set(this.snapshot.made);
+    for (const [id, ch] of this.madeChanges) { if (ch.to) made.add(id); else made.delete(id); }
+    return made;
   }
 
   #effectiveValues() {
@@ -140,16 +156,20 @@ export class Store extends EventTarget {
 
   // ------------------------------------------------------------ pending (unsaved) changes survive refresh
   #persistPending() {
-    if (!this.changes.size) { this.local.remove(KEYS.pending); return; }
+    if (!this.dirtyCount) { this.local.remove(KEYS.pending); return; }
     const changes = {};
     for (const [id, ch] of this.changes) changes[id] = ch;
-    this.local.set(KEYS.pending, JSON.stringify({ savedAt: new Date().toISOString(), changes }));
+    const made = {};
+    for (const [id, ch] of this.madeChanges) made[id] = ch;
+    this.local.set(KEYS.pending, JSON.stringify({ savedAt: new Date().toISOString(), changes, made }));
   }
   #restorePending() {
     const data = this.#readJSON(this.local.get(KEYS.pending));
-    if (!data?.changes) return;
-    for (const [id, ch] of Object.entries(data.changes)) {
+    for (const [id, ch] of Object.entries(data?.changes || {})) {
       if (this.index.stockById.has(id) && ch?.from && ch?.to) this.changes.set(id, { from: cleanValue(ch.from), to: cleanValue(ch.to) });
+    }
+    for (const [id, ch] of Object.entries(data?.made || {})) {
+      if (this.index.cocktailById.has(id) && typeof ch?.to === "boolean") this.madeChanges.set(id, { from: Boolean(ch.from), to: ch.to });
     }
   }
 
@@ -159,7 +179,12 @@ export class Store extends EventTarget {
    * - remote unchanged from my base → change kept
    * - remote changed to something else → conflict (never silently overwritten)
    */
-  #rebase(remoteValues) {
+  #rebase(remoteValues, remoteMade = new Set()) {
+    // Stars are yes/no: if the other device set the same value, drop mine; otherwise mine still applies.
+    for (const [id, ch] of this.madeChanges) {
+      if (remoteMade.has(id) === ch.to) this.madeChanges.delete(id);
+      else ch.from = remoteMade.has(id);
+    }
     const conflicts = [];
     for (const [id, ch] of this.changes) {
       const theirs = remoteValues.get(id) || blankValue();
@@ -200,7 +225,7 @@ export class Store extends EventTarget {
 
   #applyRemote(remote) {
     const parsed = this.#parseDoc(remote.doc);
-    const conflicts = this.#rebase(parsed.values);
+    const conflicts = this.#rebase(parsed.values, parsed.made);
     this.snapshot = { ...parsed, sha: remote.sha, source: remote.source, loadedAt: new Date() };
     this.remoteMissing = Boolean(remote.missing);
     return conflicts;
@@ -220,7 +245,7 @@ export class Store extends EventTarget {
       } else {
         this.conflict = null;
         this.#setSync(this.#idleStatus());
-        if (this.changes.size && this.connected) this.scheduleSave(200);
+        if (this.dirtyCount && this.connected) this.scheduleSave(200);
       }
       this.#recompute();
       this.#emit("load");
@@ -242,7 +267,7 @@ export class Store extends EventTarget {
   }
 
   #idleStatus() {
-    if (this.changes.size) return this.connected ? "pending" : "local";
+    if (this.dirtyCount) return this.connected ? "pending" : "local";
     if (this.remoteMissing) return "missing";
     return this.connected ? "synced" : "readonly";
   }
@@ -273,6 +298,7 @@ export class Store extends EventTarget {
 
   discardChanges() {
     this.changes.clear();
+    this.madeChanges.clear();
     this.conflict = null;
     this.#persistPending();
     this.#recompute();
@@ -286,14 +312,28 @@ export class Store extends EventTarget {
     this.#saveTimer = setTimeout(() => this.save(), delay);
   }
 
-  #commitMessage(sending) {
+  #commitMessage(sending, sendingMade = new Map()) {
     const parts = [...sending.keys()].map((id) => {
       const s = this.index.stockById.get(id);
       const to = sending.get(id).to;
       return `${s.name}: ${to.available ? "available" : "unavailable"}${to.quantity ? ` (${to.quantity})` : ""}`;
     });
+    for (const [id, ch] of sendingMade) parts.push(`${ch.to ? "★" : "☆"} ${this.index.cocktailById.get(id)?.name || id}`);
     const head = parts.slice(0, 3).join("; ");
     return `Inventory — ${head}${parts.length > 3 ? `; +${parts.length - 3} more` : ""}`;
+  }
+
+  /** Star / unstar a cocktail as "made". Only saved when GitHub is connected. */
+  setMade(id, made) {
+    if (!this.index.cocktailById.has(id) || !this.connected) return false;
+    const base = this.snapshot.made.has(id);
+    if (Boolean(made) === base) this.madeChanges.delete(id);
+    else this.madeChanges.set(id, { from: base, to: Boolean(made) });
+    this.#persistPending();
+    if (!this.#saving && this.sync.status !== "conflict") this.#setSync(this.#idleStatus());
+    this.#emit("made");
+    this.scheduleSave();
+    return true;
   }
 
   async save() {
@@ -301,7 +341,7 @@ export class Store extends EventTarget {
     if (!this.connected) { this.#setSync(this.#idleStatus()); this.#emit("sync"); return false; }
     if (this.conflict) return false;
     if (this.#saving) { this.#saveAgain = true; return false; }
-    if (!this.changes.size && !this.remoteMissing) { this.#setSync(this.#idleStatus()); this.#emit("sync"); return true; }
+    if (!this.dirtyCount && !this.remoteMissing) { this.#setSync(this.#idleStatus()); this.#emit("sync"); return true; }
 
     this.#saving = true;
     this.#setSync("saving");
@@ -310,18 +350,27 @@ export class Store extends EventTarget {
     try {
       for (let attempt = 0; attempt < 3; attempt++) {
         const sending = new Map(this.changes);
+        const sendingMade = new Map(this.madeChanges);
         const values = new Map(this.snapshot.values);
         for (const [id, ch] of sending) values.set(id, ch.to);
-        const doc = this.#buildDoc(values, new Date().toISOString());
+        const made = new Set(this.snapshot.made);
+        for (const [id, ch] of sendingMade) { if (ch.to) made.add(id); else made.delete(id); }
+        const doc = this.#buildDoc(values, new Date().toISOString(), made);
         try {
-          const sha = await this.#client().writeJson(doc, this.snapshot.sha, sending.size ? this.#commitMessage(sending) : "Create inventory file");
+          const msg = sending.size || sendingMade.size ? this.#commitMessage(sending, sendingMade) : "Create inventory file";
+          const sha = await this.#client().writeJson(doc, this.snapshot.sha, msg);
           // success: promote sent values into the snapshot
-          this.snapshot = { ...this.snapshot, values, updatedAt: doc.updatedAt, sha, source: "github", loadedAt: new Date() };
+          this.snapshot = { ...this.snapshot, values, made, updatedAt: doc.updatedAt, sha, source: "github", loadedAt: new Date() };
           this.remoteMissing = false;
           for (const [id, ch] of sending) {
             const now = this.changes.get(id);
             if (now === ch) this.changes.delete(id);
             else if (now) now.from = values.get(id); // edited again while saving
+          }
+          for (const [id, ch] of sendingMade) {
+            const now = this.madeChanges.get(id);
+            if (now === ch) this.madeChanges.delete(id);
+            else if (now) now.from = made.has(id);
           }
           ok = true;
           break;
@@ -338,14 +387,14 @@ export class Store extends EventTarget {
             this.toast("Another device changed the same items — choose which version to keep.", "warn");
             return false;
           }
-          if (!this.changes.size) { ok = true; break; } // their version already matches ours
+          if (!this.dirtyCount) { ok = true; break; } // their version already matches ours
           this.toast("Merged with changes made on another device.");
         }
       }
       if (!ok) throw new GitHubError("Couldn't save after several attempts because the file keeps changing. Try Reload.", { kind: "conflict" });
       this.#persistPending();
       this.#recompute();
-      this.#setSync(this.changes.size ? "pending" : "saved");
+      this.#setSync(this.dirtyCount ? "pending" : "saved");
       return true;
     } catch (err) {
       this.#persistPending();
@@ -354,7 +403,7 @@ export class Store extends EventTarget {
     } finally {
       this.#saving = false;
       this.#emit("sync");
-      if (this.#saveAgain) { this.#saveAgain = false; if (this.changes.size && !this.conflict) this.scheduleSave(100); }
+      if (this.#saveAgain) { this.#saveAgain = false; if (this.dirtyCount && !this.conflict) this.scheduleSave(100); }
     }
   }
 
@@ -373,7 +422,7 @@ export class Store extends EventTarget {
     this.#recompute();
     this.#setSync(this.#idleStatus());
     this.#emit("resolve");
-    if (this.changes.size) this.scheduleSave(100);
+    if (this.dirtyCount) this.scheduleSave(100);
   }
 
   /** Create data/inventory.json in the repository from the current state. */
@@ -479,6 +528,14 @@ export class Store extends EventTarget {
       const patch = { available: Boolean(entry.available), quantity: entry.quantity ?? null, confirmed: entry.confirmed ?? true };
       const next = cleanValue({ ...before, ...patch });
       if (!sameValue(before, next)) { this.#forceValue(id, next); report.changed++; }
+    }
+    if (Array.isArray(json?.made)) {
+      const want = new Set(json.made);
+      for (const c of this.catalogue.cocktails) {
+        const base = this.snapshot.made.has(c.id);
+        if (want.has(c.id) === base) this.madeChanges.delete(c.id);
+        else this.madeChanges.set(c.id, { from: base, to: want.has(c.id) });
+      }
     }
     if (!report.recognised) throw new Error("No items in this file match the inventory.");
     this.#persistPending();

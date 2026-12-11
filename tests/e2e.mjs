@@ -139,6 +139,20 @@ await step("quantity field saves", async () => {
   assert.equal(gh.read(PATH).items.find((i) => i.id === "campari").quantity, "half bottle");
 });
 
+await step("made star: toggle in recipe when connected, saved to GitHub, shown on the card", async () => {
+  await page.goto(BASE + "#/cocktail/mojito");
+  await page.waitForSelector("#recipeDialog[open] #madeToggle");
+  assert.equal(await page.isDisabled("#madeToggle"), false);
+  await page.click("#madeToggle");
+  await page.waitForFunction(() => document.querySelector("#syncPill").dataset.status === "saved", null, { timeout: 8000 });
+  assert.ok(gh.read(PATH).made.includes("mojito"));
+  await page.keyboard.press("Escape");
+  await page.goto(BASE + "#/menu");
+  await page.waitForSelector('a[href="#/cocktail/mojito"] .made-star');
+  await page.goto(BASE + "#/inventory");
+  await page.waitForSelector('[data-toggle="lime"]');
+});
+
 await step("persistence: reload page → still connected, data from GitHub", async () => {
   await page.reload();
   await page.waitForSelector('[data-toggle="lime"]');
@@ -203,6 +217,13 @@ await step("disconnect removes the token", async () => {
   await page.click("#disconnectBtn");
   assert.equal(await page.evaluate(() => sessionStorage.getItem("hcb.token")), null);
   assert.match(await page.locator("#connStatus").textContent(), /Not connected/);
+});
+
+await step("without a token the star can't be toggled", async () => {
+  await page.goto(BASE + "#/cocktail/negroni");
+  await page.waitForSelector("#recipeDialog[open] #madeToggle");
+  assert.equal(await page.isDisabled("#madeToggle"), true);
+  await page.keyboard.press("Escape");
 });
 
 await step("Recipes tab is gone; old #/recipes links fall back to the menu", async () => {

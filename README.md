@@ -84,8 +84,11 @@ data/inventory.json   shared availability (written by the app)
 
 ```json
 { "schemaVersion": 1, "updatedAt": "2026-12-11T21:00:00Z",
-  "items": [ { "id": "campari", "name": "Campari", "available": true, "quantity": "half bottle" } ] }
+  "items": [ { "id": "campari", "name": "Campari", "available": true, "quantity": "half bottle" } ],
+  "made": ["negroni", "daiquiri"] }
 ```
+
+`made` lists the cocktails you've made before (the ★ on the menu). Stars can be toggled in a recipe when GitHub is connected, and they sync like the inventory.
 
 Items also carry a `confirmed` flag, kept so older copies of the site keep working. The app no longer shows it.
 
@@ -127,7 +130,7 @@ python -m http.server 8765 &                  # then, with Playwright installed:
 node tests/e2e.mjs ./e2e-shots                # browser test: auth, save, conflict, reload, backup, mobile
 ```
 
-The tests cover the catalogue against the agreed list (58 cocktails, no excluded ones), alias normalisation, required/optional/garnish logic, token handling (never stored in `localStorage` by default and never rendered), SHA-based saving, merge and conflict handling, persistence across reloads, backup import/export, and mobile layout at 390 px.
+The tests cover the catalogue against the agreed list (88 cocktails, no excluded ones), alias normalisation, required/optional/garnish logic, token handling (never stored in `localStorage` by default and never rendered), SHA-based saving, merge and conflict handling, persistence across reloads, backup import/export, and mobile layout at 390 px.
 
 ## Security notes
 

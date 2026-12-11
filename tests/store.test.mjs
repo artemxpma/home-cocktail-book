@@ -207,3 +207,27 @@ test("retired inventory items are dropped from the file on the next save", async
   const ids = gh.read(PATH).items.map((i) => i.id);
   assert.ok(!ids.includes("agave_syrup"));
 });
+
+test("made stars: only with a token, saved to GitHub, survive reload, merge with other devices", async () => {
+  const { store, gh } = setup();
+  await store.load();
+  assert.equal(store.setMade("negroni", true), false, "read-only: cannot star");
+  await store.connect(gh.token);
+  assert.equal(store.isMade("negroni"), false);
+  assert.equal(store.setMade("negroni", true), true);
+  assert.equal(store.isMade("negroni"), true);
+  assert.equal(store.dirtyCount, 1);
+  assert.equal(await store.save(), true);
+  assert.deepEqual(gh.read(PATH).made, ["negroni"]);
+  // another device stars a different cocktail; ours still merges cleanly
+  gh.externalWrite(PATH, (doc) => { doc.made = [...doc.made, "mojito"].sort(); });
+  store.setMade("daiquiri", true);
+  store.setMade("negroni", false);
+  assert.equal(await store.save(), true);
+  assert.deepEqual(gh.read(PATH).made, ["daiquiri", "mojito"]);
+  // a fresh session sees the stars
+  const other = setup({ files: { [PATH]: JSON.stringify(gh.read(PATH)) } });
+  await other.store.connect(other.gh.token);
+  assert.equal(other.store.isMade("mojito"), true);
+  assert.equal(other.store.isMade("negroni"), false);
+});

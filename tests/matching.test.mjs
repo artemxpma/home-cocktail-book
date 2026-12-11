@@ -12,7 +12,7 @@ const index = buildIndex(catalogue);
 const availFrom = (ids) => availableIngredientSet(index, (id) => ids.has(id));
 
 test("catalogue matches the agreed list", () => {
-  assert.equal(catalogue.cocktails.length, 58);
+  assert.equal(catalogue.cocktails.length, 88);
   const expected = ["Bee's Knees", "Margarita", "Daiquiri", "Sidecar", "Whiskey Sour", "Gin Sour", "Casino", "Old Fashioned", "Fancy Free",
     "Between the Sheets", "Amaretto Sour", "Sazerac", "French Gimlet", "Mai Tai", "Negroni", "Martini",
     "Manhattan", "Martinez", "Toronto", "Americano", "French 75", "Gin & Tonic", "Tom Collins", "Moscow Mule", "Dark 'n' Stormy", "Tequila Sunrise",
@@ -20,7 +20,8 @@ test("catalogue matches the agreed list", () => {
     "Godfather", "French Connection", "Jungle Bird", "Penicillin", "Improved Whiskey Cocktail", "Irish Whiskey Highball",
     "Elder Fashioned", "Revolver", "West Indian", "Japanese Cocktail", "Hanky Panky", "Tuxedo",
     "Espresso Martini", "Black Russian", "White Russian", "Mudslide", "B-52", "Irish Coffee", "Baby Guinness", "Brandy Plush", "Coffee Negroni", "Japanese Coffee Cocktail"];
-  assert.deepEqual(catalogue.cocktails.map((c) => c.name), expected);
+  const added = ["Boulevardier", "Old Pal", "Rob Roy", "Gold Rush", "Ward Eight", "White Lady", "Gimlet", "Southside", "Bronx", "Dirty Martini", "El Presidente", "Strawberry Daiquiri", "Kingston Negroni", "Godmother", "Mojito", "Negroni Sbagliato", "Planter's Punch", "Ranch Water", "Horse's Neck", "Mimosa", "Fernet con Coca", "Kentucky Mule", "Irish Mule", "Mexican Mule", "Death in the Afternoon", "Bloody Maria", "Red Snapper", "Spanish Coffee", "Toasted Almond", "Hot Toddy"];
+  assert.deepEqual(catalogue.cocktails.map((c) => c.name).sort(), [...expected, ...added].sort());
   for (const name of catalogue.cocktails.map((c) => c.name)) assert.ok(!/adapt|version\)/i.test(name), `adaptation belongs in notes: ${name}`);
   for (const banned of ["Mary Pickford"]) {
     assert.ok(!catalogue.cocktails.some((c) => c.name === banned), banned);
@@ -128,7 +129,7 @@ test("with everything in stock, every non-pending cocktail is available", () => 
   const results = evaluateAll(index, availFrom(new Set(catalogue.stockItems.map((s) => s.id))));
   const counts = { available: 0, missing: 0, pending: 0 };
   for (const r of results.values()) counts[r.status]++;
-  assert.deepEqual(counts, { available: 58, missing: 0, pending: 0 });
+  assert.deepEqual(counts, { available: 88, missing: 0, pending: 0 });
 });
 
 test("spirits-only bar → stirred drinks available, citrus drinks missing", () => {
