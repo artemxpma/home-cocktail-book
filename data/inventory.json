@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T21:31:43.063Z",
+  "updatedAt": "2026-12-11T21:31:46.702Z",
   "items": [
     {
       "id": "absolut",
@@ -383,8 +383,8 @@
     {
       "id": "cherry",
       "name": "Cocktail Cherries",
-      "available": false,
-      "confirmed": false,
+      "available": true,
+      "confirmed": true,
       "quantity": null
     },
     {
