@@ -39,15 +39,6 @@
       ]
     },
     {
-      "id": "na_gin",
-      "name": "Non-alcoholic Gin",
-      "recipeName": "Non-alcoholic Gin",
-      "aliases": [
-        "Alcohol-free gin",
-        "Gin 0.0"
-      ]
-    },
-    {
       "id": "white_rum",
       "name": "White Rum",
       "recipeName": "White Rum",
@@ -289,12 +280,6 @@
       ]
     },
     {
-      "id": "tomato",
-      "name": "Tomato Juice",
-      "recipeName": "Tomato Juice",
-      "aliases": []
-    },
-    {
       "id": "simple_syrup",
       "name": "Simple Syrup",
       "recipeName": "Simple syrup",
@@ -324,15 +309,6 @@
       "name": "Grenadine",
       "recipeName": "Grenadine",
       "aliases": []
-    },
-    {
-      "id": "agave_syrup",
-      "name": "Agave Syrup",
-      "recipeName": "Agave Syrup",
-      "aliases": [
-        "Agave nectar",
-        "Agave"
-      ]
     },
     {
       "id": "tonic",
@@ -415,34 +391,12 @@
       ]
     },
     {
-      "id": "worcestershire",
-      "name": "Worcestershire Sauce",
-      "recipeName": "Worcestershire Sauce",
-      "aliases": []
-    },
-    {
-      "id": "tabasco",
-      "name": "Tabasco",
-      "recipeName": "Tabasco",
-      "aliases": [
-        "Hot sauce"
-      ]
-    },
-    {
       "id": "salt",
       "name": "Salt",
       "recipeName": "Salt",
       "aliases": [
         "Salt rim",
         "Flaky salt"
-      ]
-    },
-    {
-      "id": "black_pepper",
-      "name": "Black Pepper",
-      "recipeName": "Black Pepper",
-      "aliases": [
-        "Pepper"
       ]
     },
     {
@@ -530,17 +484,6 @@
       "provides": "gin",
       "aliases": [
         "Monkey 47"
-      ]
-    },
-    {
-      "id": "tanqueray_00",
-      "name": "Tanqueray 0.0",
-      "section": "alcoholic",
-      "category": "Non-alcoholic gin",
-      "provides": "na_gin",
-      "aliases": [
-        "Tanqueray 0.0",
-        "Tanqueray 0"
       ]
     },
     {
@@ -747,13 +690,6 @@
       "provides": "pineapple"
     },
     {
-      "id": "tomato",
-      "name": "Tomato Juice",
-      "section": "non_alcoholic",
-      "category": "Juices & fresh",
-      "provides": "tomato"
-    },
-    {
       "id": "simple_syrup",
       "name": "Simple / Demerara Syrup",
       "section": "non_alcoholic",
@@ -773,13 +709,6 @@
       "section": "non_alcoholic",
       "category": "Syrups & sweeteners",
       "provides": "grenadine"
-    },
-    {
-      "id": "agave_syrup",
-      "name": "Agave Syrup",
-      "section": "non_alcoholic",
-      "category": "Syrups & sweeteners",
-      "provides": "agave_syrup"
     },
     {
       "id": "orgeat",
@@ -852,32 +781,11 @@
       "provides": "egg"
     },
     {
-      "id": "worcestershire",
-      "name": "Worcestershire Sauce",
-      "section": "non_alcoholic",
-      "category": "Other ingredients",
-      "provides": "worcestershire"
-    },
-    {
-      "id": "tabasco",
-      "name": "Tabasco",
-      "section": "non_alcoholic",
-      "category": "Other ingredients",
-      "provides": "tabasco"
-    },
-    {
       "id": "salt",
       "name": "Salt",
       "section": "non_alcoholic",
       "category": "Other ingredients",
       "provides": "salt"
-    },
-    {
-      "id": "black_pepper",
-      "name": "Black Pepper",
-      "section": "non_alcoholic",
-      "category": "Other ingredients",
-      "provides": "black_pepper"
     },
     {
       "id": "saline",
@@ -919,6 +827,14 @@
     "demerara_syrup": "simple_syrup",
     "sugar_cube": "simple_syrup"
   },
+  "retiredStock": [
+    "tanqueray_00",
+    "tomato",
+    "agave_syrup",
+    "worcestershire",
+    "tabasco",
+    "black_pepper"
+  ],
   "cocktails": [
     {
       "id": "bees_knees",
@@ -985,11 +901,6 @@
           "ml": 25
         },
         {
-          "ingredient": "agave_syrup",
-          "role": "optional",
-          "ml": 5
-        },
-        {
           "ingredient": "salt",
           "role": "garnish",
           "label": "Salt rim (half)"
@@ -1005,7 +916,7 @@
         "Shake all ingredients with ice.",
         "Double-strain into the coupe, or over fresh ice in a rocks glass."
       ],
-      "notes": "Add the agave only if your limes are particularly sharp.",
+      "notes": "",
       "image": null
     },
     {
@@ -1957,7 +1868,7 @@
         {
           "ingredient": "mint",
           "role": "garnish",
-          "label": "Mint sprig (optional)"
+          "label": "Mint sprig"
         }
       ],
       "method": [
@@ -2264,6 +2175,11 @@
           "ingredient": "lime",
           "role": "garnish",
           "label": "Lime wedge"
+        },
+        {
+          "ingredient": "mint",
+          "role": "garnish",
+          "label": "Mint sprig"
         }
       ],
       "method": [
@@ -2303,6 +2219,11 @@
           "ingredient": "lemon",
           "role": "garnish",
           "label": "Lemon twist"
+        },
+        {
+          "ingredient": "mint",
+          "role": "garnish",
+          "label": "Mint sprig"
         }
       ],
       "method": [

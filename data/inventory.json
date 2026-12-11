@@ -31,13 +31,6 @@
       "quantity": null
     },
     {
-      "id": "tanqueray_00",
-      "name": "Tanqueray 0.0",
-      "available": true,
-      "confirmed": true,
-      "quantity": null
-    },
-    {
       "id": "planteray_3_stars",
       "name": "Planteray 3 Stars — White Rum",
       "available": true,
@@ -220,13 +213,6 @@
       "quantity": null
     },
     {
-      "id": "tomato",
-      "name": "Tomato Juice",
-      "available": false,
-      "confirmed": false,
-      "quantity": null
-    },
-    {
       "id": "simple_syrup",
       "name": "Simple / Demerara Syrup",
       "available": false,
@@ -245,13 +231,6 @@
       "name": "Grenadine",
       "available": true,
       "confirmed": true,
-      "quantity": null
-    },
-    {
-      "id": "agave_syrup",
-      "name": "Agave Syrup",
-      "available": false,
-      "confirmed": false,
       "quantity": null
     },
     {
@@ -325,29 +304,8 @@
       "quantity": null
     },
     {
-      "id": "worcestershire",
-      "name": "Worcestershire Sauce",
-      "available": true,
-      "confirmed": true,
-      "quantity": null
-    },
-    {
-      "id": "tabasco",
-      "name": "Tabasco",
-      "available": true,
-      "confirmed": true,
-      "quantity": null
-    },
-    {
       "id": "salt",
       "name": "Salt",
-      "available": true,
-      "confirmed": true,
-      "quantity": null
-    },
-    {
-      "id": "black_pepper",
-      "name": "Black Pepper",
       "available": true,
       "confirmed": true,
       "quantity": null

@@ -196,3 +196,14 @@ test("legacy demerara_syrup in inventory/backup merges into simple_syrup", async
   const r = store.importBackup({ items: [{ id: "demerara_syrup", available: false }] });
   assert.equal(r.recognised, 1);
 });
+
+test("retired inventory items are dropped from the file on the next save", async () => {
+  const legacy = JSON.parse(defaultInventory);
+  legacy.items.push({ id: "tabasco", name: "Tabasco", available: true }, { id: "agave_syrup", name: "Agave Syrup", available: true });
+  const { store, gh } = setup({ files: { [PATH]: JSON.stringify(legacy) } });
+  await store.connect(gh.token);
+  store.setItem("lime", { available: true });
+  await store.save();
+  const ids = gh.read(PATH).items.map((i) => i.id);
+  assert.ok(!ids.includes("tabasco") && !ids.includes("agave_syrup"));
+});

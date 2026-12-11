@@ -40,6 +40,13 @@ test("three menu categories", () => {
   for (const c of catalogue.cocktails) assert.ok(catalogue.categories.includes(c.category), c.id);
 });
 
+test("every inventory item is used by a recipe (mint, saline and egg kept on purpose)", () => {
+  const used = new Set(catalogue.cocktails.flatMap((c) => c.ingredients.map((l) => l.ingredient)));
+  const keep = new Set(["saline"]);
+  for (const s of catalogue.stockItems) assert.ok(used.has(s.provides) || keep.has(s.provides), `${s.id} is not used`);
+  for (const id of ["mint", "saline", "egg"]) assert.ok(catalogue.stockItems.some((s) => s.provides === id), id);
+});
+
 test("every recipe uses ml or a named small measure, and generic ingredients only", () => {
   const brands = /beefeater|monkey|absolut|russian standard|planteray|havana|olmeca|jameson|bulleit|laphroaig|hennessy|disaronno|kahl|baileys|xuxu/i;
   for (const c of catalogue.cocktails) {
@@ -76,7 +83,6 @@ test("aliases normalise to the generic ingredient", () => {
 test("any one brand bottle satisfies the generic ingredient", () => {
   const avail = availFrom(new Set(["monkey_47"]));
   assert.ok(avail.has("gin"));
-  assert.ok(!availFrom(new Set(["tanqueray_00"])).has("gin"), "0.0 gin is not gin");
 });
 
 test("required, optional and garnish lines are treated differently", () => {

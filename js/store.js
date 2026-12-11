@@ -99,7 +99,9 @@ export class Store extends EventTarget {
     const extras = [];
     const merged = [];
     const mergedStock = this.catalogue.mergedStock || {};
+    const retired = new Set(this.catalogue.retiredStock || []);
     for (const item of list) {
+      if (item && retired.has(item.id)) continue; // removed from the inventory: not written back
       if (item && this.index.stockById.has(item.id)) values.set(item.id, cleanValue(item));
       else if (item && this.index.stockById.has(mergedStock[item.id])) merged.push(item);
       else if (item) extras.push(item);
