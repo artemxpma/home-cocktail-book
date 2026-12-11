@@ -241,6 +241,13 @@ await step("ingredient link → list of cocktails with it → cocktail page → 
   await page.screenshot({ path: `${OUT}/12-ingredient-desktop.png` });
 });
 
+await step("no 'needs confirming' UI in the inventory", async () => {
+  await page.goto(BASE + "#/inventory");
+  await page.waitForSelector(".inv-row");
+  assert.equal(await page.locator(".tag-confirm, [data-confirm], #showUnconfirmed").count(), 0);
+  assert.ok(!(await page.locator("#invShow").textContent()).includes("confirm"));
+});
+
 await step("no console errors on desktop", async () => { assert.deepEqual(errors, [], errors.join(" | ")); });
 await ctx.close();
 

@@ -274,8 +274,6 @@ dialog::backdrop { background: rgba(5, 9, 7, 0.72); backdrop-filter: blur(3px); 
 .inv-name { display: flex; flex-direction: column; min-width: 0; }
 .inv-name .name { font-size: 14.5px; }
 .inv-sub { font-size: 11.5px; color: var(--muted); }
-.tag-confirm { font: 600 10px/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--warn); background: transparent; border: 1px solid rgba(217,162,95,.4); border-radius: 3px; padding: 3px 6px; cursor: pointer; vertical-align: 1px; }
-.tag-confirm:hover { background: rgba(217,162,95,.12); }
 .qty { font: inherit; font-size: 12.5px; color: var(--text); background: transparent; border: 1px solid transparent; border-bottom-color: var(--line); padding: 5px 4px; width: 100%; min-height: 32px; }
 .qty:focus { outline: none; border-color: var(--brass); border-radius: 4px; background: var(--bg-raise); }
 .qty::placeholder { color: #5f6a63; }

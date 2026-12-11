@@ -300,7 +300,7 @@ function renderInventory(main) {
         <select id="invCat"><option value="all">All categories</option>${cats.map((c) => `<option ${ui.inventory.category === c ? "selected" : ""}>${h(c)}</option>`).join("")}</select></label>
       <label class="field field-select"><span class="sr-only">Show</span>
         <select id="invShow">
-          ${[["all", "All items"], ["available", "Available"], ["unavailable", "Unavailable"], ["unconfirmed", "Needs confirming"]]
+          ${[["all", "All items"], ["available", "Available"], ["unavailable", "Unavailable"]]
             .map(([v, l]) => `<option value="${v}" ${ui.inventory.show === v ? "selected" : ""}>${l}</option>`).join("")}
         </select></label>
     </div>
@@ -317,7 +317,7 @@ function renderInventory(main) {
   updateInventory();
 }
 
-/** Toggle / quantity / confirm handling for any container of inventory rows. */
+/** Toggle / quantity handling for any container of inventory rows. */
 function wireInvRows(container) {
   container.addEventListener("change", (e) => {
     const t = e.target;
@@ -325,10 +325,6 @@ function wireInvRows(container) {
     if (t.matches("[data-qty]")) store.setItem(t.dataset.qty, { quantity: t.value });
   });
   container.addEventListener("keydown", (e) => { if (e.target.matches("[data-qty]") && e.key === "Enter") e.target.blur(); });
-  container.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-confirm]");
-    if (b) store.setItem(b.dataset.confirm, { available: store.value(b.dataset.confirm).available });
-  });
 }
 
 function invItemVisible(s) {
@@ -337,7 +333,6 @@ function invItemVisible(s) {
   if (category !== "all" && s.category !== category) return false;
   if (show === "available" && !v.available) return false;
   if (show === "unavailable" && v.available) return false;
-  if (show === "unconfirmed" && v.confirmed) return false;
   if (!q) return true;
   const ing = store.index.ingredientById.get(s.provides);
   const text = normalizeName([s.name, s.category, ing.name, ...(ing.aliases || []), ...(s.aliases || [])].join(" "));
@@ -351,7 +346,7 @@ function invRow(s) {
     <label class="switch"><input type="checkbox" data-toggle="${h(s.id)}" ${v.available ? "checked" : ""} aria-label="${h(s.name)} available"><span class="track" aria-hidden="true"></span></label>
     <div class="inv-name">
       <a class="name ing-link" href="#/ingredient/${h(s.provides)}">${h(s.name)}</a>
-      <span class="inv-sub">${used ? `In ${plural(used, "recipe")}` : "Not used in current recipes"}${v.confirmed ? "" : ` · <button type="button" class="tag-confirm" data-confirm="${h(s.id)}" title="Mark as checked without changing availability">Confirm</button>`}</span>
+      <span class="inv-sub">${used ? `In ${plural(used, "recipe")}` : "Not used in current recipes"}</span>
     </div>
     <input class="qty" data-qty="${h(s.id)}" value="${h(v.quantity || "")}" placeholder="Qty" maxlength="40" aria-label="${h(s.name)} quantity (optional)">
     <span class="dirty-dot" title="Not yet saved" aria-hidden="true"></span>
@@ -392,20 +387,14 @@ function syncRows() {
     if (cb.checked !== v.available) cb.checked = v.available;
     const qty = $("[data-qty]", row);
     if (document.activeElement !== qty && qty.value !== (v.quantity || "")) qty.value = v.quantity || "";
-    const confirmBtn = $("[data-confirm]", row);
-    if (confirmBtn && v.confirmed) { confirmBtn.previousSibling?.remove(); confirmBtn.remove(); }
   }
 }
 
 function updateInventorySummary() {
   const all = store.catalogue.stockItems;
   const on = all.filter((s) => store.value(s.id).available).length;
-  const unconfirmed = all.filter((s) => !store.value(s.id).confirmed).length;
   $("#invSummary").textContent = `${on} of ${all.length} items available${store.dirtyCount ? ` · ${plural(store.dirtyCount, "unsaved change")}` : ""}`;
-  $("#invNotices").innerHTML = readOnlyNotice() + (unconfirmed
-    ? `<div class="notice notice-soft"><p><strong>${plural(unconfirmed, "item")} to confirm.</strong> Fresh ingredients and mixers start as unavailable until you check them.
-       <button type="button" class="link" id="showUnconfirmed">Show them</button></p></div>` : "");
-  $("#showUnconfirmed")?.addEventListener("click", () => { ui.inventory.show = "unconfirmed"; $("#invShow").value = "unconfirmed"; updateInventory(); });
+  $("#invNotices").innerHTML = readOnlyNotice();
   renderAside();
 }
 

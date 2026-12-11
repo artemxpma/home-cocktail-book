@@ -84,10 +84,10 @@ data/inventory.json   shared availability (written by the app)
 
 ```json
 { "schemaVersion": 1, "updatedAt": "2026-12-11T21:00:00Z",
-  "items": [ { "id": "campari", "name": "Campari", "available": true, "confirmed": true, "quantity": "half bottle" } ] }
+  "items": [ { "id": "campari", "name": "Campari", "available": true, "quantity": "half bottle" } ] }
 ```
 
-`confirmed: false` marks items that haven't been checked yet. Fresh ingredients and mixers start this way, as unavailable, with a *Confirm* tag in the inventory.
+Items also carry a `confirmed` flag, kept so older copies of the site keep working. The app no longer shows it.
 
 ### Naming and adding recipes
 
