@@ -83,6 +83,8 @@ test("aliases normalise to the generic ingredient", () => {
 test("any one brand bottle satisfies the generic ingredient", () => {
   const avail = availFrom(new Set(["monkey_47"]));
   assert.ok(avail.has("gin"));
+  assert.ok(availFrom(new Set(["tanqueray_00"])).has("gin"), "Tanqueray 0.0 stands in for any gin");
+  assert.equal(resolveIngredient("Tanqueray 0.0", index), "gin");
 });
 
 test("required, optional and garnish lines are treated differently", () => {

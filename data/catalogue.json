@@ -487,6 +487,21 @@
       ]
     },
     {
+      "id": "tanqueray_00",
+      "name": "Tanqueray 0.0 — Non-alcoholic Gin",
+      "section": "alcoholic",
+      "category": "Gin",
+      "provides": "gin",
+      "aliases": [
+        "Tanqueray 0.0",
+        "Tanqueray 0",
+        "Tanqueray",
+        "Non-alcoholic gin",
+        "Alcohol-free gin",
+        "Gin 0.0"
+      ]
+    },
+    {
       "id": "planteray_3_stars",
       "name": "Planteray 3 Stars — White Rum",
       "section": "alcoholic",
@@ -828,7 +843,6 @@
     "sugar_cube": "simple_syrup"
   },
   "retiredStock": [
-    "tanqueray_00",
     "tomato",
     "agave_syrup",
     "worcestershire",
