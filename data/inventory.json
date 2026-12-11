@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T21:53:54.621Z",
+  "updatedAt": "2026-12-11T22:00:52.732Z",
   "items": [
     {
       "id": "absolut",
@@ -194,21 +194,21 @@
     {
       "id": "lemon",
       "name": "Lemon",
-      "available": true,
+      "available": false,
       "confirmed": true,
       "quantity": null
     },
     {
       "id": "lime",
       "name": "Lime",
-      "available": true,
+      "available": false,
       "confirmed": true,
       "quantity": null
     },
     {
       "id": "orange",
       "name": "Orange / Orange Juice",
-      "available": true,
+      "available": false,
       "confirmed": true,
       "quantity": null
     },
