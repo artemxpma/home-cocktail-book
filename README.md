@@ -78,7 +78,7 @@ data/inventory.json   shared availability (written by the app)
   - `optional`: never blocks.
   - `garnish`: tracked and shown, never blocks.
 
-  Amounts are `ml` (number) or `amount` (text, e.g. "2 dashes", "Rinse"). `status` is `standard`, `draft` (proportions to confirm) or `pending` (recipe not recorded yet; shown as *Recipe to confirm* and excluded from availability).
+  Amounts are `ml` (number) or `amount` (text, e.g. "2 dashes", "Rinse"). `status` is `standard` or `pending` (recipe not recorded yet; shown as *Recipe to confirm* and excluded from availability).
 
 **`inventory.json`**:
 
@@ -89,13 +89,11 @@ data/inventory.json   shared availability (written by the app)
 
 `confirmed: false` marks items that haven't been checked yet. Fresh ingredients and mixers start this way, as unavailable, with a *Confirm* tag in the inventory.
 
-### Recipes that need your input
-
-- **Drafts to confirm** (`draft`): Sazerac, Penicillin, Gin Gin Highball, Strawberry Vodka Cooler, Elder Fashioned, Coffee Negroni.
+### Naming and adding recipes
 
 Names never carry adaptation notes (no "(adapted)"); how a drink differs from the original goes in its `notes`.
 
-To finish one, edit its entry in `data/catalogue.json`: fill in `ingredients`, `method`, `glass`, `technique`, then set `"status": "standard"`. Commit, and Pages redeploys.
+To add a cocktail, append an entry to `cocktails` in `data/catalogue.json` with `ingredients`, `method`, `glass`, `technique` and `"status": "standard"`. Commit, and Pages redeploys.
 
 ### Photos
 

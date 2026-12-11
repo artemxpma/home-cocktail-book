@@ -1423,7 +1423,7 @@
       "technique": "Stirred",
       "ice": "No ice",
       "color": "#b5612b",
-      "status": "draft",
+      "status": "standard",
       "ingredients": [
         {
           "ingredient": "american_whiskey",
@@ -1457,7 +1457,7 @@
         "Strain into the rinsed glass, no ice.",
         "Express the lemon peel over the top and discard."
       ],
-      "notes": "DRAFT ADAPTATION: assumes Angostura replaces Peychaud's (not in stock). Confirm against your version. Demerara syrup is better here than plain simple syrup.",
+      "notes": "Adapted: Angostura replaces Peychaud's. Demerara syrup is better here than plain simple syrup.",
       "image": null
     },
     {
@@ -2167,7 +2167,7 @@
       "technique": "Built",
       "ice": "Cubes",
       "color": "#ece2b4",
-      "status": "draft",
+      "status": "standard",
       "ingredients": [
         {
           "ingredient": "gin",
@@ -2195,7 +2195,7 @@
         "Add gin (and lime, if using).",
         "Top with ginger ale and stir gently."
       ],
-      "notes": "DRAFT: assumed gin + ginger ale highball. Replace with your agreed proportions.",
+      "notes": "",
       "image": null
     },
     {
@@ -2245,7 +2245,7 @@
       "technique": "Built",
       "ice": "Cubes",
       "color": "#ef8a8f",
-      "status": "draft",
+      "status": "standard",
       "ingredients": [
         {
           "ingredient": "vodka",
@@ -2283,7 +2283,7 @@
         "Top with soda water and stir gently.",
         "Garnish."
       ],
-      "notes": "DRAFT: house drink — proportions are a starting point, please confirm.",
+      "notes": "",
       "image": null
     },
     {
@@ -2399,7 +2399,7 @@
       "technique": "Shaken",
       "ice": "One large cube",
       "color": "#e0b25a",
-      "status": "draft",
+      "status": "standard",
       "ingredients": [
         {
           "ingredient": "irish_whiskey",
@@ -2433,7 +2433,7 @@
         "Strain over a large cube.",
         "Float the Islay scotch on top."
       ],
-      "notes": "DRAFT ADAPTATION: assumes Irish whiskey as the base and honey syrup without ginger (no ginger in stock). Add fresh ginger if available.",
+      "notes": "Adapted: Irish whiskey base and plain honey syrup instead of honey-ginger. Add fresh ginger if you have it.",
       "image": null
     },
     {
@@ -2527,7 +2527,7 @@
       "technique": "Stirred",
       "ice": "One large cube",
       "color": "#e8d79a",
-      "status": "draft",
+      "status": "standard",
       "ingredients": [
         {
           "ingredient": "gin",
@@ -2555,7 +2555,7 @@
         "Strain over a large cube.",
         "Garnish with an orange twist."
       ],
-      "notes": "DRAFT: follows the St-Germain gin version. If yours is whiskey-based, swap the base and confirm proportions.",
+      "notes": "The St-Germain gin version.",
       "image": null
     },
     {
@@ -3053,7 +3053,7 @@
       "technique": "Stirred",
       "ice": "One large cube",
       "color": "#6e2318",
-      "status": "draft",
+      "status": "standard",
       "ingredients": [
         {
           "ingredient": "gin",
@@ -3086,7 +3086,7 @@
         "Strain over a large cube.",
         "Garnish with an orange peel."
       ],
-      "notes": "DRAFT: one common build. Alternatives infuse the Campari with coffee beans instead of using liqueur. Confirm your version.",
+      "notes": "Some versions infuse the Campari with coffee beans instead of using coffee liqueur.",
       "image": null
     }
   ]

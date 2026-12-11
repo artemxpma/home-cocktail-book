@@ -221,7 +221,7 @@ function card(c, note = "") {
   return `<a class="card status-${r.status}" href="#/cocktail/${h(c.id)}">
     <div class="card-visual">${visual(c)}</div>
     <div class="card-body">
-      <p class="card-cat">${h(c.category)}${c.status === "draft" ? ` <span class="tag-draft">Draft</span>` : ""}${note ? ` <span class="tag-opt">${h(note)}</span>` : ""}</p>
+      <p class="card-cat">${h(c.category)}${note ? ` <span class="tag-opt">${h(note)}</span>` : ""}</p>
       <h3 class="card-title">${h(c.name)}</h3>
       <p class="card-ings">${mains.map(h).join(" <span class=\"sep\">·</span> ")}</p>
       <div class="card-foot">${statusChip(c, r)}</div>
@@ -268,7 +268,6 @@ function refreshRecipe() {
         <div class="recipe-status">${statusChip(c, r, { long: true })}</div>
       </div>
     </header>
-    ${c.status === "draft" ? `<p class="banner banner-draft"><strong>Draft recipe.</strong> These proportions haven't been agreed yet — confirm or replace them in <code>data/catalogue.json</code>.</p>` : ""}
     ${c.status === "pending" ? `<p class="banner banner-pending"><strong>Recipe to confirm.</strong> This cocktail is on the agreed list, but its recipe hasn't been recorded. Add it to <code>data/catalogue.json</code> to include it in availability.</p>` : ""}
     ${c.status !== "pending" ? `
     <div class="recipe-body">
@@ -642,7 +641,7 @@ function updateSettings() {
 
   const cs = store.catalogue.cocktails;
   const n = (s) => cs.filter((c) => c.status === s).length;
-  $("#bookStats").innerHTML = `${cs.length} cocktails across ${store.catalogue.categories.length} categories — ${n("standard")} standard recipes, ${n("draft")} drafts awaiting confirmation, ${n("pending")} still to be recorded.
+  $("#bookStats").innerHTML = `${cs.length} cocktails across ${store.catalogue.categories.length} categories${n("pending") ? `, ${n("pending")} still to be recorded` : ""}.
     ${store.catalogue.stockItems.length} inventory items. Excluded by agreement: ${store.catalogue.excluded.map(h).join(", ")}.`;
 }
 
