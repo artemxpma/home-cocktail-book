@@ -218,6 +218,27 @@ await step("simple/demerara merged; orgeat listed under syrups", async () => {
   await page.keyboard.press("Escape");
 });
 
+await step("ingredient link → list of cocktails with it → cocktail page → back", async () => {
+  await page.goto(BASE + "#/inventory");
+  await page.click('[data-row="campari"] .ing-link');
+  await page.waitForSelector(".view-ingredient .card");
+  assert.match(await page.locator(".view-ingredient h1").textContent(), /Campari/);
+  const names = await page.locator(".view-ingredient .card-title").allTextContents();
+  for (const n of ["Negroni", "Americano", "Jungle Bird", "Garibaldi"]) assert.ok(names.includes(n), n);
+  assert.ok(!names.includes("Martini"));
+  await page.click('.view-ingredient a[href="#/cocktail/negroni"]');
+  await page.waitForSelector("#recipeDialog[open] .spec");
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => location.hash === "#/ingredient/campari" && !document.querySelector("#recipeDialog").open);
+  // from a recipe, an ingredient name opens its page
+  await page.goto(BASE + "#/cocktail/negroni");
+  await page.waitForSelector("#recipeDialog[open] .spec");
+  await page.click('#recipeDialog a.ing-link[href="#/ingredient/sweet_vermouth"]');
+  await page.waitForFunction(() => location.hash === "#/ingredient/sweet_vermouth" && !document.querySelector("#recipeDialog").open);
+  assert.ok((await page.locator(".view-ingredient .card-title").allTextContents()).includes("Manhattan"));
+  await page.screenshot({ path: `${OUT}/12-ingredient-desktop.png` });
+});
+
 await step("no console errors on desktop", async () => { assert.deepEqual(errors, [], errors.join(" | ")); });
 await ctx.close();
 

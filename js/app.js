@@ -45,7 +45,7 @@ async function boot() {
     if (store.connected && (store.dirtyCount || store.sync.status === "saving")) { e.preventDefault(); e.returnValue = ""; }
   });
   $("#recipeDialog").addEventListener("close", () => {
-    if (location.hash.startsWith("#/cocktail/")) history.replaceState(null, "", `#/${ui.view || "menu"}`);
+    if (location.hash.startsWith("#/cocktail/")) history.replaceState(null, "", baseHash());
   });
   $("#recipeDialog").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 
@@ -64,17 +64,27 @@ function route() {
   }
   const dlg = $("#recipeDialog");
   if (dlg.open) dlg.close();
+  if (view === "ingredient" && store.index.ingredientById.has(decodeURIComponent(arg))) {
+    renderView("ingredient", decodeURIComponent(arg));
+    return;
+  }
   renderView(["menu", "inventory", "settings"].includes(view) ? view : "menu");
 }
 
-function renderView(view) {
-  const changed = ui.view !== view;
+/** Hash of the page under the recipe dialog. */
+const baseHash = () => (ui.view === "ingredient" ? `#/ingredient/${encodeURIComponent(ui.viewArg)}` : `#/${ui.view || "menu"}`);
+
+function renderView(view, arg = null) {
+  const changed = ui.view !== view || ui.viewArg !== arg;
   ui.view = view;
-  $$("[data-nav]").forEach((a) => a.toggleAttribute("aria-current", a.dataset.nav === view));
+  ui.viewArg = arg;
+  const navFor = view === "ingredient" ? "inventory" : view;
+  $$("[data-nav]").forEach((a) => a.toggleAttribute("aria-current", a.dataset.nav === navFor));
   const main = $("#main");
-  ({ menu: renderMenu, inventory: renderInventory, settings: renderSettings })[view](main);
+  ({ menu: renderMenu, inventory: renderInventory, settings: renderSettings, ingredient: renderIngredient })[view](main);
   if (changed) { window.scrollTo({ top: 0 }); main.focus({ preventScroll: true }); }
-  document.title = `${{ menu: "Menu", inventory: "Inventory", settings: "Settings" }[view]} — Home Cocktail Book`;
+  const title = view === "ingredient" ? ingName(arg) : { menu: "Menu", inventory: "Inventory", settings: "Settings" }[view];
+  document.title = `${title} — Home Cocktail Book`;
 }
 
 function onStoreChange(e) {
@@ -84,6 +94,7 @@ function onStoreChange(e) {
   if (ui.view === "menu") updateMenu();
   if (ui.view === "inventory") (reason === "edit" ? updateInventoryLight() : updateInventory());
   if (ui.view === "settings") updateSettings();
+  if (ui.view === "ingredient") (reason === "edit" ? updateIngredientLight() : updateIngredient());
   if ($("#recipeDialog").open) refreshRecipe();
 }
 
@@ -204,13 +215,13 @@ function updateMenu() {
   $("#clearMenu")?.addEventListener("click", () => { Object.assign(ui.menu, { q: "", filter: "all", category: "all" }); renderMenu($("#main")); });
 }
 
-function card(c) {
+function card(c, note = "") {
   const r = store.results.get(c.id);
   const mains = c.status === "pending" ? ["Recipe not yet recorded"] : mainIngredients(c, store.index);
   return `<a class="card status-${r.status}" href="#/cocktail/${h(c.id)}">
     <div class="card-visual">${visual(c)}</div>
     <div class="card-body">
-      <p class="card-cat">${h(c.category)}${c.status === "draft" ? ` <span class="tag-draft">Draft</span>` : ""}</p>
+      <p class="card-cat">${h(c.category)}${c.status === "draft" ? ` <span class="tag-draft">Draft</span>` : ""}${note ? ` <span class="tag-opt">${h(note)}</span>` : ""}</p>
       <h3 class="card-title">${h(c.name)}</h3>
       <p class="card-ings">${mains.map(h).join(" <span class=\"sep\">·</span> ")}</p>
       <div class="card-foot">${statusChip(c, r)}</div>
@@ -221,7 +232,7 @@ function card(c) {
 let openRecipeId = null;
 function openRecipe(id) {
   const c = store.index.cocktailById.get(id);
-  if (!c) { toast("That cocktail isn't in the book.", "warn"); history.replaceState(null, "", `#/${ui.view || "menu"}`); return; }
+  if (!c) { toast("That cocktail isn't in the book.", "warn"); history.replaceState(null, "", baseHash()); return; }
   openRecipeId = id;
   refreshRecipe();
   const dlg = $("#recipeDialog");
@@ -266,7 +277,7 @@ function refreshRecipe() {
         <table class="spec"><tbody>
           ${lines.map((l) => `<tr class="${store.available.has(l.ingredient) ? "in" : "out"}">
             <td class="amt">${h(formatAmount(l))}</td>
-            <td class="ing">${h(l.label || ingRecipeName(l.ingredient))}${l.role === "optional" ? ` <span class="tag-opt">optional</span>` : ""}</td>
+            <td class="ing"><a class="ing-link" href="#/ingredient/${h(l.ingredient)}">${h(l.label || ingRecipeName(l.ingredient))}</a>${l.role === "optional" ? ` <span class="tag-opt">optional</span>` : ""}</td>
             <td class="stock">${bottleNote(l.ingredient)}</td></tr>`).join("")}
         </tbody></table>
       </section>
@@ -276,7 +287,7 @@ function refreshRecipe() {
       </section>
       <section class="recipe-block recipe-side">
         <h3>Garnish</h3>
-        ${garnish.length ? `<ul class="garnish">${garnish.map((l) => `<li class="${store.available.has(l.ingredient) ? "in" : "out"}">${h(l.label || ingRecipeName(l.ingredient))} ${store.available.has(l.ingredient) ? "" : `<span class="lack">— not in stock</span>`}</li>`).join("")}</ul>` : `<p class="muted">None</p>`}
+        ${garnish.length ? `<ul class="garnish">${garnish.map((l) => `<li class="${store.available.has(l.ingredient) ? "in" : "out"}"><a class="ing-link" href="#/ingredient/${h(l.ingredient)}">${h(l.label || ingRecipeName(l.ingredient))}</a> ${store.available.has(l.ingredient) ? "" : `<span class="lack">— not in stock</span>`}</li>`).join("")}</ul>` : `<p class="muted">None</p>`}
         <h3>Glassware</h3>
         <p>${h(store.catalogue.glasses[c.glass] || "—")}</p>
         ${c.notes ? `<h3>Notes</h3><p class="notes">${h(c.notes)}</p>` : ""}
@@ -316,18 +327,22 @@ function renderInventory(main) {
   $("#invCat").addEventListener("change", (e) => { ui.inventory.category = e.target.value; updateInventory(); });
   $("#invShow").addEventListener("change", (e) => { ui.inventory.show = e.target.value; updateInventory(); });
 
-  const lists = $("#invLists");
-  lists.addEventListener("change", (e) => {
+  wireInvRows($("#invLists"));
+  updateInventory();
+}
+
+/** Toggle / quantity / confirm handling for any container of inventory rows. */
+function wireInvRows(container) {
+  container.addEventListener("change", (e) => {
     const t = e.target;
     if (t.matches("[data-toggle]")) store.setItem(t.dataset.toggle, { available: t.checked });
     if (t.matches("[data-qty]")) store.setItem(t.dataset.qty, { quantity: t.value });
   });
-  lists.addEventListener("keydown", (e) => { if (e.target.matches("[data-qty]") && e.key === "Enter") e.target.blur(); });
-  lists.addEventListener("click", (e) => {
+  container.addEventListener("keydown", (e) => { if (e.target.matches("[data-qty]") && e.key === "Enter") e.target.blur(); });
+  container.addEventListener("click", (e) => {
     const b = e.target.closest("[data-confirm]");
     if (b) store.setItem(b.dataset.confirm, { available: store.value(b.dataset.confirm).available });
   });
-  updateInventory();
 }
 
 function invItemVisible(s) {
@@ -349,7 +364,7 @@ function invRow(s) {
   return `<div class="inv-row ${v.available ? "is-on" : "is-off"} ${store.isDirty(s.id) ? "is-dirty" : ""}" data-row="${h(s.id)}">
     <label class="switch"><input type="checkbox" data-toggle="${h(s.id)}" ${v.available ? "checked" : ""} aria-label="${h(s.name)} available"><span class="track" aria-hidden="true"></span></label>
     <div class="inv-name">
-      <span class="name">${h(s.name)}</span>
+      <a class="name ing-link" href="#/ingredient/${h(s.provides)}">${h(s.name)}</a>
       <span class="inv-sub">${used ? `In ${plural(used, "recipe")}` : "Not used in current recipes"}${v.confirmed ? "" : ` · <button type="button" class="tag-confirm" data-confirm="${h(s.id)}" title="Mark as checked without changing availability">Confirm</button>`}</span>
     </div>
     <input class="qty" data-qty="${h(s.id)}" value="${h(v.quantity || "")}" placeholder="Qty" maxlength="40" aria-label="${h(s.name)} quantity (optional)">
@@ -375,6 +390,12 @@ function updateInventory() {
 /** Cheap update after a toggle: row states, summary and aside — keeps focus in place. */
 function updateInventoryLight() {
   if (!$("#invLists")) return;
+  syncRows();
+  updateInventorySummary();
+}
+
+/** Bring every visible inventory row in line with the store without re-rendering it. */
+function syncRows() {
   for (const row of $$("[data-row]")) {
     const id = row.dataset.row;
     const v = store.value(id);
@@ -386,8 +407,11 @@ function updateInventoryLight() {
     const qty = $("[data-qty]", row);
     if (document.activeElement !== qty && qty.value !== (v.quantity || "")) qty.value = v.quantity || "";
     const confirmBtn = $("[data-confirm]", row);
-    if (confirmBtn && v.confirmed) confirmBtn.previousSibling?.remove?.(), confirmBtn.remove();
+    if (confirmBtn && v.confirmed) { confirmBtn.previousSibling?.remove(); confirmBtn.remove(); }
   }
+}
+
+function updateInventorySummary() {
   const all = store.catalogue.stockItems;
   const on = all.filter((s) => store.value(s.id).available).length;
   const unconfirmed = all.filter((s) => !store.value(s.id).confirmed).length;
@@ -424,6 +448,73 @@ function renderAside() {
       <h2>Missing ingredients <span class="count">${notYet.length}</span></h2>
       ${notYet.length ? `<ul class="missing-list">${notYet.map(([c, r]) => `<li><a href="#/cocktail/${h(c.id)}">${h(c.name)}</a><span>${h(r.missingRequired.map(ingName).join(", "))}</span></li>`).join("")}</ul>` : `<p class="muted">Everything on the menu can be made.</p>`}
     </section>`;
+}
+
+// ------------------------------------------------------------------ INGREDIENT PAGE
+const ROLE_NOTE = { optional: "optional", garnish: "garnish" };
+
+function renderIngredient(main) {
+  const ing = store.index.ingredientById.get(ui.viewArg);
+  main.innerHTML = `
+  <section class="view view-ingredient">
+    <p class="back-row"><a class="back-link" href="#/inventory">← Inventory</a></p>
+    <div class="page-head">
+      <p class="eyebrow">Ingredient</p>
+      <h1 class="display">${h(ing.name)}</h1>
+      <p class="page-sub" id="ingSummary"></p>
+    </div>
+    <div class="ing-bottles" id="ingBottles"></div>
+    <div id="ingCocktails" class="menu-list"></div>
+  </section>`;
+  wireInvRows($("#ingBottles"));
+  updateIngredient();
+}
+
+function cocktailsUsing(ingId) {
+  const out = [];
+  for (const c of store.catalogue.cocktails) {
+    const roles = c.ingredients.filter((l) => l.ingredient === ingId).map((l) => l.role);
+    if (!roles.length) continue;
+    const role = roles.includes("required") ? "required" : roles.includes("optional") ? "optional" : "garnish";
+    out.push({ c, role });
+  }
+  return out;
+}
+
+function updateIngredient() {
+  const box = $("#ingCocktails");
+  if (!box) return;
+  const ingId = ui.viewArg;
+  const stocks = store.index.stockByIngredient.get(ingId) || [];
+  $("#ingBottles").innerHTML = stocks.length
+    ? `<header class="section-head"><h2>${stocks.length > 1 ? "On the shelf" : "In stock"}</h2><span class="rule" aria-hidden="true"></span></header>${stocks.map(invRow).join("")}`
+    : "";
+  const used = cocktailsUsing(ingId);
+  const rank = ({ c }) => { const r = store.results.get(c.id); return r.status === "available" ? -1 : r.status === "pending" ? 1000 : r.missingRequired.length; };
+  used.sort((a, b) => rank(a) - rank(b) || a.c.name.localeCompare(b.c.name));
+  const ready = used.filter(({ c }) => store.results.get(c.id).status === "available");
+  const notReady = used.filter(({ c }) => store.results.get(c.id).status !== "available");
+  const section = (title, items, cls = "") => items.length ? `<section class="menu-section ${cls}">
+      <header class="section-head"><h2>${h(title)}</h2><span class="rule" aria-hidden="true"></span><span class="count">${items.length}</span></header>
+      <div class="cards">${items.map(({ c, role }) => card(c, ROLE_NOTE[role] || "")).join("")}</div></section>` : "";
+  box.innerHTML = used.length
+    ? section("Ready to make", ready) + section("Not available right now", notReady, "menu-section-unavailable")
+    : `<p class="empty">No cocktail in the book uses this ingredient yet.</p>`;
+  updateIngredientLight();
+}
+
+function updateIngredientLight() {
+  if (!$("#ingSummary")) return;
+  syncRows();
+  const ingId = ui.viewArg;
+  const n = cocktailsUsing(ingId).length;
+  const have = store.available.has(ingId);
+  $("#ingSummary").innerHTML = `Used in ${plural(n, "cocktail")} · ${have ? `<span class="have">in stock</span>` : `<span class="lack">not in stock</span>`}`;
+  // Availability of the cocktails changes with the toggle: refresh their cards.
+  const box = $("#ingCocktails");
+  const signature = cocktailsUsing(ingId).map(({ c }) => store.results.get(c.id).status).join();
+  if (box.dataset.sig && box.dataset.sig !== signature) { box.dataset.sig = signature; updateIngredient(); return; }
+  box.dataset.sig = signature;
 }
 
 // ------------------------------------------------------------------ SETTINGS
