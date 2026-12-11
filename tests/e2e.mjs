@@ -50,6 +50,8 @@ await step("menu loads without a token and shows every cocktail", async () => {
   await page.goto(BASE);
   await page.waitForSelector(".card");
   assert.equal(await page.locator(".card").count(), catalogue.cocktails.length);
+  assert.equal(await page.locator("[data-filter]").count(), 0, "Ready/Missing selector removed");
+  assert.equal(await page.locator(".view-menu .card-cat .tag-opt").count(), 0, "no stray tags on menu cards");
   assert.match(await page.locator("#syncPill").textContent(), /Read-only/);
   await page.screenshot({ path: `${OUT}/01-menu-desktop.png`, fullPage: false });
 });

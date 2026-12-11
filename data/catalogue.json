@@ -3,12 +3,10 @@
   "title": "Home Cocktail Book",
   "units": "ml",
   "categories": [
-    "Classics & Sours",
-    "Classics & Spirit-Forward",
-    "Classics & Highballs",
+    "Classics",
     "Highballs",
-    "Whiskey & Spirit-Forward / Craft & Modern",
-    "Desserts & Coffee"
+    "Craft",
+    "Desserts"
   ],
   "glasses": {
     "coupe": "Coupe",
@@ -21,7 +19,6 @@
     "wine": "Wine glass"
   },
   "excluded": [
-    "Black Russian",
     "Cuba Libre",
     "Martinez",
     "Japanese Coffee Cocktail",
@@ -930,7 +927,7 @@
     {
       "id": "bees_knees",
       "name": "Bee's Knees",
-      "category": "Classics & Sours",
+      "category": "Classics",
       "glass": "coupe",
       "technique": "Shaken",
       "ice": "",
@@ -969,7 +966,7 @@
     {
       "id": "margarita",
       "name": "Margarita",
-      "category": "Classics & Sours",
+      "category": "Classics",
       "glass": "coupe",
       "technique": "Shaken",
       "ice": "",
@@ -1018,7 +1015,7 @@
     {
       "id": "daiquiri",
       "name": "Daiquiri",
-      "category": "Classics & Sours",
+      "category": "Classics",
       "glass": "coupe",
       "technique": "Shaken",
       "ice": "",
@@ -1057,7 +1054,7 @@
     {
       "id": "sidecar",
       "name": "Sidecar",
-      "category": "Classics & Sours",
+      "category": "Classics",
       "glass": "coupe",
       "technique": "Shaken",
       "ice": "",
@@ -1096,7 +1093,7 @@
     {
       "id": "whiskey_sour",
       "name": "Whiskey Sour",
-      "category": "Classics & Sours",
+      "category": "Classics",
       "glass": "rocks",
       "technique": "Shaken",
       "ice": "Fresh cubes",
@@ -1146,7 +1143,7 @@
     {
       "id": "gin_sour",
       "name": "Gin Sour",
-      "category": "Classics & Sours",
+      "category": "Classics",
       "glass": "rocks",
       "technique": "Shaken",
       "ice": "Fresh cubes",
@@ -1191,7 +1188,7 @@
     {
       "id": "casino",
       "name": "Casino",
-      "category": "Classics & Sours",
+      "category": "Classics",
       "glass": "coupe",
       "technique": "Shaken",
       "ice": "",
@@ -1235,7 +1232,7 @@
     {
       "id": "old_fashioned",
       "name": "Old Fashioned",
-      "category": "Classics & Sours",
+      "category": "Classics",
       "glass": "rocks",
       "technique": "Stirred",
       "ice": "One large cube",
@@ -1280,7 +1277,7 @@
     {
       "id": "fancy_free",
       "name": "Fancy Free",
-      "category": "Classics & Sours",
+      "category": "Classics",
       "glass": "coupe",
       "technique": "Stirred",
       "ice": "",
@@ -1324,7 +1321,7 @@
     {
       "id": "between_the_sheets",
       "name": "Between the Sheets",
-      "category": "Classics & Sours",
+      "category": "Classics",
       "glass": "coupe",
       "technique": "Shaken",
       "ice": "",
@@ -1368,7 +1365,7 @@
     {
       "id": "amaretto_sour",
       "name": "Amaretto Sour",
-      "category": "Classics & Sours",
+      "category": "Classics",
       "glass": "rocks",
       "technique": "Shaken",
       "ice": "Fresh cubes",
@@ -1418,7 +1415,7 @@
     {
       "id": "sazerac",
       "name": "Sazerac",
-      "category": "Classics & Sours",
+      "category": "Classics",
       "glass": "rocks",
       "technique": "Stirred",
       "ice": "No ice",
@@ -1463,7 +1460,7 @@
     {
       "id": "french_gimlet",
       "name": "French Gimlet",
-      "category": "Classics & Sours",
+      "category": "Classics",
       "glass": "coupe",
       "technique": "Shaken",
       "ice": "",
@@ -1502,7 +1499,7 @@
     {
       "id": "mai_tai",
       "name": "Mai Tai",
-      "category": "Classics & Sours",
+      "category": "Classics",
       "glass": "mai_tai",
       "technique": "Shaken",
       "ice": "Crushed",
@@ -1556,7 +1553,7 @@
     {
       "id": "negroni",
       "name": "Negroni",
-      "category": "Classics & Spirit-Forward",
+      "category": "Classics",
       "glass": "rocks",
       "technique": "Stirred",
       "ice": "One large cube",
@@ -1595,7 +1592,7 @@
     {
       "id": "martini",
       "name": "Martini",
-      "category": "Classics & Spirit-Forward",
+      "category": "Classics",
       "glass": "coupe",
       "technique": "Stirred",
       "ice": "",
@@ -1639,7 +1636,7 @@
     {
       "id": "manhattan",
       "name": "Manhattan",
-      "category": "Classics & Spirit-Forward",
+      "category": "Classics",
       "glass": "coupe",
       "technique": "Stirred",
       "ice": "",
@@ -1678,7 +1675,7 @@
     {
       "id": "toronto",
       "name": "Toronto",
-      "category": "Classics & Spirit-Forward",
+      "category": "Classics",
       "glass": "coupe",
       "technique": "Stirred",
       "ice": "",
@@ -1722,7 +1719,7 @@
     {
       "id": "americano",
       "name": "Americano",
-      "category": "Classics & Highballs",
+      "category": "Highballs",
       "glass": "highball",
       "technique": "Built",
       "ice": "Cubes",
@@ -2289,7 +2286,7 @@
     {
       "id": "godfather",
       "name": "Godfather",
-      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "category": "Craft",
       "glass": "rocks",
       "technique": "Stirred",
       "ice": "One large cube",
@@ -2317,7 +2314,7 @@
     {
       "id": "french_connection",
       "name": "French Connection",
-      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "category": "Craft",
       "glass": "rocks",
       "technique": "Stirred",
       "ice": "One large cube",
@@ -2345,7 +2342,7 @@
     {
       "id": "jungle_bird",
       "name": "Jungle Bird",
-      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "category": "Craft",
       "glass": "rocks",
       "technique": "Shaken",
       "ice": "Cubes",
@@ -2394,7 +2391,7 @@
     {
       "id": "penicillin",
       "name": "Penicillin",
-      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "category": "Craft",
       "glass": "rocks",
       "technique": "Shaken",
       "ice": "One large cube",
@@ -2439,7 +2436,7 @@
     {
       "id": "improved_whiskey_cocktail",
       "name": "Improved Whiskey Cocktail",
-      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "category": "Classics",
       "glass": "rocks",
       "technique": "Stirred",
       "ice": "One large cube",
@@ -2488,7 +2485,7 @@
     {
       "id": "irish_whiskey_highball",
       "name": "Irish Whiskey Highball",
-      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "category": "Highballs",
       "glass": "highball",
       "technique": "Built",
       "ice": "Cubes",
@@ -2522,7 +2519,7 @@
     {
       "id": "elder_fashioned",
       "name": "Elder Fashioned",
-      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "category": "Craft",
       "glass": "rocks",
       "technique": "Stirred",
       "ice": "One large cube",
@@ -2561,7 +2558,7 @@
     {
       "id": "revolver",
       "name": "Revolver",
-      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "category": "Craft",
       "glass": "coupe",
       "technique": "Stirred",
       "ice": "",
@@ -2600,7 +2597,7 @@
     {
       "id": "west_indian",
       "name": "West Indian",
-      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "category": "Classics",
       "glass": "rocks",
       "technique": "Built",
       "ice": "Cubes",
@@ -2639,7 +2636,7 @@
     {
       "id": "japanese_cocktail",
       "name": "Japanese Cocktail",
-      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "category": "Classics",
       "glass": "coupe",
       "technique": "Stirred",
       "ice": "",
@@ -2678,7 +2675,7 @@
     {
       "id": "hanky_panky",
       "name": "Hanky Panky",
-      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "category": "Classics",
       "glass": "coupe",
       "technique": "Stirred",
       "ice": "",
@@ -2717,7 +2714,7 @@
     {
       "id": "tuxedo",
       "name": "Tuxedo",
-      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "category": "Classics",
       "glass": "coupe",
       "technique": "Stirred",
       "ice": "",
@@ -2771,7 +2768,7 @@
     {
       "id": "espresso_martini",
       "name": "Espresso Martini",
-      "category": "Desserts & Coffee",
+      "category": "Desserts",
       "glass": "coupe",
       "technique": "Shaken",
       "ice": "",
@@ -2814,9 +2811,37 @@
       "image": null
     },
     {
+      "id": "black_russian",
+      "name": "Black Russian",
+      "category": "Desserts",
+      "glass": "rocks",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#2b1a12",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "vodka",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "coffee_liqueur",
+          "role": "required",
+          "ml": 20
+        }
+      ],
+      "method": [
+        "Build vodka and coffee liqueur over ice in a rocks glass.",
+        "Stir briefly."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
       "id": "white_russian",
       "name": "White Russian",
-      "category": "Desserts & Coffee",
+      "category": "Desserts",
       "glass": "rocks",
       "technique": "Built",
       "ice": "Cubes",
@@ -2849,7 +2874,7 @@
     {
       "id": "mudslide",
       "name": "Mudslide",
-      "category": "Desserts & Coffee",
+      "category": "Desserts",
       "glass": "rocks",
       "technique": "Shaken",
       "ice": "Cubes",
@@ -2887,7 +2912,7 @@
     {
       "id": "b_52",
       "name": "B-52",
-      "category": "Desserts & Coffee",
+      "category": "Desserts",
       "glass": "shot",
       "technique": "Layered",
       "ice": "",
@@ -2921,7 +2946,7 @@
     {
       "id": "irish_coffee",
       "name": "Irish Coffee",
-      "category": "Desserts & Coffee",
+      "category": "Desserts",
       "glass": "cup",
       "technique": "Built",
       "ice": "None (hot)",
@@ -2968,7 +2993,7 @@
     {
       "id": "baby_guinness",
       "name": "Baby Guinness",
-      "category": "Desserts & Coffee",
+      "category": "Desserts",
       "glass": "shot",
       "technique": "Layered",
       "ice": "",
@@ -2996,7 +3021,7 @@
     {
       "id": "brandy_plush",
       "name": "Brandy Plush",
-      "category": "Desserts & Coffee",
+      "category": "Desserts",
       "glass": "coupe",
       "technique": "Shaken",
       "ice": "",
@@ -3048,7 +3073,7 @@
     {
       "id": "coffee_negroni",
       "name": "Coffee Negroni",
-      "category": "Desserts & Coffee",
+      "category": "Desserts",
       "glass": "rocks",
       "technique": "Stirred",
       "ice": "One large cube",

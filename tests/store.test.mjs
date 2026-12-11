@@ -5,7 +5,10 @@ import { Store } from "../js/store.js";
 import { createMockGitHub } from "./mock-github.mjs";
 
 const catalogue = JSON.parse(readFileSync(new URL("../data/catalogue.json", import.meta.url), "utf8"));
-const defaultInventory = readFileSync(new URL("../data/inventory.json", import.meta.url), "utf8");
+// Fixed test inventory, independent of the live data/inventory.json: bottles and liqueurs
+// available, fresh ingredients and mixers unavailable and unconfirmed.
+const defaultInventory = JSON.stringify({ schemaVersion: 1, updatedAt: "2026-12-11T21:00:00Z", items: catalogue.stockItems.map((s) => ({
+  id: s.id, name: s.name, available: s.section === "alcoholic", confirmed: s.section === "alcoholic", quantity: null })) }, null, 2);
 const PATH = "data/inventory.json";
 
 function memStorage() {

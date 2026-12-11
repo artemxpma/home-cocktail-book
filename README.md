@@ -127,7 +127,7 @@ python -m http.server 8765 &                  # then, with Playwright installed:
 node tests/e2e.mjs ./e2e-shots                # browser test: auth, save, conflict, reload, backup, mobile
 ```
 
-The tests cover the catalogue against the agreed list (52 cocktails, no excluded ones), alias normalisation, required/optional/garnish logic, token handling (never stored in `localStorage` by default and never rendered), SHA-based saving, merge and conflict handling, persistence across reloads, backup import/export, and mobile layout at 390 px.
+The tests cover the catalogue against the agreed list (53 cocktails, no excluded ones), alias normalisation, required/optional/garnish logic, token handling (never stored in `localStorage` by default and never rendered), SHA-based saving, merge and conflict handling, persistence across reloads, backup import/export, and mobile layout at 390 px.
 
 ## Security notes
 

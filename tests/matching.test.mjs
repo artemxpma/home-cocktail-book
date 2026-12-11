@@ -12,17 +12,17 @@ const index = buildIndex(catalogue);
 const availFrom = (ids) => availableIngredientSet(index, (id) => ids.has(id));
 
 test("catalogue matches the agreed list", () => {
-  assert.equal(catalogue.cocktails.length, 52);
+  assert.equal(catalogue.cocktails.length, 53);
   const expected = ["Bee's Knees", "Margarita", "Daiquiri", "Sidecar", "Whiskey Sour", "Gin Sour", "Casino", "Old Fashioned", "Fancy Free",
     "Between the Sheets", "Amaretto Sour", "Sazerac", "French Gimlet", "Mai Tai", "Negroni", "Martini",
     "Manhattan", "Toronto", "Americano", "French 75", "Gin & Tonic", "Tom Collins", "Moscow Mule", "Dark 'n' Stormy", "Tequila Sunrise",
     "Garibaldi", "Campari Soda", "Screwdriver", "Elderflower Collins", "Gin Gin Highball", "St-Germain Spritz", "Strawberry Vodka Cooler",
     "Godfather", "French Connection", "Jungle Bird", "Penicillin", "Improved Whiskey Cocktail", "Irish Whiskey Highball",
     "Elder Fashioned", "Revolver", "West Indian", "Japanese Cocktail", "Hanky Panky", "Tuxedo",
-    "Espresso Martini", "White Russian", "Mudslide", "B-52", "Irish Coffee", "Baby Guinness", "Brandy Plush", "Coffee Negroni"];
+    "Espresso Martini", "Black Russian", "White Russian", "Mudslide", "B-52", "Irish Coffee", "Baby Guinness", "Brandy Plush", "Coffee Negroni"];
   assert.deepEqual(catalogue.cocktails.map((c) => c.name), expected);
   for (const name of catalogue.cocktails.map((c) => c.name)) assert.ok(!/adapt|version\)/i.test(name), `adaptation belongs in notes: ${name}`);
-  for (const banned of ["Black Russian", "Cuba Libre", "Martinez", "Japanese Coffee Cocktail", "Mary Pickford", "Bloody Mary"]) {
+  for (const banned of ["Cuba Libre", "Martinez", "Japanese Coffee Cocktail", "Mary Pickford", "Bloody Mary"]) {
     assert.ok(!catalogue.cocktails.some((c) => c.name === banned), banned);
   }
 });
@@ -33,6 +33,11 @@ test("only the agreed glassware is used, and each one has a drawing", async () =
   assert.deepEqual(Object.keys(catalogue.glasses), agreed);
   assert.deepEqual(GLASS_IDS, agreed);
   for (const c of catalogue.cocktails) assert.ok(agreed.includes(c.glass), `${c.id}: ${c.glass}`);
+});
+
+test("four menu categories", () => {
+  assert.deepEqual(catalogue.categories, ["Classics", "Highballs", "Craft", "Desserts"]);
+  for (const c of catalogue.cocktails) assert.ok(catalogue.categories.includes(c.category), c.id);
 });
 
 test("every recipe uses ml or a named small measure, and generic ingredients only", () => {
@@ -102,7 +107,7 @@ test("with everything in stock, every non-pending cocktail is available", () => 
   const results = evaluateAll(index, availFrom(new Set(catalogue.stockItems.map((s) => s.id))));
   const counts = { available: 0, missing: 0, pending: 0 };
   for (const r of results.values()) counts[r.status]++;
-  assert.deepEqual(counts, { available: 52, missing: 0, pending: 0 });
+  assert.deepEqual(counts, { available: 53, missing: 0, pending: 0 });
 });
 
 test("spirits-only bar → stirred drinks available, citrus drinks missing", () => {
