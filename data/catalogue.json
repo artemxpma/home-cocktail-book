@@ -19,8 +19,7 @@
     "pint": "Pint glass (nonic)"
   },
   "excluded": [
-    "Mary Pickford",
-    "Bloody Mary"
+    "Mary Pickford"
   ],
   "ingredients": [
     {
@@ -2228,6 +2227,68 @@
       "notes": "Aged rum makes a richer version.",
       "image": null,
       "description": "Havana, around 1900: rum, newly arrived American cola and lime, toasted as “¡Por Cuba libre!” — free Cuba."
+    },
+    {
+      "id": "bloody_mary",
+      "name": "Bloody Mary",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Rolled",
+      "ice": "Cubes",
+      "color": "#b8322a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "vodka",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "tomato",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "worcestershire",
+          "role": "required",
+          "amount": "4 dashes"
+        },
+        {
+          "ingredient": "tabasco",
+          "role": "required",
+          "amount": "3 dashes"
+        },
+        {
+          "ingredient": "salt",
+          "role": "required",
+          "amount": "A pinch"
+        },
+        {
+          "ingredient": "black_pepper",
+          "role": "required",
+          "amount": "A pinch",
+          "label": "Freshly ground black pepper"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon wedge"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a shaker tin with ice.",
+        "Roll gently between two tins (pour back and forth) rather than shaking, so the tomato juice doesn't froth.",
+        "Strain into an ice-filled highball.",
+        "Garnish with a lemon wedge."
+      ],
+      "notes": "Adjust the hot sauce and pepper to taste. A celery stick is the classic extra garnish.",
+      "image": null,
+      "description": "Usually credited to Fernand Petiot at Harry's New York Bar in Paris in the 1920s, then refined with spice at the St. Regis in New York in the 1930s. The classic brunch and hangover drink."
     },
     {
       "id": "michelada",

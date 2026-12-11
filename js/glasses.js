@@ -65,14 +65,14 @@ const GLASS = {
     after: foot(104),
     extra: '<rect x="42" y="47" width="12" height="12" rx="2" transform="rotate(10 48 53)" class="ice"/>',
   },
-  // Nonic pint glass (bulge near the top), salted rim, foam head and a lime wedge.
+  // Nonic beer glass: short and wide, bulge near the top, salted rim, foam head and a lime wedge.
   pint: {
-    liquid: "M34.2 26 L34.5 31 Q32.6 35 34 41 L37.9 103 L62.1 103 L66 41 Q67.4 35 65.5 31 L65.8 26 Z",
-    outline: "M33 12 L33.4 30 Q31 35 32.8 41 L37 106 L63 106 L67.2 41 Q69 35 66.6 30 L67 12 Z M37.8 101 L62.2 101",
-    extra: '<path d="M34.1 19 L65.9 19 L65.8 26 L34.2 26 Z" class="foam"/>'
-      + '<rect x="40" y="48" width="14" height="14" rx="2" transform="rotate(8 47 55)" class="ice"/><rect x="46" y="70" width="13" height="13" rx="2" transform="rotate(-7 52 76)" class="ice"/>'
-      + '<path d="M33 12.6 L67 12.6" class="salt"/>'
-      + '<path d="M58 13 A10 10 0 0 1 74 7 Z" class="lime"/>',
+    liquid: "M27.2 43 L27.6 47 Q25 51 27 57 L31.9 103 L68.1 103 L73 57 Q75 51 72.4 47 L72.8 43 Z",
+    outline: "M26 30 L26.5 46 Q23.5 51 25.8 57 L31 106 L69 106 L74.2 57 Q76.5 51 73.5 46 L74 30 Z M31.8 101 L68.2 101",
+    extra: '<path d="M27.1 36 L72.9 36 L72.8 43 L27.2 43 Z" class="foam"/>'
+      + '<rect x="36" y="60" width="14" height="14" rx="2" transform="rotate(8 43 67)" class="ice"/><rect x="51" y="76" width="13" height="13" rx="2" transform="rotate(-7 57 82)" class="ice"/>'
+      + '<path d="M26 30.6 L74 30.6" class="salt"/>'
+      + '<path d="M63 31 A10 10 0 0 1 79 25 Z" class="lime"/>',
   },
 };
 
