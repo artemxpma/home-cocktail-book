@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T21:31:28.740Z",
+  "updatedAt": "2026-12-11T21:31:36.950Z",
   "items": [
     {
       "id": "absolut",
@@ -313,8 +313,8 @@
     {
       "id": "coffee",
       "name": "Espresso / Coffee",
-      "available": false,
-      "confirmed": false,
+      "available": true,
+      "confirmed": true,
       "quantity": null
     },
     {
