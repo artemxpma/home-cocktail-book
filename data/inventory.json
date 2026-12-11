@@ -94,6 +94,13 @@
       "quantity": null
     },
     {
+      "id": "lager",
+      "name": "Mexican Lager Beer",
+      "available": false,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
       "id": "disaronno",
       "name": "Disaronno Amaretto",
       "available": true,
@@ -220,6 +227,13 @@
       "quantity": null
     },
     {
+      "id": "tomato",
+      "name": "Tomato Juice",
+      "available": false,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
       "id": "simple_syrup",
       "name": "Simple / Demerara Syrup",
       "available": false,
@@ -311,8 +325,29 @@
       "quantity": null
     },
     {
+      "id": "worcestershire",
+      "name": "Worcestershire Sauce",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "tabasco",
+      "name": "Tabasco",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
       "id": "salt",
       "name": "Salt",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "black_pepper",
+      "name": "Black Pepper",
       "available": true,
       "confirmed": true,
       "quantity": null

@@ -15,7 +15,8 @@
     "shot": "Stemmed shot glass",
     "mug": "Moscow Mule copper mug",
     "cup": "Cup",
-    "wine": "Wine glass"
+    "wine": "Wine glass",
+    "pint": "Pint glass (nonic)"
   },
   "excluded": [
     "Mary Pickford",
@@ -105,6 +106,21 @@
       "recipeName": "Cognac",
       "aliases": [
         "Brandy"
+      ]
+    },
+    {
+      "id": "lager",
+      "name": "Lager Beer",
+      "recipeName": "Mexican lager beer",
+      "aliases": [
+        "Beer",
+        "Cerveza",
+        "Lager",
+        "Mexican lager",
+        "Corona",
+        "Modelo",
+        "Sol",
+        "Pacifico"
       ]
     },
     {
@@ -280,6 +296,15 @@
       ]
     },
     {
+      "id": "tomato",
+      "name": "Tomato Juice",
+      "recipeName": "Tomato Juice",
+      "aliases": [
+        "Tomato",
+        "Clamato"
+      ]
+    },
+    {
       "id": "simple_syrup",
       "name": "Simple Syrup",
       "recipeName": "Simple syrup",
@@ -391,12 +416,39 @@
       ]
     },
     {
+      "id": "worcestershire",
+      "name": "Worcestershire Sauce",
+      "recipeName": "Worcestershire Sauce",
+      "aliases": [
+        "Worcestershire",
+        "Lea & Perrins"
+      ]
+    },
+    {
+      "id": "tabasco",
+      "name": "Tabasco",
+      "recipeName": "Hot sauce (Tabasco)",
+      "aliases": [
+        "Hot sauce",
+        "Valentina",
+        "Chili sauce"
+      ]
+    },
+    {
       "id": "salt",
       "name": "Salt",
       "recipeName": "Salt",
       "aliases": [
         "Salt rim",
         "Flaky salt"
+      ]
+    },
+    {
+      "id": "black_pepper",
+      "name": "Black Pepper",
+      "recipeName": "Black Pepper",
+      "aliases": [
+        "Pepper"
       ]
     },
     {
@@ -576,6 +628,13 @@
       "provides": "cognac"
     },
     {
+      "id": "lager",
+      "name": "Mexican Lager Beer",
+      "section": "alcoholic",
+      "category": "Beer",
+      "provides": "lager"
+    },
+    {
       "id": "disaronno",
       "name": "Disaronno Amaretto",
       "section": "alcoholic",
@@ -705,6 +764,13 @@
       "provides": "pineapple"
     },
     {
+      "id": "tomato",
+      "name": "Tomato Juice",
+      "section": "non_alcoholic",
+      "category": "Juices & fresh",
+      "provides": "tomato"
+    },
+    {
       "id": "simple_syrup",
       "name": "Simple / Demerara Syrup",
       "section": "non_alcoholic",
@@ -796,11 +862,32 @@
       "provides": "egg"
     },
     {
+      "id": "worcestershire",
+      "name": "Worcestershire Sauce",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "worcestershire"
+    },
+    {
+      "id": "tabasco",
+      "name": "Tabasco",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "tabasco"
+    },
+    {
       "id": "salt",
       "name": "Salt",
       "section": "non_alcoholic",
       "category": "Other ingredients",
       "provides": "salt"
+    },
+    {
+      "id": "black_pepper",
+      "name": "Black Pepper",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "black_pepper"
     },
     {
       "id": "saline",
@@ -843,11 +930,7 @@
     "sugar_cube": "simple_syrup"
   },
   "retiredStock": [
-    "tomato",
-    "agave_syrup",
-    "worcestershire",
-    "tabasco",
-    "black_pepper"
+    "agave_syrup"
   ],
   "cocktails": [
     {
@@ -2145,6 +2228,69 @@
       "notes": "Aged rum makes a richer version.",
       "image": null,
       "description": "Havana, around 1900: rum, newly arrived American cola and lime, toasted as “¡Por Cuba libre!” — free Cuba."
+    },
+    {
+      "id": "michelada",
+      "name": "Michelada",
+      "category": "Highballs",
+      "glass": "pint",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#b4482a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "lager",
+          "role": "required",
+          "ml": 330
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "tomato",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "tabasco",
+          "role": "required",
+          "amount": "4 dashes"
+        },
+        {
+          "ingredient": "worcestershire",
+          "role": "required",
+          "amount": "3 dashes"
+        },
+        {
+          "ingredient": "black_pepper",
+          "role": "required",
+          "amount": "A pinch",
+          "label": "Freshly ground black pepper"
+        },
+        {
+          "ingredient": "salt",
+          "role": "garnish",
+          "label": "Salt rim"
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wedge"
+        }
+      ],
+      "method": [
+        "Run a lime wedge around the rim of a pint glass and dip it in salt.",
+        "Add lime juice, tomato juice, hot sauce, Worcestershire and pepper.",
+        "Fill the glass with ice.",
+        "Top slowly with ice-cold beer and stir gently.",
+        "Garnish with a lime wedge."
+      ],
+      "notes": "Use a light Mexican lager. Chili salt or Tajín on the rim adds extra heat.",
+      "image": null,
+      "description": "Mexico's beer cocktail: ice-cold lager with lime, salt and spice. The name is often explained as “mi chela helada” — my cold beer. Versions range from simple lime-and-salt to this savoury tomato style."
     },
     {
       "id": "elderflower_collins",

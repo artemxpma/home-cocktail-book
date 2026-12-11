@@ -12,11 +12,11 @@ const index = buildIndex(catalogue);
 const availFrom = (ids) => availableIngredientSet(index, (id) => ids.has(id));
 
 test("catalogue matches the agreed list", () => {
-  assert.equal(catalogue.cocktails.length, 56);
+  assert.equal(catalogue.cocktails.length, 57);
   const expected = ["Bee's Knees", "Margarita", "Daiquiri", "Sidecar", "Whiskey Sour", "Gin Sour", "Casino", "Old Fashioned", "Fancy Free",
     "Between the Sheets", "Amaretto Sour", "Sazerac", "French Gimlet", "Mai Tai", "Negroni", "Martini",
     "Manhattan", "Martinez", "Toronto", "Americano", "French 75", "Gin & Tonic", "Tom Collins", "Moscow Mule", "Dark 'n' Stormy", "Tequila Sunrise",
-    "Garibaldi", "Campari Soda", "Screwdriver", "Cuba Libre", "Elderflower Collins", "Gin Gin Highball", "St-Germain Spritz", "Strawberry Vodka Cooler",
+    "Garibaldi", "Campari Soda", "Screwdriver", "Cuba Libre", "Michelada", "Elderflower Collins", "Gin Gin Highball", "St-Germain Spritz", "Strawberry Vodka Cooler",
     "Godfather", "French Connection", "Jungle Bird", "Penicillin", "Improved Whiskey Cocktail", "Irish Whiskey Highball",
     "Elder Fashioned", "Revolver", "West Indian", "Japanese Cocktail", "Hanky Panky", "Tuxedo",
     "Espresso Martini", "Black Russian", "White Russian", "Mudslide", "B-52", "Irish Coffee", "Baby Guinness", "Brandy Plush", "Coffee Negroni", "Japanese Coffee Cocktail"];
@@ -29,7 +29,7 @@ test("catalogue matches the agreed list", () => {
 
 test("only the agreed glassware is used, and each one has a drawing", async () => {
   const { GLASS_IDS } = await import("../js/glasses.js");
-  const agreed = ["coupe", "rocks", "highball", "mai_tai", "shot", "mug", "cup", "wine"];
+  const agreed = ["coupe", "rocks", "highball", "mai_tai", "shot", "mug", "cup", "wine", "pint"];
   assert.deepEqual(Object.keys(catalogue.glasses), agreed);
   assert.deepEqual(GLASS_IDS, agreed);
   for (const c of catalogue.cocktails) assert.ok(agreed.includes(c.glass), `${c.id}: ${c.glass}`);
@@ -128,7 +128,7 @@ test("with everything in stock, every non-pending cocktail is available", () => 
   const results = evaluateAll(index, availFrom(new Set(catalogue.stockItems.map((s) => s.id))));
   const counts = { available: 0, missing: 0, pending: 0 };
   for (const r of results.values()) counts[r.status]++;
-  assert.deepEqual(counts, { available: 56, missing: 0, pending: 0 });
+  assert.deepEqual(counts, { available: 57, missing: 0, pending: 0 });
 });
 
 test("spirits-only bar → stirred drinks available, citrus drinks missing", () => {
