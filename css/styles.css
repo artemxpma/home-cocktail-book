@@ -212,24 +212,6 @@ main:focus, main:focus-visible { outline: none; }
 .glass.is-pending .line { stroke: var(--muted); stroke-dasharray: 3 3; }
 .photo { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* ---------------------------------------------------------------- recipe index */
-.recipe-index { max-width: 980px; margin: 0 auto; }
-.letter-group { display: grid; grid-template-columns: 64px 1fr; gap: 0 18px; border-top: 1px solid var(--line); padding: 14px 0; }
-.letter { font: 500 38px/1 var(--serif); color: var(--brass); margin: 6px 0 0; }
-.letter-group ul { list-style: none; margin: 0; padding: 0; }
-.index-row {
-  display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "name leader meta" "spec spec status";
-  gap: 2px 12px; align-items: baseline; text-decoration: none; color: inherit; padding: 10px 10px; border-radius: var(--radius-sm);
-}
-.index-row:hover { background: var(--panel); color: inherit; }
-.index-name { grid-area: name; font: 600 21px/1.2 var(--serif); }
-.index-leader { grid-area: leader; border-bottom: 1px dotted var(--line-strong); transform: translateY(-5px); }
-.index-meta { grid-area: meta; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.index-spec { grid-area: spec; font-size: 13px; color: var(--text-2); }
-.index-spec b { color: var(--brass-bright); font-weight: 600; }
-.index-status { grid-area: status; justify-self: end; }
-.index-row.status-missing .index-name { color: var(--text-2); }
-
 /* ---------------------------------------------------------------- recipe dialog */
 dialog { color: var(--text); }
 dialog::backdrop { background: rgba(5, 9, 7, 0.72); backdrop-filter: blur(3px); }
@@ -384,11 +366,6 @@ dialog::backdrop { background: rgba(5, 9, 7, 0.72); backdrop-filter: blur(3px); 
   .card-visual .glass { width: 62px; height: 74px; }
   .card-title { font-size: 21px; }
   .section-head h2 { font-size: 22px; white-space: normal; }
-  .letter-group { grid-template-columns: 1fr; }
-  .letter { font-size: 30px; margin: 0 0 4px 10px; }
-  .index-row { grid-template-columns: 1fr auto; grid-template-areas: "name name" "meta meta" "spec spec" "status status"; padding: 10px; }
-  .index-leader { display: none; }
-  .index-status { justify-self: start; margin-top: 4px; }
   .recipe-dialog { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; border-radius: 0; border: 0; }
   .recipe { padding: 22px 18px 34px; }
   .recipe-head { grid-template-columns: 96px 1fr; gap: 16px; padding-right: 30px; }

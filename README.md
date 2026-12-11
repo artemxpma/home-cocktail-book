@@ -106,7 +106,9 @@ Each cocktail has an `"image": null` field. Put a photo in `assets/photos/` (for
 2. Add the bottle to `stockItems` with `provides` set to that ingredient's id.
 3. Nothing else is needed. The app adds missing items to `inventory.json` (as unavailable) on the next save.
 
-Never rename an existing `id`, because inventory history and backups refer to it.
+Never rename an existing `id`, because inventory history and backups refer to it. To merge or retire an item, list it under `mergedStock` (for example `"demerara_syrup": "simple_syrup"`). Old inventory files and backups are then folded into the surviving item automatically.
+
+Simple and demerara syrup are a single shelf item, "Simple / Demerara Syrup". Recipes that taste better with demerara say so in their notes.
 
 ## Run locally
 

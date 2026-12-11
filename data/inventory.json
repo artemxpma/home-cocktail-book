@@ -178,13 +178,6 @@
       "quantity": null
     },
     {
-      "id": "orgeat",
-      "name": "Orgeat",
-      "available": true,
-      "confirmed": true,
-      "quantity": null
-    },
-    {
       "id": "angostura_aromatic",
       "name": "Angostura Aromatic Bitters",
       "available": true,
@@ -235,16 +228,9 @@
     },
     {
       "id": "simple_syrup",
-      "name": "Simple Syrup",
+      "name": "Simple / Demerara Syrup",
       "available": true,
       "confirmed": true,
-      "quantity": null
-    },
-    {
-      "id": "demerara_syrup",
-      "name": "Demerara Syrup",
-      "available": false,
-      "confirmed": false,
       "quantity": null
     },
     {
@@ -266,6 +252,13 @@
       "name": "Agave Syrup",
       "available": false,
       "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "orgeat",
+      "name": "Orgeat",
+      "available": true,
+      "confirmed": true,
       "quantity": null
     },
     {

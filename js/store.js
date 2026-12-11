@@ -97,9 +97,23 @@ export class Store extends EventTarget {
     if (!list) throw new GitHubError("Inventory file has no “items” list.", { kind: "invalid" });
     const values = new Map();
     const extras = [];
+    const merged = [];
+    const mergedStock = this.catalogue.mergedStock || {};
     for (const item of list) {
       if (item && this.index.stockById.has(item.id)) values.set(item.id, cleanValue(item));
+      else if (item && this.index.stockById.has(mergedStock[item.id])) merged.push(item);
       else if (item) extras.push(item);
+    }
+    // Retired items (e.g. Demerara Syrup → Simple / Demerara Syrup): available if either was.
+    for (const item of merged) {
+      const id = mergedStock[item.id];
+      const cur = values.get(id) || blankValue();
+      const old = cleanValue(item);
+      values.set(id, cleanValue({
+        available: cur.available || old.available,
+        confirmed: cur.confirmed || old.confirmed,
+        quantity: cur.quantity || old.quantity,
+      }));
     }
     for (const s of this.catalogue.stockItems) if (!values.has(s.id)) values.set(s.id, blankValue());
     return { values, extras, updatedAt: doc.updatedAt || null };

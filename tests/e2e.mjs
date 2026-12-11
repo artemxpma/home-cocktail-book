@@ -13,7 +13,12 @@ const BASE = process.env.BASE_URL || "http://localhost:8765/";
 const OUT = process.argv[2] || "./e2e-shots";
 mkdirSync(OUT, { recursive: true });
 const PATH = "data/inventory.json";
-const gh = createMockGitHub({ files: { [PATH]: readFileSync(new URL("../data/inventory.json", import.meta.url), "utf8") } });
+// Fixed test inventory (independent of the live data/inventory.json): every bottle and liqueur
+// available, fresh ingredients and mixers unavailable and unconfirmed.
+const catalogue = JSON.parse(readFileSync(new URL("../data/catalogue.json", import.meta.url), "utf8"));
+const FIXTURE = JSON.stringify({ schemaVersion: 1, updatedAt: "2026-12-11T21:00:00Z", items: catalogue.stockItems.map((s) => ({
+  id: s.id, name: s.name, available: s.section === "alcoholic", confirmed: s.section === "alcoholic", quantity: null })) }, null, 2);
+const gh = createMockGitHub({ files: { [PATH]: FIXTURE } });
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
 const results = [];
@@ -34,6 +39,7 @@ async function newPage(viewport) {
     const res = await gh.fetchImpl(req.url(), { method: req.method(), headers: req.headers().authorization ? { Authorization: req.headers().authorization } : {}, body: req.postData() });
     await route.fulfill({ status: res.status, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: await res.text() });
   });
+  await ctx.route(/^http:\/\/localhost:\d+\/data\/inventory\.json/, (route) => route.fulfill({ status: 200, contentType: "application/json", body: FIXTURE }));
   await page.addInitScript(() => localStorage.setItem("hcb.config", JSON.stringify({ owner: "me", repo: "home-cocktail-book", branch: "main", path: "data/inventory.json" })));
   return { ctx, page, errors };
 }
@@ -78,16 +84,6 @@ await step("recipe dialog opens with ml, method, glass and bottle notes", async 
   await page.screenshot({ path: `${OUT}/02-recipe-desktop.png` });
   await page.keyboard.press("Escape");
   await page.waitForFunction(() => !document.querySelector("#recipeDialog").open && !location.hash.includes("cocktail"));
-});
-
-await step("recipes A–Z index renders and filters ready-only", async () => {
-  await page.goto(BASE + "#/recipes");
-  await page.waitForSelector(".index-row");
-  assert.equal(await page.locator(".index-row").count(), 54);
-  await page.check("#recReady");
-  const ready = await page.locator(".index-row").count();
-  assert.ok(ready > 0 && ready < 54, String(ready));
-  await page.screenshot({ path: `${OUT}/03-recipes-desktop.png` });
 });
 
 await step("connect: wrong token shows error, token never rendered", async () => {
@@ -186,7 +182,7 @@ await step("export backup downloads JSON with all items", async () => {
   const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#exportBtn")]);
   const path = await dl.path();
   const json = JSON.parse(readFileSync(path, "utf8"));
-  assert.equal(json.items.length, 56);
+  assert.equal(json.items.length, catalogue.stockItems.length);
   assert.equal(json.kind, "inventory-backup");
 });
 
@@ -202,6 +198,25 @@ await step("disconnect removes the token", async () => {
   await page.click("#disconnectBtn");
   assert.equal(await page.evaluate(() => sessionStorage.getItem("hcb.token")), null);
   assert.match(await page.locator("#connStatus").textContent(), /Not connected/);
+});
+
+await step("Recipes tab is gone; old #/recipes links fall back to the menu", async () => {
+  await page.goto(BASE + "#/recipes");
+  await page.waitForSelector(".card");
+  assert.equal(await page.locator('[data-nav="recipes"]').count(), 0);
+});
+
+await step("simple/demerara merged; orgeat listed under syrups", async () => {
+  await page.goto(BASE + "#/inventory");
+  await page.waitForSelector('[data-row="simple_syrup"]');
+  assert.equal(await page.locator('[data-row="demerara_syrup"]').count(), 0);
+  const group = await page.locator('[data-row="orgeat"]').evaluate((r) => r.closest(".inv-group").querySelector(".inv-cat").textContent);
+  assert.equal(group, "Syrups & sweeteners");
+  await page.goto(BASE + "#/cocktail/old_fashioned");
+  await page.waitForSelector("#recipeDialog[open] .spec");
+  const t = await page.locator("#recipeDialog").textContent();
+  assert.ok(t.includes("Simple syrup") && t.includes("Demerara syrup is better"), "note shown");
+  await page.keyboard.press("Escape");
 });
 
 await step("no console errors on desktop", async () => { assert.deepEqual(errors, [], errors.join(" | ")); });
@@ -223,10 +238,6 @@ await step("mobile: menu, recipe and inventory fit the viewport", async () => {
   await m.page.waitForSelector(".inv-row");
   assert.ok((await overflow()) <= 0, `inventory overflows by ${await overflow()}px`);
   await m.page.screenshot({ path: `${OUT}/09-inventory-mobile.png` });
-  await m.page.goto(BASE + "#/recipes");
-  await m.page.waitForSelector(".index-row");
-  assert.ok((await overflow()) <= 0, `recipes overflows`);
-  await m.page.screenshot({ path: `${OUT}/10-recipes-mobile.png` });
   await m.page.goto(BASE + "#/settings");
   await m.page.waitForSelector("#tokenInput");
   assert.ok((await overflow()) <= 0, `settings overflows`);

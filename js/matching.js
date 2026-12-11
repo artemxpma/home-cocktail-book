@@ -85,6 +85,8 @@ export function resolveIngredient(name, index) {
 /** Resolve an inventory entry (from an imported backup) to a stock-item id. */
 export function resolveStockItem(entry, index) {
   if (entry?.id && index.stockById.has(entry.id)) return entry.id;
+  const mergedInto = index.catalogue.mergedStock?.[entry?.id];
+  if (mergedInto && index.stockById.has(mergedInto)) return mergedInto;
   const byName = index.nameToStock.get(normalizeName(entry?.name ?? entry?.id));
   if (byName) return byName;
   const ing = resolveIngredient(entry?.name ?? entry?.id ?? "", index);

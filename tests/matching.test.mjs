@@ -120,5 +120,5 @@ test("search is alias-aware and card ingredients skip bitters", () => {
   assert.ok(cocktailMatchesQuery(espresso, "kahlua", index));
   assert.ok(cocktailMatchesQuery(espresso, "coffee vodka", index));
   assert.ok(!cocktailMatchesQuery(espresso, "campari", index));
-  assert.deepEqual(mainIngredients(index.cocktailById.get("old_fashioned"), index), ["Bourbon or Rye Whiskey", "Demerara Syrup"]);
+  assert.deepEqual(mainIngredients(index.cocktailById.get("old_fashioned"), index), ["Bourbon or Rye Whiskey", "Simple Syrup"]);
 });

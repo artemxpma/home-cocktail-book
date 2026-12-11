@@ -304,19 +304,15 @@
     {
       "id": "simple_syrup",
       "name": "Simple Syrup",
-      "recipeName": "Simple Syrup",
+      "recipeName": "Simple syrup",
       "aliases": [
         "Sugar syrup",
-        "Gomme"
-      ]
-    },
-    {
-      "id": "demerara_syrup",
-      "name": "Demerara Syrup",
-      "recipeName": "Demerara Syrup",
-      "aliases": [
+        "Gomme",
+        "Demerara syrup",
+        "Demerara",
         "Rich demerara syrup",
-        "Brown sugar syrup"
+        "Brown sugar syrup",
+        "Simple / Demerara Syrup"
       ]
     },
     {
@@ -713,13 +709,6 @@
       "provides": "dry_vermouth"
     },
     {
-      "id": "orgeat",
-      "name": "Orgeat",
-      "section": "alcoholic",
-      "category": "Vermouth & modifiers",
-      "provides": "orgeat"
-    },
-    {
       "id": "angostura_aromatic",
       "name": "Angostura Aromatic Bitters",
       "section": "alcoholic",
@@ -770,17 +759,10 @@
     },
     {
       "id": "simple_syrup",
-      "name": "Simple Syrup",
+      "name": "Simple / Demerara Syrup",
       "section": "non_alcoholic",
       "category": "Syrups & sweeteners",
       "provides": "simple_syrup"
-    },
-    {
-      "id": "demerara_syrup",
-      "name": "Demerara Syrup",
-      "section": "non_alcoholic",
-      "category": "Syrups & sweeteners",
-      "provides": "demerara_syrup"
     },
     {
       "id": "honey_syrup",
@@ -802,6 +784,13 @@
       "section": "non_alcoholic",
       "category": "Syrups & sweeteners",
       "provides": "agave_syrup"
+    },
+    {
+      "id": "orgeat",
+      "name": "Orgeat",
+      "section": "non_alcoholic",
+      "category": "Syrups & sweeteners",
+      "provides": "orgeat"
     },
     {
       "id": "tonic",
@@ -930,6 +919,9 @@
       "provides": "olive"
     }
   ],
+  "mergedStock": {
+    "demerara_syrup": "simple_syrup"
+  },
   "cocktails": [
     {
       "id": "bees_knees",
@@ -1252,7 +1244,7 @@
           "ml": 60
         },
         {
-          "ingredient": "demerara_syrup",
+          "ingredient": "simple_syrup",
           "role": "required",
           "ml": 7.5
         },
@@ -1278,7 +1270,7 @@
         "Stir for 20–30 seconds.",
         "Express the orange peel over the drink and drop it in."
       ],
-      "notes": "",
+      "notes": "Demerara syrup is better here than plain simple syrup.",
       "image": null
     },
     {
@@ -1435,7 +1427,7 @@
           "ml": 60
         },
         {
-          "ingredient": "demerara_syrup",
+          "ingredient": "simple_syrup",
           "role": "required",
           "ml": 7.5
         },
@@ -1461,7 +1453,7 @@
         "Strain into the rinsed glass, no ice.",
         "Express the lemon peel over the top and discard."
       ],
-      "notes": "DRAFT ADAPTATION: assumes Angostura replaces Peychaud's (not in stock). Confirm against your version.",
+      "notes": "DRAFT ADAPTATION: assumes Angostura replaces Peychaud's (not in stock). Confirm against your version. Demerara syrup is better here than plain simple syrup.",
       "image": null
     },
     {
@@ -2377,7 +2369,7 @@
           "ml": 15
         },
         {
-          "ingredient": "demerara_syrup",
+          "ingredient": "simple_syrup",
           "role": "required",
           "ml": 15
         },
@@ -2392,7 +2384,7 @@
         "Strain over fresh ice in a rocks glass.",
         "Garnish."
       ],
-      "notes": "Originally made with blackstrap rum.",
+      "notes": "Originally made with blackstrap rum. Demerara syrup is better here than plain simple syrup.",
       "image": null
     },
     {
@@ -2461,7 +2453,7 @@
           "ml": 5
         },
         {
-          "ingredient": "demerara_syrup",
+          "ingredient": "simple_syrup",
           "role": "required",
           "ml": 5
         },
@@ -2486,7 +2478,7 @@
         "Strain over a large cube in a rocks glass.",
         "Garnish with a lemon twist."
       ],
-      "notes": "",
+      "notes": "Demerara syrup is better here than plain simple syrup.",
       "image": null
     },
     {
@@ -2947,7 +2939,7 @@
           "label": "Hot coffee"
         },
         {
-          "ingredient": "demerara_syrup",
+          "ingredient": "simple_syrup",
           "role": "required",
           "ml": 15
         },
@@ -2969,7 +2961,7 @@
         "Add whiskey, syrup and hot coffee; stir.",
         "Float the lightly whipped cream over the back of a spoon."
       ],
-      "notes": "",
+      "notes": "Demerara syrup is better here than plain simple syrup.",
       "image": null
     },
     {

@@ -176,3 +176,20 @@ test("backup export → import round-trip, with alias resolution and unknowns re
   assert.equal(store.value("kahlua").available, false);
   assert.throws(() => store.importBackup({ nope: true }), /no “items” list/);
 });
+
+test("legacy demerara_syrup in inventory/backup merges into simple_syrup", async () => {
+  const legacy = JSON.parse(defaultInventory);
+  legacy.items = legacy.items.filter((i) => i.id !== "simple_syrup");
+  legacy.items.push({ id: "simple_syrup", name: "Simple Syrup", available: false, confirmed: true, quantity: null });
+  legacy.items.push({ id: "demerara_syrup", name: "Demerara Syrup", available: true, confirmed: true, quantity: "300 ml" });
+  const { store, gh } = setup({ files: { [PATH]: JSON.stringify(legacy) } });
+  await store.connect(gh.token);
+  assert.equal(store.value("simple_syrup").available, true);
+  assert.equal(store.value("simple_syrup").quantity, "300 ml");
+  store.setItem("lime", { available: true });
+  await store.save();
+  const saved = gh.read(PATH);
+  assert.ok(!saved.items.some((i) => i.id === "demerara_syrup"), "retired id not written back");
+  const r = store.importBackup({ items: [{ id: "demerara_syrup", available: false }] });
+  assert.equal(r.recognised, 1);
+});

@@ -16,7 +16,6 @@ let store;
 const ui = {
   view: null,
   menu: { q: "", filter: "all", category: "all" },
-  recipes: { q: "", ready: false, technique: "all" },
   inventory: { q: "", category: "all", show: "all" },
   importMessage: "",
 };
@@ -65,7 +64,7 @@ function route() {
   }
   const dlg = $("#recipeDialog");
   if (dlg.open) dlg.close();
-  renderView(["menu", "recipes", "inventory", "settings"].includes(view) ? view : "menu");
+  renderView(["menu", "inventory", "settings"].includes(view) ? view : "menu");
 }
 
 function renderView(view) {
@@ -73,9 +72,9 @@ function renderView(view) {
   ui.view = view;
   $$("[data-nav]").forEach((a) => a.toggleAttribute("aria-current", a.dataset.nav === view));
   const main = $("#main");
-  ({ menu: renderMenu, recipes: renderRecipes, inventory: renderInventory, settings: renderSettings })[view](main);
+  ({ menu: renderMenu, inventory: renderInventory, settings: renderSettings })[view](main);
   if (changed) { window.scrollTo({ top: 0 }); main.focus({ preventScroll: true }); }
-  document.title = `${{ menu: "Menu", recipes: "Recipes", inventory: "Inventory", settings: "Settings" }[view]} — Home Cocktail Book`;
+  document.title = `${{ menu: "Menu", inventory: "Inventory", settings: "Settings" }[view]} — Home Cocktail Book`;
 }
 
 function onStoreChange(e) {
@@ -83,7 +82,6 @@ function onStoreChange(e) {
   const reason = e.detail.reason;
   if (store.conflict && !$("#conflictDialog").open) openConflict();
   if (ui.view === "menu") updateMenu();
-  if (ui.view === "recipes") updateRecipes();
   if (ui.view === "inventory") (reason === "edit" ? updateInventoryLight() : updateInventory());
   if (ui.view === "settings") updateSettings();
   if ($("#recipeDialog").open) refreshRecipe();
@@ -217,66 +215,6 @@ function card(c) {
       <p class="card-ings">${mains.map(h).join(" <span class=\"sep\">·</span> ")}</p>
       <div class="card-foot">${statusChip(c, r)}</div>
     </div></a>`;
-}
-
-// ------------------------------------------------------------------ RECIPES (index)
-function renderRecipes(main) {
-  const techniques = [...new Set(store.catalogue.cocktails.map((c) => c.technique).filter(Boolean))].sort();
-  main.innerHTML = `
-  <section class="view view-recipes">
-    <div class="page-head">
-      <p class="eyebrow">The recipe book</p>
-      <h1 class="display">Recipes, A to Z</h1>
-      <p class="page-sub">Every spec in millilitres. Spirits are listed by style, not brand — the bottle notes show what's on your shelf.</p>
-    </div>
-    <div class="toolbar" role="search">
-      <label class="field field-search"><span class="sr-only">Search recipes</span>
-        <input type="search" id="recSearch" placeholder="Search name, spirit or ingredient" value="${h(ui.recipes.q)}" autocomplete="off"></label>
-      <label class="field field-select"><span class="sr-only">Technique</span>
-        <select id="recTech"><option value="all">Any technique</option>${techniques.map((t) => `<option ${ui.recipes.technique === t ? "selected" : ""}>${h(t)}</option>`).join("")}</select></label>
-      <label class="check"><input type="checkbox" id="recReady" ${ui.recipes.ready ? "checked" : ""}> <span>Ready to make only</span></label>
-    </div>
-    <div id="recList" class="recipe-index"></div>
-  </section>`;
-  $("#recSearch").addEventListener("input", debounce((e) => { ui.recipes.q = e.target.value; updateRecipes(); }, 120));
-  $("#recTech").addEventListener("change", (e) => { ui.recipes.technique = e.target.value; updateRecipes(); });
-  $("#recReady").addEventListener("change", (e) => { ui.recipes.ready = e.target.checked; updateRecipes(); });
-  updateRecipes();
-}
-
-function specSummary(c) {
-  if (c.status === "pending") return "Recipe to confirm";
-  return c.ingredients.filter((l) => l.role !== "garnish").map((l) => {
-    const a = typeof l.ml === "number" ? formatAmount(l).replace(" ml", "") : "";
-    return `${a ? `<b>${h(a)}</b> ` : ""}${h(l.label || ingRecipeName(l.ingredient))}${l.role === "optional" ? " (opt.)" : ""}`;
-  }).join(" · ");
-}
-
-function updateRecipes() {
-  const list = $("#recList");
-  if (!list) return;
-  const { q, ready, technique } = ui.recipes;
-  const items = store.catalogue.cocktails
-    .filter((c) => (!ready || store.results.get(c.id).status === "available") && (technique === "all" || c.technique === technique) && cocktailMatchesQuery(c, q, store.index))
-    .sort((a, b) => a.name.localeCompare(b.name));
-  const groups = new Map();
-  for (const c of items) {
-    const letter = normalizeName(c.name)[0]?.toUpperCase() || "#";
-    if (!groups.has(letter)) groups.set(letter, []);
-    groups.get(letter).push(c);
-  }
-  list.innerHTML = items.length ? [...groups].map(([letter, cs]) => `
-    <section class="letter-group"><h2 class="letter">${h(letter)}</h2>
-      <ul>${cs.map((c) => {
-        const r = store.results.get(c.id);
-        return `<li><a class="index-row status-${r.status}" href="#/cocktail/${h(c.id)}">
-          <span class="index-name">${h(c.name)}${c.status === "draft" ? ` <span class="tag-draft">Draft</span>` : ""}</span>
-          <span class="index-leader" aria-hidden="true"></span>
-          <span class="index-meta">${h(c.technique || "—")} · ${h(store.catalogue.glasses[c.glass] || "")}</span>
-          <span class="index-spec">${specSummary(c)}</span>
-          <span class="index-status">${statusChip(c, r)}</span></a></li>`;
-      }).join("")}</ul></section>`).join("")
-    : `<p class="empty">No recipes match.</p>`;
 }
 
 // ------------------------------------------------------------------ RECIPE DIALOG
