@@ -1042,7 +1042,7 @@
         },
         {
           "ingredient": "egg",
-          "role": "optional",
+          "role": "required",
           "ml": 30,
           "label": "Egg white (about 1 egg)"
         },
@@ -1058,7 +1058,7 @@
         }
       ],
       "method": [
-        "Dry-shake all ingredients without ice for 10 seconds (if using egg white).",
+        "Dry-shake all ingredients without ice for 10 seconds.",
         "Add ice and shake hard for 10–12 seconds.",
         "Strain into a rocks glass over fresh ice."
       ],

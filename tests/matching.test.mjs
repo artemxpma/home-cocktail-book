@@ -98,12 +98,21 @@ test("required, optional and garnish lines are treated differently", () => {
   assert.equal(r.status, "missing");
   assert.deepEqual(r.missingRequired, ["lime"]);
 
-  // Whiskey Sour: egg white optional, cherry garnish → neither blocks
+  // Gin Sour: egg white optional, lemon twist garnish → neither blocks
+  const gs = index.cocktailById.get("gin_sour");
+  const r2 = evaluateCocktail(gs, availFrom(new Set(["beefeater", "simple_syrup"])));
+  assert.equal(r2.status, "missing");
+  const r3 = evaluateCocktail(gs, availFrom(new Set(["beefeater", "simple_syrup", "lemon"])));
+  assert.equal(r3.status, "available");
+  assert.deepEqual(r3.missingOptional, ["egg"]);
+
+  // Whiskey Sour: egg white is required; garnishes still never block
   const ws = index.cocktailById.get("whiskey_sour");
-  const r2 = evaluateCocktail(ws, availFrom(new Set(["bulleit_rye", "lemon", "simple_syrup"])));
-  assert.equal(r2.status, "available");
-  assert.deepEqual(r2.missingOptional, ["egg"]);
-  assert.deepEqual(r2.missingGarnish.sort(), ["angostura", "cherry"]);
+  const r4 = evaluateCocktail(ws, availFrom(new Set(["bulleit_rye", "lemon", "simple_syrup"])));
+  assert.deepEqual(r4.missingRequired, ["egg"]);
+  const r5 = evaluateCocktail(ws, availFrom(new Set(["bulleit_rye", "lemon", "simple_syrup", "egg"])));
+  assert.equal(r5.status, "available");
+  assert.deepEqual(r5.missingGarnish.sort(), ["angostura", "cherry"]);
 
   // Missing ingredients are listed once even if used twice (lemon juice + lemon twist)
   const bk = evaluateCocktail(index.cocktailById.get("bees_knees"), availFrom(new Set(["beefeater"])));
