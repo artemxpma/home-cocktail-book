@@ -52,6 +52,12 @@ await step("availability shown on cards matches logic (default stock)", async ()
   assert.match(await page.locator('a[href="#/cocktail/negroni"] .chip').textContent(), /Ready/);
   assert.match(await page.locator('a[href="#/cocktail/daiquiri"] .chip').textContent(), /Missing: Lime/);
   assert.match(await page.locator('a[href="#/cocktail/velvet_room"] .chip').textContent(), /Recipe to confirm/);
+  // Unavailable cocktails come after every available one, in a greyed section at the bottom.
+  const order = await page.locator(".card").evaluateAll((els) => els.map((e) => e.classList.contains("status-available")));
+  assert.equal(order.indexOf(false), order.lastIndexOf(true) + 1, "available cards first");
+  assert.equal(await page.locator(".menu-section-unavailable .card").count(), order.filter((x) => !x).length);
+  const filter = await page.locator(".menu-section-unavailable .card-visual").first().evaluate((e) => getComputedStyle(e).filter);
+  assert.match(filter, /grayscale/);
 });
 
 await step("alias search: 'kahlua' finds coffee-liqueur drinks", async () => {

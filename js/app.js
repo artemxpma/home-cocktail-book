@@ -176,20 +176,31 @@ function updateMenu() {
   const n = counts();
   $("#menuSummary").innerHTML = `<span class="big">${n.available}</span> of ${n.available + n.missing} cocktails ready to make with what's on the shelf${n.pending ? ` · ${n.pending} recipes to confirm` : ""}`;
   const { q, filter, category } = ui.menu;
-  let html = "";
-  for (const cat of store.catalogue.categories) {
-    if (category !== "all" && category !== cat) continue;
-    const items = store.catalogue.cocktails.filter((c) => {
-      if (c.category !== cat) return false;
-      const r = store.results.get(c.id);
-      if (filter === "ready" && r.status !== "available") return false;
-      if (filter === "missing" && r.status !== "missing") return false;
-      return cocktailMatchesQuery(c, q, store.index);
-    });
-    if (!items.length) continue;
-    html += `<section class="menu-section">
-      <header class="section-head"><h2>${h(cat)}</h2><span class="rule" aria-hidden="true"></span><span class="count">${items.length}</span></header>
+  const catOrder = new Map(store.catalogue.categories.map((c, i) => [c, i]));
+  const matches = store.catalogue.cocktails.filter((c) =>
+    (category === "all" || c.category === category) && cocktailMatchesQuery(c, q, store.index));
+  const section = (title, items, extraClass = "") => `<section class="menu-section ${extraClass}">
+      <header class="section-head"><h2>${h(title)}</h2><span class="rule" aria-hidden="true"></span><span class="count">${items.length}</span></header>
       <div class="cards">${items.map(card).join("")}</div></section>`;
+
+  let html = "";
+  // Ready to make: grouped by category, on top.
+  if (filter !== "missing") {
+    for (const cat of store.catalogue.categories) {
+      const items = matches.filter((c) => c.category === cat && store.results.get(c.id).status === "available");
+      if (items.length) html += section(cat, items);
+    }
+  }
+  // Not makeable right now (missing ingredients, then recipes still to record): greyed, at the bottom.
+  if (filter !== "ready") {
+    const rank = (c) => {
+      const r = store.results.get(c.id);
+      return r.status === "pending" ? 1000 : r.missingRequired.length;
+    };
+    const unavailable = matches
+      .filter((c) => store.results.get(c.id).status !== "available")
+      .sort((a, b) => rank(a) - rank(b) || catOrder.get(a.category) - catOrder.get(b.category) || a.name.localeCompare(b.name));
+    if (unavailable.length) html += section("Not available right now", unavailable, "menu-section-unavailable");
   }
   list.innerHTML = html || `<p class="empty">No cocktails match. <button type="button" class="link" id="clearMenu">Clear filters</button></p>`;
   $("#clearMenu")?.addEventListener("click", () => { Object.assign(ui.menu, { q: "", filter: "all", category: "all" }); renderMenu($("#main")); });
