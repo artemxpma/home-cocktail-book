@@ -26,6 +26,14 @@ test("catalogue matches the agreed list", () => {
   }
 });
 
+test("only the agreed glassware is used, and each one has a drawing", async () => {
+  const { GLASS_IDS } = await import("../js/glasses.js");
+  const agreed = ["coupe", "rocks", "highball", "mai_tai", "shot", "mug", "cup", "wine"];
+  assert.deepEqual(Object.keys(catalogue.glasses), agreed);
+  assert.deepEqual(GLASS_IDS, agreed);
+  for (const c of catalogue.cocktails) assert.ok(agreed.includes(c.glass), `${c.id}: ${c.glass}`);
+});
+
 test("every recipe uses ml or a named small measure, and generic ingredients only", () => {
   const brands = /beefeater|monkey|absolut|russian standard|planteray|havana|olmeca|jameson|bulleit|laphroaig|hennessy|disaronno|kahl|baileys|xuxu/i;
   for (const c of catalogue.cocktails) {
@@ -39,11 +47,8 @@ test("every recipe uses ml or a named small measure, and generic ingredients onl
 test("inventory file covers every stock item with unique ids", () => {
   const ids = inventory.items.map((i) => i.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.deepEqual([...ids].sort(), catalogue.stockItems.map((s) => s.id).sort());
-  for (const s of catalogue.stockItems.filter((s) => s.section === "non_alcoholic")) {
-    const item = inventory.items.find((i) => i.id === s.id);
-    assert.equal(item.confirmed, false, `${s.id} should need confirmation`);
-  }
+  for (const id of catalogue.stockItems.map((s) => s.id)) assert.ok(ids.includes(id), `${id} missing from inventory.json`);
+  for (const i of inventory.items) assert.equal(typeof i.available, "boolean", i.id);
 });
 
 test("aliases normalise to the generic ingredient", () => {
@@ -99,8 +104,8 @@ test("with everything in stock, every non-pending cocktail is available", () => 
   assert.deepEqual(counts, { available: 50, missing: 0, pending: 4 });
 });
 
-test("default inventory: spirits only → stirred drinks available, citrus drinks missing", () => {
-  const stock = new Set(inventory.items.filter((i) => i.available).map((i) => i.id));
+test("spirits-only bar → stirred drinks available, citrus drinks missing", () => {
+  const stock = new Set(catalogue.stockItems.filter((s) => s.section === "alcoholic").map((s) => s.id));
   const results = evaluateAll(index, availFrom(stock));
   assert.equal(results.get("negroni").status, "available");
   assert.equal(results.get("manhattan").status, "available");

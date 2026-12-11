@@ -1,67 +1,79 @@
 // Line-art glassware, drawn in brass with the drink's colour inside.
 // Used whenever a cocktail has no photograph (see "image" in catalogue.json).
+// Glass ids match catalogue.json → glasses.
+
+const foot = (y, w = 15) => `<path d="M${50 - w} ${y} Q50 ${y - 5} ${50 + w} ${y}" class="line"/>`;
 
 const GLASS = {
+  // Shallow, wide bowl on a stem.
   coupe: {
-    liquid: "M23 33 Q50 66 77 33 Z",
-    outline: "M17 29 Q50 74 83 29 M17 29 L83 29 M50 52 L50 101",
-    base: 104,
+    liquid: "M18.6 38 C20.5 50 35 55.6 50 55.6 C65 55.6 79.5 50 81.4 38 Z",
+    outline: "M16 31 C17 50 34 58 50 58 C66 58 83 50 84 31 Z M50 58 L50 101",
+    after: foot(104),
   },
-  nick_nora: {
-    liquid: "M30.5 31 C31 50 40 57 50 57 C60 57 69 50 69.5 31 Z",
-    outline: "M28 24 C28 52 39 60 50 60 C61 60 72 52 72 24 M28 24 L72 24 M50 60 L50 101",
-    base: 104,
-  },
+  // Short, heavy tumbler with a thick base.
   rocks: {
-    liquid: "M26.3 60 L28.3 101.5 L71.7 101.5 L73.7 60 Z",
-    outline: "M23 44 L27 104 L73 104 L77 44 Z",
-    extra: '<rect x="38" y="52" width="20" height="20" rx="2" transform="rotate(-9 48 62)" class="ice"/>',
+    liquid: "M26.4 58 L28.5 96 L71.5 96 L73.6 58 Z",
+    outline: "M23 42 L27 104 L73 104 L77 42 Z M28.5 96 L71.5 96",
+    extra: '<rect x="38" y="51" width="20" height="20" rx="2" transform="rotate(-9 48 61)" class="ice"/>',
   },
+  // Tall, straight glass.
   highball: {
-    liquid: "M33.6 34 L35.8 103.5 L64.2 103.5 L66.4 34 Z",
-    outline: "M32 18 L35 106 L65 106 L68 18 Z",
-    extra: '<rect x="40" y="44" width="15" height="15" rx="2" transform="rotate(8 47 51)" class="ice"/><rect x="45" y="64" width="14" height="14" rx="2" transform="rotate(-6 52 71)" class="ice"/>',
+    liquid: "M33.6 30 L35.6 99 L64.4 99 L66.4 30 Z",
+    outline: "M32 12 L35 106 L65 106 L68 12 Z M35.6 99 L64.4 99",
+    extra: '<rect x="40" y="40" width="15" height="15" rx="2" transform="rotate(8 47 47)" class="ice"/><rect x="45" y="62" width="14" height="14" rx="2" transform="rotate(-6 52 69)" class="ice"/>',
   },
-  collins: {
-    liquid: "M35.4 30 L36.8 103.5 L63.2 103.5 L64.6 30 Z",
-    outline: "M34 12 L36 106 L64 106 L66 12 Z",
-    extra: '<rect x="41" y="40" width="14" height="14" rx="2" transform="rotate(8 48 47)" class="ice"/><rect x="45" y="62" width="13" height="13" rx="2" transform="rotate(-6 51 68)" class="ice"/>',
+  // Footed, rounded tiki-style tumbler: crushed ice, mint and lime.
+  mai_tai: {
+    liquid: "M29.6 40 C29.8 62 34 78 42 84 Q50 88 58 84 C66 78 70.2 62 70.4 40 Z",
+    outline: "M28 24 C28 60 33 80 42 86 Q50 90 58 86 C67 80 72 60 72 24 Z M50 89 L50 100",
+    after: foot(104, 16),
+    extra: '<circle cx="40" cy="48" r="2.2" class="ice"/><circle cx="47" cy="45" r="2" class="ice"/><circle cx="55" cy="49" r="2.3" class="ice"/><circle cx="61" cy="45" r="1.8" class="ice"/><circle cx="44" cy="55" r="1.9" class="ice"/><circle cx="58" cy="57" r="2" class="ice"/>'
+      + '<path d="M58 24 C60 14 66 10 72 9 C70 15 65 20 58 24 Z M58 24 C55 15 49 12 44 12 C46 18 52 22 58 24 Z" class="mint"/>'
+      + '<path d="M30 26 A10 10 0 0 1 46 20 Z" class="lime"/>',
   },
-  flute: {
-    liquid: "M41.5 28 C40.5 52 43.5 64 50 67 C56.5 64 59.5 52 58.5 28 Z",
-    outline: "M40 16 C38 50 42 66 50 70 C58 66 62 50 60 16 Z M50 70 L50 101",
-    base: 104,
-    extra: '<circle cx="48" cy="54" r="1.1" class="bubble"/><circle cx="52" cy="44" r="0.9" class="bubble"/><circle cx="49" cy="36" r="0.8" class="bubble"/>',
-  },
-  wine: {
-    liquid: "M30.3 40 C31 56 39 63.5 50 63.5 C61 63.5 69 56 69.7 40 Z",
-    outline: "M30 22 C28 54 38 66 50 66 C62 66 72 54 70 22 Z M50 66 L50 101",
-    base: 104,
-  },
-  mug: {
-    liquid: "M30.5 50 L31.6 100 Q31.8 102 34 102 L66 102 Q68.2 102 68.4 100 L69.5 50 Z",
-    outline: "M28 38 L30 100 Q30.2 104 34 104 L66 104 Q69.8 104 70 100 L72 38 Z M71 52 C88 52 88 84 70 84",
-  },
+  // Small tulip bowl on a stem.
   shot: {
-    liquid: "M37.3 74 L39.6 102 L60.4 102 L62.7 74 Z",
-    outline: "M36 62 L39 104 L61 104 L64 62 Z",
+    liquid: "M37.2 52 L40.6 71 Q50 76 59.4 71 L62.8 52 Z",
+    outline: "M36 44 L40 72 Q50 78 60 72 L64 44 Z M50 76 L50 100",
+    after: foot(103, 12),
   },
-  irish_coffee: {
-    liquid: "M33.4 46 L35.6 80 Q36 82 39 82 L61 82 Q64 82 64.4 80 L66.6 46 Z",
-    outline: "M32 28 L35 80 Q35.6 84 40 84 L60 84 Q64.4 84 65 80 L68 28 Z M50 84 L50 99 M67 40 C80 40 80 64 66 64",
-    base: 102,
-    extra: '<path d="M33.1 38 L66.9 38 L66.6 46 L33.4 46 Z" class="cream"/>',
+  // Hammered copper barrel mug with a lime wedge.
+  mug: {
+    solid: "M31 38 C27 58 27 86 32 104 L68 104 C73 86 73 58 69 38 Z",
+    outline: "M31 38 C27 58 27 86 32 104 L68 104 C73 86 73 58 69 38 Z M31 38 L69 38 M70.5 50 C87 50 89 84 70.5 88 M70.8 56 C81 57 82 79 70.6 81",
+    extra: '<circle cx="40" cy="56" r="1.4" class="dent"/><circle cx="56" cy="62" r="1.6" class="dent"/><circle cx="46" cy="74" r="1.3" class="dent"/><circle cx="60" cy="84" r="1.5" class="dent"/><circle cx="38" cy="90" r="1.3" class="dent"/><circle cx="52" cy="94" r="1.2" class="dent"/>'
+      + '<path d="M36 38 A11 11 0 0 1 54 31 Z" class="lime"/>',
+  },
+  // Plain cup and saucer, with a cream top and steam.
+  cup: {
+    liquid: "M29 62 L31.4 88 Q32.4 95 40 95 L60 95 Q67.6 95 68.6 88 L71 62 Z",
+    outline: "M28 56 L31 88 Q32 97 40 97 L60 97 Q68 97 69 88 L72 56 Z M70.7 64 C84 64 85 84 69.4 85 M16 102 Q50 108 84 102",
+    extra: '<path d="M28.6 58 L71.4 58 L70.8 66 L29.2 66 Z" class="cream"/>'
+      + '<path d="M42 48 C38 43 46 39 42 33 M52 48 C48 43 56 39 52 33" class="steam"/>',
+  },
+  // Rounded wine glass on a tall stem.
+  wine: {
+    liquid: "M28.9 42 C29.5 57 37 65.5 50 66 C63 65.5 70.5 57 71.1 42 Z",
+    outline: "M32 20 C24 40 28 66 50 68 C72 66 76 40 68 20 Z M50 68 L50 101",
+    after: foot(104),
+    extra: '<rect x="42" y="47" width="12" height="12" rx="2" transform="rotate(10 48 53)" class="ice"/>',
   },
 };
 
 const safeColor = (c) => (/^#[0-9a-f]{3,8}$/i.test(c || "") ? c : "#c9a45c");
 
+export const GLASS_IDS = Object.keys(GLASS);
+
 export function glassSVG(glass, color, { pending = false, title = "" } = {}) {
   const g = GLASS[glass] || GLASS.coupe;
-  const base = g.base ? `<path d="M${50 - 15} ${g.base} Q50 ${g.base - 5} ${50 + 15} ${g.base}" class="line"/>` : "";
-  const liquid = pending ? "" : `<path d="${g.liquid}" fill="${safeColor(color)}" class="liquid"/>`;
-  return `<svg viewBox="0 0 100 120" class="glass${pending ? " is-pending" : ""}" role="img" aria-label="${title ? title.replace(/"/g, "&quot;") : "Glass illustration"}">
-    ${liquid}${pending ? "" : g.extra || ""}
-    <path d="${g.outline}" class="line"/>${base}
+  let fill = "";
+  if (!pending) {
+    if (g.solid) fill = `<path d="${g.solid}" class="copper"/>`;
+    else fill = `<path d="${g.liquid}" fill="${safeColor(color)}" class="liquid"/>`;
+  }
+  return `<svg viewBox="0 0 100 120" class="glass glass-${glass}${pending ? " is-pending" : ""}" role="img" aria-label="${title ? title.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]) : "Glass illustration"}">
+    ${fill}${pending ? "" : g.extra || ""}
+    <path d="${g.outline}" class="line"/>${g.after || ""}
   </svg>`;
 }

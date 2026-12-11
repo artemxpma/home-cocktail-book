@@ -204,6 +204,11 @@ main:focus, main:focus-visible { outline: none; }
 .glass .ice { fill: rgba(255,255,255,.1); stroke: rgba(255,255,255,.35); stroke-width: 0.8; }
 .glass .bubble { fill: rgba(255,255,255,.6); }
 .glass .cream { fill: #efe6d2; opacity: 0.92; }
+.glass .copper { fill: #b8673a; opacity: 0.55; }
+.glass .dent { fill: rgba(255,220,180,.35); }
+.glass .lime { fill: #9cbf4a; stroke: #d6e8a8; stroke-width: 0.8; opacity: 0.9; }
+.glass .mint { fill: #4f8f4a; opacity: 0.9; }
+.glass .steam { fill: none; stroke: rgba(236,229,211,.35); stroke-width: 1.3; stroke-linecap: round; }
 .glass.is-pending .line { stroke: var(--muted); stroke-dasharray: 3 3; }
 .photo { display: block; width: 100%; height: 100%; object-fit: cover; }
 

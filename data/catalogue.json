@@ -12,15 +12,13 @@
   ],
   "glasses": {
     "coupe": "Coupe",
-    "nick_nora": "Nick & Nora / Martini glass",
     "rocks": "Rocks glass",
     "highball": "Highball",
-    "collins": "Collins glass",
-    "flute": "Champagne flute",
-    "wine": "Wine glass",
-    "mug": "Copper mug",
-    "shot": "Shot glass",
-    "irish_coffee": "Irish coffee glass"
+    "mai_tai": "Mai Tai glass",
+    "shot": "Stemmed shot glass",
+    "mug": "Moscow Mule copper mug",
+    "cup": "Cup",
+    "wine": "Wine glass"
   },
   "excluded": [
     "Black Russian",
@@ -1509,7 +1507,7 @@
       "id": "mai_tai",
       "name": "Mai Tai (Cointreau version)",
       "category": "Classics & Sours",
-      "glass": "rocks",
+      "glass": "mai_tai",
       "technique": "Shaken",
       "ice": "Crushed",
       "color": "#d38a3c",
@@ -1553,7 +1551,7 @@
       ],
       "method": [
         "Shake all ingredients with ice.",
-        "Strain over crushed ice in a rocks glass.",
+        "Strain over crushed ice in a Mai Tai glass.",
         "Garnish with a mint sprig and the spent lime shell."
       ],
       "notes": "Cointreau stands in for orange curaçao.",
@@ -1602,7 +1600,7 @@
       "id": "martini",
       "name": "Martini",
       "category": "Classics & Spirit-Forward",
-      "glass": "nick_nora",
+      "glass": "coupe",
       "technique": "Stirred",
       "ice": "",
       "color": "#f2f0e2",
@@ -1636,7 +1634,7 @@
       ],
       "method": [
         "Stir gin, vermouth and bitters with ice for 30 seconds.",
-        "Strain into a chilled Nick & Nora or martini glass.",
+        "Strain into a chilled coupe.",
         "Garnish with a lemon twist or an olive."
       ],
       "notes": "",
@@ -1769,7 +1767,7 @@
       "id": "french_75",
       "name": "French 75",
       "category": "Highballs",
-      "glass": "flute",
+      "glass": "coupe",
       "technique": "Shaken & topped",
       "ice": "",
       "color": "#f3e7b0",
@@ -1803,7 +1801,7 @@
       ],
       "method": [
         "Shake gin, lemon and syrup with ice.",
-        "Strain into a chilled flute.",
+        "Strain into a chilled coupe.",
         "Top with sparkling wine.",
         "Garnish with a lemon twist."
       ],
@@ -1848,7 +1846,7 @@
       "id": "tom_collins",
       "name": "Tom Collins",
       "category": "Highballs",
-      "glass": "collins",
+      "glass": "highball",
       "technique": "Shaken & topped",
       "ice": "Cubes",
       "color": "#f1edcf",
@@ -1887,7 +1885,7 @@
       ],
       "method": [
         "Shake gin, lemon and syrup with ice.",
-        "Strain into an ice-filled Collins glass.",
+        "Strain into an ice-filled highball.",
         "Top with soda water and garnish."
       ],
       "notes": "",
@@ -2125,7 +2123,7 @@
       "id": "elderflower_collins",
       "name": "Elderflower Collins",
       "category": "Highballs",
-      "glass": "collins",
+      "glass": "highball",
       "technique": "Shaken & topped",
       "ice": "Cubes",
       "color": "#eef0d6",
@@ -2159,7 +2157,7 @@
       ],
       "method": [
         "Shake gin, St-Germain and lemon with ice.",
-        "Strain into an ice-filled Collins glass.",
+        "Strain into an ice-filled highball.",
         "Top with soda water."
       ],
       "notes": "",
@@ -2920,7 +2918,7 @@
         }
       ],
       "method": [
-        "Pour coffee liqueur into a shot glass.",
+        "Pour coffee liqueur into a stemmed shot glass.",
         "Layer Irish cream over the back of a bar spoon.",
         "Layer orange liqueur on top."
       ],
@@ -2931,7 +2929,7 @@
       "id": "irish_coffee",
       "name": "Irish Coffee",
       "category": "Desserts & Coffee",
-      "glass": "irish_coffee",
+      "glass": "cup",
       "technique": "Built",
       "ice": "None (hot)",
       "color": "#4a2c1c",
@@ -2967,7 +2965,7 @@
         }
       ],
       "method": [
-        "Warm the glass with hot water and discard.",
+        "Warm the cup with hot water and discard.",
         "Add whiskey, syrup and hot coffee; stir.",
         "Float the lightly whipped cream over the back of a spoon."
       ],
@@ -2996,7 +2994,7 @@
         }
       ],
       "method": [
-        "Pour coffee liqueur into a shot glass.",
+        "Pour coffee liqueur into a stemmed shot glass.",
         "Gently float Irish cream on top over the back of a bar spoon."
       ],
       "notes": "",
