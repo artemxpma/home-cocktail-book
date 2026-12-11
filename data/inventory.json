@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T21:31:38.601Z",
+  "updatedAt": "2026-12-11T21:31:43.063Z",
   "items": [
     {
       "id": "absolut",
@@ -334,36 +334,36 @@
     {
       "id": "worcestershire",
       "name": "Worcestershire Sauce",
-      "available": false,
-      "confirmed": false,
+      "available": true,
+      "confirmed": true,
       "quantity": null
     },
     {
       "id": "tabasco",
       "name": "Tabasco",
-      "available": false,
-      "confirmed": false,
+      "available": true,
+      "confirmed": true,
       "quantity": null
     },
     {
       "id": "salt",
       "name": "Salt",
-      "available": false,
-      "confirmed": false,
+      "available": true,
+      "confirmed": true,
       "quantity": null
     },
     {
       "id": "black_pepper",
       "name": "Black Pepper",
-      "available": false,
-      "confirmed": false,
+      "available": true,
+      "confirmed": true,
       "quantity": null
     },
     {
       "id": "saline",
       "name": "Saline Solution",
-      "available": false,
-      "confirmed": false,
+      "available": true,
+      "confirmed": true,
       "quantity": null
     },
     {
