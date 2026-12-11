@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T23:56:36.506Z",
+  "updatedAt": "2026-12-11T23:56:40.903Z",
   "items": [
     {
       "id": "absolut",
@@ -410,6 +410,7 @@
     "french_connection",
     "french_gimlet",
     "garibaldi",
+    "gimlet",
     "gin_and_tonic",
     "gin_gin_highball",
     "gin_sour",
