@@ -14,7 +14,7 @@
     "coupe": "Coupe",
     "rocks": "Rocks glass",
     "highball": "Highball",
-    "mai_tai": "Mai Tai glass",
+    "mai_tai": "Ceramic tiki mug",
     "shot": "Stemmed shot glass",
     "mug": "Moscow Mule copper mug",
     "cup": "Cup",
@@ -308,6 +308,9 @@
       "aliases": [
         "Sugar syrup",
         "Gomme",
+        "Sugar cube",
+        "Sugar cubes",
+        "Sugar",
         "Demerara syrup",
         "Demerara",
         "Rich demerara syrup",
@@ -336,16 +339,6 @@
       "aliases": [
         "Agave nectar",
         "Agave"
-      ]
-    },
-    {
-      "id": "sugar_cube",
-      "name": "Sugar Cubes",
-      "recipeName": "Sugar cube",
-      "aliases": [
-        "Sugar cube",
-        "Sugar lump",
-        "Sugar"
       ]
     },
     {
@@ -803,13 +796,6 @@
       "provides": "orgeat"
     },
     {
-      "id": "sugar_cube",
-      "name": "Sugar Cubes",
-      "section": "non_alcoholic",
-      "category": "Syrups & sweeteners",
-      "provides": "sugar_cube"
-    },
-    {
       "id": "tonic",
       "name": "Tonic Water",
       "section": "non_alcoholic",
@@ -937,7 +923,8 @@
     }
   ],
   "mergedStock": {
-    "demerara_syrup": "simple_syrup"
+    "demerara_syrup": "simple_syrup",
+    "sugar_cube": "simple_syrup"
   },
   "cocktails": [
     {
@@ -1430,7 +1417,7 @@
     },
     {
       "id": "sazerac",
-      "name": "Sazerac (adapted)",
+      "name": "Sazerac",
       "category": "Classics & Sours",
       "glass": "rocks",
       "technique": "Stirred",
@@ -1514,7 +1501,7 @@
     },
     {
       "id": "mai_tai",
-      "name": "Mai Tai (Cointreau version)",
+      "name": "Mai Tai",
       "category": "Classics & Sours",
       "glass": "mai_tai",
       "technique": "Shaken",
@@ -1560,10 +1547,10 @@
       ],
       "method": [
         "Shake all ingredients with ice.",
-        "Strain over crushed ice in a Mai Tai glass.",
+        "Strain over crushed ice in a tiki mug.",
         "Garnish with a mint sprig and the spent lime shell."
       ],
-      "notes": "Cointreau stands in for orange curaçao.",
+      "notes": "Cointreau version: Cointreau stands in for orange curaçao.",
       "image": null
     },
     {
@@ -2406,7 +2393,7 @@
     },
     {
       "id": "penicillin",
-      "name": "Penicillin (adapted)",
+      "name": "Penicillin",
       "category": "Whiskey & Spirit-Forward / Craft & Modern",
       "glass": "rocks",
       "technique": "Shaken",
@@ -2573,7 +2560,7 @@
     },
     {
       "id": "revolver",
-      "name": "Revolver (rye adaptation)",
+      "name": "Revolver",
       "category": "Whiskey & Spirit-Forward / Craft & Modern",
       "glass": "coupe",
       "technique": "Stirred",
@@ -2607,7 +2594,7 @@
         "Stir for 20–30 seconds until well chilled.",
         "Strain into a chilled coupe."
       ],
-      "notes": "Rye in place of the original high-rye bourbon.",
+      "notes": "Rye adaptation: rye in place of the original high-rye bourbon.",
       "image": null
     },
     {
@@ -2636,19 +2623,17 @@
           "ml": 5
         },
         {
-          "ingredient": "sugar_cube",
+          "ingredient": "simple_syrup",
           "role": "required",
-          "amount": "1 cube"
+          "ml": 5
         }
       ],
       "method": [
-        "Put the sugar cube in a rocks glass.",
-        "Add the bitters drop by drop onto the cube.",
-        "Muddle gently until the sugar dissolves.",
+        "Add the syrup and bitters to a rocks glass.",
         "Add the lemon juice and gin.",
         "Add ice and stir until well chilled."
       ],
-      "notes": "Built and stirred in the glass, Savoy-style. 5 ml lemon juice = 1 teaspoon.",
+      "notes": "Built and stirred in the glass, Savoy-style. Originally made with a sugar cube muddled with the bitters; 5 ml syrup replaces it. 5 ml = 1 teaspoon.",
       "image": null
     },
     {
@@ -2781,34 +2766,6 @@
         "Strain into a chilled coupe."
       ],
       "notes": "This is the Tuxedo No. 2.",
-      "image": null
-    },
-    {
-      "id": "botanical_white_sour",
-      "name": "Botanical White Sour",
-      "category": "Whiskey & Spirit-Forward / Craft & Modern",
-      "glass": "coupe",
-      "technique": "",
-      "ice": "",
-      "color": "#efe9d6",
-      "status": "pending",
-      "ingredients": [],
-      "method": [],
-      "notes": "Recipe to confirm — not in the agreed specification.",
-      "image": null
-    },
-    {
-      "id": "velvet_room",
-      "name": "Velvet Room",
-      "category": "Whiskey & Spirit-Forward / Craft & Modern",
-      "glass": "coupe",
-      "technique": "",
-      "ice": "",
-      "color": "#6b2430",
-      "status": "pending",
-      "ingredients": [],
-      "method": [],
-      "notes": "Recipe to confirm — not in the agreed specification.",
       "image": null
     },
     {
@@ -3041,13 +2998,51 @@
       "name": "Brandy Plush",
       "category": "Desserts & Coffee",
       "glass": "coupe",
-      "technique": "",
+      "technique": "Shaken",
       "ice": "",
-      "color": "#c88a5a",
-      "status": "pending",
-      "ingredients": [],
-      "method": [],
-      "notes": "Recipe to confirm — not in the agreed specification.",
+      "color": "#c9a27e",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "cognac",
+          "role": "required",
+          "ml": 50,
+          "label": "Brandy / cognac"
+        },
+        {
+          "ingredient": "cream",
+          "role": "required",
+          "ml": 20,
+          "label": "Cream (35%)"
+        },
+        {
+          "ingredient": "coffee_liqueur",
+          "role": "required",
+          "ml": 10
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 10
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "1 dash"
+        },
+        {
+          "ingredient": "nutmeg",
+          "role": "garnish",
+          "label": "Freshly grated nutmeg"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a shaker with ice.",
+        "Shake hard.",
+        "Strain into a chilled coupe.",
+        "Grate fresh nutmeg over the top."
+      ],
+      "notes": "Traditionally served in a Nick & Nora or a coupe. Demerara syrup is better here than plain simple syrup.",
       "image": null
     },
     {

@@ -46,10 +46,10 @@ async function newPage(viewport) {
 
 const { ctx, page, errors } = await newPage({ width: 1366, height: 900 });
 
-await step("menu loads without a token and shows 54 cocktails", async () => {
+await step("menu loads without a token and shows every cocktail", async () => {
   await page.goto(BASE);
   await page.waitForSelector(".card");
-  assert.equal(await page.locator(".card").count(), 54);
+  assert.equal(await page.locator(".card").count(), catalogue.cocktails.length);
   assert.match(await page.locator("#syncPill").textContent(), /Read-only/);
   await page.screenshot({ path: `${OUT}/01-menu-desktop.png`, fullPage: false });
 });
@@ -57,7 +57,6 @@ await step("menu loads without a token and shows 54 cocktails", async () => {
 await step("availability shown on cards matches logic (default stock)", async () => {
   assert.match(await page.locator('a[href="#/cocktail/negroni"] .chip').textContent(), /Ready/);
   assert.match(await page.locator('a[href="#/cocktail/daiquiri"] .chip').textContent(), /Missing: Lime/);
-  assert.match(await page.locator('a[href="#/cocktail/velvet_room"] .chip').textContent(), /Recipe to confirm/);
   // Unavailable cocktails come after every available one, in a greyed section at the bottom.
   const order = await page.locator(".card").evaluateAll((els) => els.map((e) => e.classList.contains("status-available")));
   assert.equal(order.indexOf(false), order.lastIndexOf(true) + 1, "available cards first");
@@ -70,7 +69,7 @@ await step("alias search: 'kahlua' finds coffee-liqueur drinks", async () => {
   await page.fill("#menuSearch", "kahlua");
   await page.waitForTimeout(250);
   const names = await page.locator(".card-title").allTextContents();
-  assert.ok(names.includes("Espresso Martini") && names.includes("Revolver (rye adaptation)"), names.join(","));
+  assert.ok(names.includes("Espresso Martini") && names.includes("Revolver"), names.join(","));
   assert.ok(!names.includes("Negroni"));
   await page.fill("#menuSearch", "");
   await page.waitForTimeout(200);

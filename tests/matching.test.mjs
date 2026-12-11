@@ -12,15 +12,16 @@ const index = buildIndex(catalogue);
 const availFrom = (ids) => availableIngredientSet(index, (id) => ids.has(id));
 
 test("catalogue matches the agreed list", () => {
-  assert.equal(catalogue.cocktails.length, 54);
+  assert.equal(catalogue.cocktails.length, 52);
   const expected = ["Bee's Knees", "Margarita", "Daiquiri", "Sidecar", "Whiskey Sour", "Gin Sour", "Casino", "Old Fashioned", "Fancy Free",
-    "Between the Sheets", "Amaretto Sour", "Sazerac (adapted)", "French Gimlet", "Mai Tai (Cointreau version)", "Negroni", "Martini",
+    "Between the Sheets", "Amaretto Sour", "Sazerac", "French Gimlet", "Mai Tai", "Negroni", "Martini",
     "Manhattan", "Toronto", "Americano", "French 75", "Gin & Tonic", "Tom Collins", "Moscow Mule", "Dark 'n' Stormy", "Tequila Sunrise",
     "Garibaldi", "Campari Soda", "Screwdriver", "Elderflower Collins", "Gin Gin Highball", "St-Germain Spritz", "Strawberry Vodka Cooler",
-    "Godfather", "French Connection", "Jungle Bird", "Penicillin (adapted)", "Improved Whiskey Cocktail", "Irish Whiskey Highball",
-    "Elder Fashioned", "Revolver (rye adaptation)", "West Indian", "Japanese Cocktail", "Hanky Panky", "Tuxedo", "Botanical White Sour",
-    "Velvet Room", "Espresso Martini", "White Russian", "Mudslide", "B-52", "Irish Coffee", "Baby Guinness", "Brandy Plush", "Coffee Negroni"];
+    "Godfather", "French Connection", "Jungle Bird", "Penicillin", "Improved Whiskey Cocktail", "Irish Whiskey Highball",
+    "Elder Fashioned", "Revolver", "West Indian", "Japanese Cocktail", "Hanky Panky", "Tuxedo",
+    "Espresso Martini", "White Russian", "Mudslide", "B-52", "Irish Coffee", "Baby Guinness", "Brandy Plush", "Coffee Negroni"];
   assert.deepEqual(catalogue.cocktails.map((c) => c.name), expected);
+  for (const name of catalogue.cocktails.map((c) => c.name)) assert.ok(!/adapt|version\)/i.test(name), `adaptation belongs in notes: ${name}`);
   for (const banned of ["Black Russian", "Cuba Libre", "Martinez", "Japanese Coffee Cocktail", "Mary Pickford", "Bloody Mary"]) {
     assert.ok(!catalogue.cocktails.some((c) => c.name === banned), banned);
   }
@@ -93,7 +94,7 @@ test("required, optional and garnish lines are treated differently", () => {
 });
 
 test("pending recipes are never reported as available or missing", () => {
-  const r = evaluateCocktail(index.cocktailById.get("velvet_room"), availFrom(new Set(catalogue.stockItems.map((s) => s.id))));
+  const r = evaluateCocktail({ id: "x", status: "pending", ingredients: [] }, availFrom(new Set(catalogue.stockItems.map((s) => s.id))));
   assert.equal(r.status, "pending");
 });
 
@@ -101,7 +102,7 @@ test("with everything in stock, every non-pending cocktail is available", () => 
   const results = evaluateAll(index, availFrom(new Set(catalogue.stockItems.map((s) => s.id))));
   const counts = { available: 0, missing: 0, pending: 0 };
   for (const r of results.values()) counts[r.status]++;
-  assert.deepEqual(counts, { available: 51, missing: 0, pending: 3 });
+  assert.deepEqual(counts, { available: 52, missing: 0, pending: 0 });
 });
 
 test("spirits-only bar → stirred drinks available, citrus drinks missing", () => {

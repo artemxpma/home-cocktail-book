@@ -91,8 +91,9 @@ data/inventory.json   shared availability (written by the app)
 
 ### Recipes that need your input
 
-- **To record** (`pending`): Botanical White Sour, Velvet Room, Brandy Plush.
-- **Drafts to confirm** (`draft`): Sazerac (adapted), Penicillin (adapted), Gin Gin Highball, Strawberry Vodka Cooler, Elder Fashioned, Coffee Negroni.
+- **Drafts to confirm** (`draft`): Sazerac, Penicillin, Gin Gin Highball, Strawberry Vodka Cooler, Elder Fashioned, Coffee Negroni.
+
+Names never carry adaptation notes (no "(adapted)"); how a drink differs from the original goes in its `notes`.
 
 To finish one, edit its entry in `data/catalogue.json`: fill in `ingredients`, `method`, `glass`, `technique`, then set `"status": "standard"`. Commit, and Pages redeploys.
 
@@ -128,7 +129,7 @@ python -m http.server 8765 &                  # then, with Playwright installed:
 node tests/e2e.mjs ./e2e-shots                # browser test: auth, save, conflict, reload, backup, mobile
 ```
 
-The tests cover the catalogue against the agreed list (54 cocktails, no excluded ones), alias normalisation, required/optional/garnish logic, token handling (never stored in `localStorage` by default and never rendered), SHA-based saving, merge and conflict handling, persistence across reloads, backup import/export, and mobile layout at 390 px.
+The tests cover the catalogue against the agreed list (52 cocktails, no excluded ones), alias normalisation, required/optional/garnish logic, token handling (never stored in `localStorage` by default and never rendered), SHA-based saving, merge and conflict handling, persistence across reloads, backup import/export, and mobile layout at 390 px.
 
 ## Security notes
 

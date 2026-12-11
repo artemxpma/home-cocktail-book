@@ -205,6 +205,12 @@ main:focus, main:focus-visible { outline: none; }
 .glass .bubble { fill: rgba(255,255,255,.6); }
 .glass .cream { fill: #efe6d2; opacity: 0.92; }
 .glass .copper { fill: #b8673a; opacity: 0.55; }
+.glass .ceramic { fill: #9a6a43; opacity: 0.8; }
+.glass .carve { fill: none; stroke: #3b2414; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.glass .socket { fill: #2a1a10; stroke: #3b2414; stroke-width: 1; }
+.glass .mouth { fill: #2a1a10; stroke: #3b2414; stroke-width: 1.2; stroke-linejoin: round; }
+.glass .teeth { fill: none; stroke: #e9dcc0; stroke-width: 1.6; stroke-linecap: round; }
+.glass .straw { fill: none; stroke: #d9534f; stroke-width: 2.2; stroke-linecap: round; }
 .glass .dent { fill: rgba(255,220,180,.35); }
 .glass .lime { fill: #9cbf4a; stroke: #d6e8a8; stroke-width: 0.8; opacity: 0.9; }
 .glass .mint { fill: #4f8f4a; opacity: 0.9; }

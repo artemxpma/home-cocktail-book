@@ -23,14 +23,19 @@ const GLASS = {
     outline: "M32 12 L35 106 L65 106 L68 12 Z M35.6 99 L64.4 99",
     extra: '<rect x="40" y="40" width="15" height="15" rx="2" transform="rotate(8 47 47)" class="ice"/><rect x="45" y="62" width="14" height="14" rx="2" transform="rotate(-6 52 69)" class="ice"/>',
   },
-  // Footed, rounded tiki-style tumbler: crushed ice, mint and lime.
+  // Ceramic tiki mug with a carved mask face, mint and a lime wheel.
   mai_tai: {
-    liquid: "M29.6 40 C29.8 62 34 78 42 84 Q50 88 58 84 C66 78 70.2 62 70.4 40 Z",
-    outline: "M28 24 C28 60 33 80 42 86 Q50 90 58 86 C67 80 72 60 72 24 Z M50 89 L50 100",
-    after: foot(104, 16),
-    extra: '<circle cx="40" cy="48" r="2.2" class="ice"/><circle cx="47" cy="45" r="2" class="ice"/><circle cx="55" cy="49" r="2.3" class="ice"/><circle cx="61" cy="45" r="1.8" class="ice"/><circle cx="44" cy="55" r="1.9" class="ice"/><circle cx="58" cy="57" r="2" class="ice"/>'
-      + '<path d="M58 24 C60 14 66 10 72 9 C70 15 65 20 58 24 Z M58 24 C55 15 49 12 44 12 C46 18 52 22 58 24 Z" class="mint"/>'
-      + '<path d="M30 26 A10 10 0 0 1 46 20 Z" class="lime"/>',
+    solid: "M29 28 L31.5 100 Q31.8 104 36 104 L64 104 Q68.2 104 68.5 100 L71 28 Z",
+    solidClass: "ceramic",
+    outline: "M29 28 L31.5 100 Q31.8 104 36 104 L64 104 Q68.2 104 68.5 100 L71 28 Z M29 28 L71 28 M29.5 40 L70.5 40",
+    extra: '<path d="M34 48 Q41 43 47 48 M53 48 Q59 43 66 48" class="carve"/>'
+      + '<ellipse cx="41" cy="54.5" rx="4.6" ry="3.4" class="socket"/><ellipse cx="59" cy="54.5" rx="4.6" ry="3.4" class="socket"/>'
+      + '<path d="M50 50 L50 69 Q50 73 45.5 72 M50 69 Q50 73 54.5 72" class="carve"/>'
+      + '<path d="M37 79 Q50 85 63 79 L62 90 Q50 96 38 90 Z" class="mouth"/>'
+      + '<path d="M42 81 L42 92.2 M46 82.4 L46 93.8 M50 82.9 L50 94.2 M54 82.4 L54 93.8 M58 81 L58 92.2" class="teeth"/>'
+      + '<path d="M60 28 L69 4" class="straw"/>'
+      + '<path d="M44 28 C45 18 51 14 57 13 C55 19 51 24 44 28 Z M44 28 C40 19 34 17 29 17 C31 23 37 27 44 28 Z" class="mint"/>'
+      + '<path d="M31 29 A9 9 0 0 1 46 22 Z" class="lime"/>',
   },
   // Small tulip bowl on a stem.
   shot: {
@@ -40,6 +45,7 @@ const GLASS = {
   },
   // Hammered copper barrel mug with a lime wedge.
   mug: {
+    solidClass: "copper",
     solid: "M31 38 C27 58 27 86 32 104 L68 104 C73 86 73 58 69 38 Z",
     outline: "M31 38 C27 58 27 86 32 104 L68 104 C73 86 73 58 69 38 Z M31 38 L69 38 M70.5 50 C87 50 89 84 70.5 88 M70.8 56 C81 57 82 79 70.6 81",
     extra: '<circle cx="40" cy="56" r="1.4" class="dent"/><circle cx="56" cy="62" r="1.6" class="dent"/><circle cx="46" cy="74" r="1.3" class="dent"/><circle cx="60" cy="84" r="1.5" class="dent"/><circle cx="38" cy="90" r="1.3" class="dent"/><circle cx="52" cy="94" r="1.2" class="dent"/>'
@@ -69,7 +75,7 @@ export function glassSVG(glass, color, { pending = false, title = "" } = {}) {
   const g = GLASS[glass] || GLASS.coupe;
   let fill = "";
   if (!pending) {
-    if (g.solid) fill = `<path d="${g.solid}" class="copper"/>`;
+    if (g.solid) fill = `<path d="${g.solid}" class="${g.solidClass || "copper"}"/>`;
     else fill = `<path d="${g.liquid}" fill="${safeColor(color)}" class="liquid"/>`;
   }
   return `<svg viewBox="0 0 100 120" class="glass glass-${glass}${pending ? " is-pending" : ""}" role="img" aria-label="${title ? title.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]) : "Glass illustration"}">
