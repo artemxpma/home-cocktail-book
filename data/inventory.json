@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T21:31:25.717Z",
+  "updatedAt": "2026-12-11T21:31:28.740Z",
   "items": [
     {
       "id": "absolut",
@@ -257,8 +257,8 @@
     {
       "id": "grenadine",
       "name": "Grenadine",
-      "available": false,
-      "confirmed": false,
+      "available": true,
+      "confirmed": true,
       "quantity": null
     },
     {
