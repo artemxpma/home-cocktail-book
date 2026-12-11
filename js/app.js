@@ -1,0 +1,681 @@
+// UI layer: routing, rendering and event wiring. All state lives in Store.
+import { Store } from "./store.js";
+import { glassSVG } from "./glasses.js";
+import { mainIngredients, cocktailMatchesQuery, unlockRanking, formatAmount, normalizeName } from "./matching.js";
+
+// ------------------------------------------------------------------ helpers
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const h = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const time = (d) => (d ? new Date(d).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—");
+const dateTime = (d) => (d ? new Date(d).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—");
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+
+let store;
+const ui = {
+  view: null,
+  menu: { q: "", filter: "all", category: "all" },
+  recipes: { q: "", ready: false, technique: "all" },
+  inventory: { q: "", category: "all", show: "all" },
+  importMessage: "",
+};
+
+const ingName = (id) => store.index.ingredientById.get(id)?.name ?? id;
+const ingRecipeName = (id) => store.index.ingredientById.get(id)?.recipeName ?? id;
+
+// ------------------------------------------------------------------ boot
+async function boot() {
+  try {
+    const res = await fetch("data/catalogue.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(`catalogue ${res.status}`);
+    const catalogue = await res.json();
+    store = new Store({ catalogue });
+  } catch (err) {
+    $("#main").innerHTML = `<div class="loading-screen error">Couldn't load the recipe catalogue. ${h(err.message)}</div>`;
+    return;
+  }
+  store.addEventListener("change", onStoreChange);
+  store.addEventListener("toast", (e) => toast(e.detail.message, e.detail.tone));
+  window.addEventListener("hashchange", route);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible" || !store.snapshot.loadedAt) return;
+    if (Date.now() - store.snapshot.loadedAt.getTime() > 30_000 && !["saving", "loading"].includes(store.sync.status)) store.load({ quiet: true });
+  });
+  window.addEventListener("beforeunload", (e) => {
+    if (store.connected && (store.dirtyCount || store.sync.status === "saving")) { e.preventDefault(); e.returnValue = ""; }
+  });
+  $("#recipeDialog").addEventListener("close", () => {
+    if (location.hash.startsWith("#/cocktail/")) history.replaceState(null, "", `#/${ui.view || "menu"}`);
+  });
+  $("#recipeDialog").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
+  route();
+  renderSync();
+  await store.restore();
+}
+
+// ------------------------------------------------------------------ routing
+function route() {
+  const [, view = "menu", arg] = (location.hash || "#/menu").match(/^#\/?([^/]*)\/?(.*)$/) || [];
+  if (view === "cocktail") {
+    if (!ui.view) renderView("menu");
+    openRecipe(decodeURIComponent(arg));
+    return;
+  }
+  const dlg = $("#recipeDialog");
+  if (dlg.open) dlg.close();
+  renderView(["menu", "recipes", "inventory", "settings"].includes(view) ? view : "menu");
+}
+
+function renderView(view) {
+  const changed = ui.view !== view;
+  ui.view = view;
+  $$("[data-nav]").forEach((a) => a.toggleAttribute("aria-current", a.dataset.nav === view));
+  const main = $("#main");
+  ({ menu: renderMenu, recipes: renderRecipes, inventory: renderInventory, settings: renderSettings })[view](main);
+  if (changed) { window.scrollTo({ top: 0 }); main.focus({ preventScroll: true }); }
+  document.title = `${{ menu: "Menu", recipes: "Recipes", inventory: "Inventory", settings: "Settings" }[view]} — Home Cocktail Book`;
+}
+
+function onStoreChange(e) {
+  renderSync();
+  const reason = e.detail.reason;
+  if (store.conflict && !$("#conflictDialog").open) openConflict();
+  if (ui.view === "menu") updateMenu();
+  if (ui.view === "recipes") updateRecipes();
+  if (ui.view === "inventory") (reason === "edit" ? updateInventoryLight() : updateInventory());
+  if (ui.view === "settings") updateSettings();
+  if ($("#recipeDialog").open) refreshRecipe();
+}
+
+// ------------------------------------------------------------------ sync pill
+const SYNC_LABEL = {
+  loading: () => "Loading…",
+  saving: () => "Saving…",
+  saved: () => `Saved ${time(store.sync.at)}`,
+  synced: () => "Synced",
+  pending: () => `Unsaved · ${store.dirtyCount}`,
+  local: () => `Local changes · ${store.dirtyCount}`,
+  readonly: () => "Read-only",
+  missing: () => "No file on GitHub",
+  error: () => "Sync error",
+  conflict: () => "Needs attention",
+};
+function renderSync() {
+  const pill = $("#syncPill");
+  const status = store?.sync.status || "loading";
+  pill.dataset.status = status;
+  $(".sync-label", pill).textContent = (SYNC_LABEL[status] || (() => status))();
+  pill.title = store?.sync.message || ({ readonly: "Browsing only. Connect GitHub in Settings to change the shared inventory.", local: "Changes are saved in this browser only. Connect GitHub to share them." }[status] || "Open sync settings");
+}
+
+// ------------------------------------------------------------------ shared bits
+function statusChip(c, r, { long = false } = {}) {
+  if (r.status === "pending") return `<span class="chip chip-pending">Recipe to confirm</span>`;
+  if (r.status === "available") return `<span class="chip chip-ok"><span class="chip-dot"></span>Ready to make</span>`;
+  const names = r.missingRequired.map(ingName);
+  const text = long || names.length === 1 ? `Missing: ${names.join(", ")}` : `Missing: ${names[0]} +${names.length - 1}`;
+  return `<span class="chip chip-missing" title="${h(names.join(", "))}">${h(text)}</span>`;
+}
+
+function visual(c, size = "card") {
+  if (c.image) return `<img class="photo photo-${size}" src="${h(c.image)}" alt="${h(c.name)}" loading="lazy">`;
+  return glassSVG(c.glass, c.color, { pending: c.status === "pending", title: `${c.name}, served in a ${store.catalogue.glasses[c.glass] || "glass"}` });
+}
+
+function counts() {
+  const n = { available: 0, missing: 0, pending: 0 };
+  for (const r of store.results.values()) n[r.status]++;
+  return n;
+}
+
+function readOnlyNotice() {
+  if (store.connected) return "";
+  return `<div class="notice">
+    <p><strong>Browsing mode.</strong> Changes you make here stay in this browser until you
+    <a href="#/settings">connect GitHub</a> — then they're shared across your devices.</p></div>`;
+}
+
+// ------------------------------------------------------------------ MENU
+function renderMenu(main) {
+  const cats = store.catalogue.categories;
+  main.innerHTML = `
+  <section class="view view-menu">
+    <div class="hero">
+      <p class="eyebrow">Tonight's menu</p>
+      <h1 class="display">The Cocktail List</h1>
+      <p class="hero-sub" id="menuSummary"></p>
+    </div>
+    <div class="toolbar" role="search">
+      <label class="field field-search"><span class="sr-only">Search cocktails</span>
+        <input type="search" id="menuSearch" placeholder="Search by name or ingredient — try “Kahlúa”" value="${h(ui.menu.q)}" autocomplete="off"></label>
+      <div class="segmented" role="radiogroup" aria-label="Availability">
+        ${[["all", "All"], ["ready", "Ready"], ["missing", "Missing"]].map(([v, l]) =>
+          `<button type="button" role="radio" data-filter="${v}" aria-checked="${ui.menu.filter === v}">${l}</button>`).join("")}
+      </div>
+      <label class="field field-select"><span class="sr-only">Category</span>
+        <select id="menuCategory"><option value="all">All categories</option>
+          ${cats.map((c) => `<option ${ui.menu.category === c ? "selected" : ""}>${h(c)}</option>`).join("")}</select></label>
+    </div>
+    <div id="menuList" class="menu-list"></div>
+  </section>`;
+  $("#menuSearch").addEventListener("input", debounce((e) => { ui.menu.q = e.target.value; updateMenu(); }, 120));
+  $("#menuCategory").addEventListener("change", (e) => { ui.menu.category = e.target.value; updateMenu(); });
+  $$("[data-filter]").forEach((b) => b.addEventListener("click", () => {
+    ui.menu.filter = b.dataset.filter;
+    $$("[data-filter]").forEach((x) => x.setAttribute("aria-checked", x === b));
+    updateMenu();
+  }));
+  updateMenu();
+}
+
+function updateMenu() {
+  const list = $("#menuList");
+  if (!list) return;
+  const n = counts();
+  $("#menuSummary").innerHTML = `<span class="big">${n.available}</span> of ${n.available + n.missing} cocktails ready to make with what's on the shelf${n.pending ? ` · ${n.pending} recipes to confirm` : ""}`;
+  const { q, filter, category } = ui.menu;
+  let html = "";
+  for (const cat of store.catalogue.categories) {
+    if (category !== "all" && category !== cat) continue;
+    const items = store.catalogue.cocktails.filter((c) => {
+      if (c.category !== cat) return false;
+      const r = store.results.get(c.id);
+      if (filter === "ready" && r.status !== "available") return false;
+      if (filter === "missing" && r.status !== "missing") return false;
+      return cocktailMatchesQuery(c, q, store.index);
+    });
+    if (!items.length) continue;
+    html += `<section class="menu-section">
+      <header class="section-head"><h2>${h(cat)}</h2><span class="rule" aria-hidden="true"></span><span class="count">${items.length}</span></header>
+      <div class="cards">${items.map(card).join("")}</div></section>`;
+  }
+  list.innerHTML = html || `<p class="empty">No cocktails match. <button type="button" class="link" id="clearMenu">Clear filters</button></p>`;
+  $("#clearMenu")?.addEventListener("click", () => { Object.assign(ui.menu, { q: "", filter: "all", category: "all" }); renderMenu($("#main")); });
+}
+
+function card(c) {
+  const r = store.results.get(c.id);
+  const mains = c.status === "pending" ? ["Recipe not yet recorded"] : mainIngredients(c, store.index);
+  return `<a class="card status-${r.status}" href="#/cocktail/${h(c.id)}">
+    <div class="card-visual">${visual(c)}</div>
+    <div class="card-body">
+      <p class="card-cat">${h(c.category)}${c.status === "draft" ? ` <span class="tag-draft">Draft</span>` : ""}</p>
+      <h3 class="card-title">${h(c.name)}</h3>
+      <p class="card-ings">${mains.map(h).join(" <span class=\"sep\">·</span> ")}</p>
+      <div class="card-foot">${statusChip(c, r)}</div>
+    </div></a>`;
+}
+
+// ------------------------------------------------------------------ RECIPES (index)
+function renderRecipes(main) {
+  const techniques = [...new Set(store.catalogue.cocktails.map((c) => c.technique).filter(Boolean))].sort();
+  main.innerHTML = `
+  <section class="view view-recipes">
+    <div class="page-head">
+      <p class="eyebrow">The recipe book</p>
+      <h1 class="display">Recipes, A to Z</h1>
+      <p class="page-sub">Every spec in millilitres. Spirits are listed by style, not brand — the bottle notes show what's on your shelf.</p>
+    </div>
+    <div class="toolbar" role="search">
+      <label class="field field-search"><span class="sr-only">Search recipes</span>
+        <input type="search" id="recSearch" placeholder="Search name, spirit or ingredient" value="${h(ui.recipes.q)}" autocomplete="off"></label>
+      <label class="field field-select"><span class="sr-only">Technique</span>
+        <select id="recTech"><option value="all">Any technique</option>${techniques.map((t) => `<option ${ui.recipes.technique === t ? "selected" : ""}>${h(t)}</option>`).join("")}</select></label>
+      <label class="check"><input type="checkbox" id="recReady" ${ui.recipes.ready ? "checked" : ""}> <span>Ready to make only</span></label>
+    </div>
+    <div id="recList" class="recipe-index"></div>
+  </section>`;
+  $("#recSearch").addEventListener("input", debounce((e) => { ui.recipes.q = e.target.value; updateRecipes(); }, 120));
+  $("#recTech").addEventListener("change", (e) => { ui.recipes.technique = e.target.value; updateRecipes(); });
+  $("#recReady").addEventListener("change", (e) => { ui.recipes.ready = e.target.checked; updateRecipes(); });
+  updateRecipes();
+}
+
+function specSummary(c) {
+  if (c.status === "pending") return "Recipe to confirm";
+  return c.ingredients.filter((l) => l.role !== "garnish").map((l) => {
+    const a = typeof l.ml === "number" ? formatAmount(l).replace(" ml", "") : "";
+    return `${a ? `<b>${h(a)}</b> ` : ""}${h(l.label || ingRecipeName(l.ingredient))}${l.role === "optional" ? " (opt.)" : ""}`;
+  }).join(" · ");
+}
+
+function updateRecipes() {
+  const list = $("#recList");
+  if (!list) return;
+  const { q, ready, technique } = ui.recipes;
+  const items = store.catalogue.cocktails
+    .filter((c) => (!ready || store.results.get(c.id).status === "available") && (technique === "all" || c.technique === technique) && cocktailMatchesQuery(c, q, store.index))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const groups = new Map();
+  for (const c of items) {
+    const letter = normalizeName(c.name)[0]?.toUpperCase() || "#";
+    if (!groups.has(letter)) groups.set(letter, []);
+    groups.get(letter).push(c);
+  }
+  list.innerHTML = items.length ? [...groups].map(([letter, cs]) => `
+    <section class="letter-group"><h2 class="letter">${h(letter)}</h2>
+      <ul>${cs.map((c) => {
+        const r = store.results.get(c.id);
+        return `<li><a class="index-row status-${r.status}" href="#/cocktail/${h(c.id)}">
+          <span class="index-name">${h(c.name)}${c.status === "draft" ? ` <span class="tag-draft">Draft</span>` : ""}</span>
+          <span class="index-leader" aria-hidden="true"></span>
+          <span class="index-meta">${h(c.technique || "—")} · ${h(store.catalogue.glasses[c.glass] || "")}</span>
+          <span class="index-spec">${specSummary(c)}</span>
+          <span class="index-status">${statusChip(c, r)}</span></a></li>`;
+      }).join("")}</ul></section>`).join("")
+    : `<p class="empty">No recipes match.</p>`;
+}
+
+// ------------------------------------------------------------------ RECIPE DIALOG
+let openRecipeId = null;
+function openRecipe(id) {
+  const c = store.index.cocktailById.get(id);
+  if (!c) { toast("That cocktail isn't in the book.", "warn"); history.replaceState(null, "", `#/${ui.view || "menu"}`); return; }
+  openRecipeId = id;
+  refreshRecipe();
+  const dlg = $("#recipeDialog");
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+
+function bottleNote(ingId) {
+  const stocks = store.index.stockByIngredient.get(ingId) || [];
+  const have = stocks.filter((s) => store.value(s.id).available);
+  if (have.length) return `<span class="have">✓ ${h(have.map((s) => s.name.split(" — ")[0]).join(", "))}</span>`;
+  return `<span class="lack">Not in stock</span>`;
+}
+
+function refreshRecipe() {
+  const c = store.index.cocktailById.get(openRecipeId);
+  if (!c) return;
+  const r = store.results.get(c.id);
+  const dlg = $("#recipeDialog");
+  const lines = c.ingredients.filter((l) => l.role !== "garnish");
+  const garnish = c.ingredients.filter((l) => l.role === "garnish");
+  const meta = [store.catalogue.glasses[c.glass], c.technique, c.ice && `Ice: ${c.ice}`].filter(Boolean).map(h).join(" <span class=\"sep\">·</span> ");
+
+  dlg.innerHTML = `
+  <article class="recipe">
+    <form method="dialog" class="recipe-close"><button class="icon-btn" aria-label="Close recipe">✕</button></form>
+    <header class="recipe-head">
+      <div class="recipe-visual">${visual(c, "large")}</div>
+      <div class="recipe-title">
+        <p class="eyebrow">${h(c.category)}</p>
+        <h2 id="recipeTitle" class="display">${h(c.name)}</h2>
+        <p class="recipe-meta">${meta}</p>
+        <div class="recipe-status">${statusChip(c, r, { long: true })}</div>
+      </div>
+    </header>
+    ${c.status === "draft" ? `<p class="banner banner-draft"><strong>Draft recipe.</strong> These proportions haven't been agreed yet — confirm or replace them in <code>data/catalogue.json</code>.</p>` : ""}
+    ${c.status === "pending" ? `<p class="banner banner-pending"><strong>Recipe to confirm.</strong> This cocktail is on the agreed list, but its recipe hasn't been recorded. Add it to <code>data/catalogue.json</code> to include it in availability.</p>` : ""}
+    ${c.status !== "pending" ? `
+    <div class="recipe-body">
+      <section class="recipe-block">
+        <h3>Ingredients</h3>
+        <table class="spec"><tbody>
+          ${lines.map((l) => `<tr class="${store.available.has(l.ingredient) ? "in" : "out"}">
+            <td class="amt">${h(formatAmount(l))}</td>
+            <td class="ing">${h(l.label || ingRecipeName(l.ingredient))}${l.role === "optional" ? ` <span class="tag-opt">optional</span>` : ""}</td>
+            <td class="stock">${bottleNote(l.ingredient)}</td></tr>`).join("")}
+        </tbody></table>
+      </section>
+      <section class="recipe-block">
+        <h3>Method</h3>
+        <ol class="method">${c.method.map((s) => `<li>${h(s)}</li>`).join("")}</ol>
+      </section>
+      <section class="recipe-block recipe-side">
+        <h3>Garnish</h3>
+        ${garnish.length ? `<ul class="garnish">${garnish.map((l) => `<li class="${store.available.has(l.ingredient) ? "in" : "out"}">${h(l.label || ingRecipeName(l.ingredient))} ${store.available.has(l.ingredient) ? "" : `<span class="lack">— not in stock</span>`}</li>`).join("")}</ul>` : `<p class="muted">None</p>`}
+        <h3>Glassware</h3>
+        <p>${h(store.catalogue.glasses[c.glass] || "—")}</p>
+        ${c.notes ? `<h3>Notes</h3><p class="notes">${h(c.notes)}</p>` : ""}
+      </section>
+    </div>` : ""}
+  </article>`;
+}
+
+// ------------------------------------------------------------------ INVENTORY
+function renderInventory(main) {
+  const cats = [...new Set(store.catalogue.stockItems.map((s) => s.category))];
+  main.innerHTML = `
+  <section class="view view-inventory">
+    <div class="page-head">
+      <p class="eyebrow">The back bar</p>
+      <h1 class="display">Inventory</h1>
+      <p class="page-sub" id="invSummary"></p>
+    </div>
+    <div id="invNotices"></div>
+    <div class="toolbar" role="search">
+      <label class="field field-search"><span class="sr-only">Search ingredients</span>
+        <input type="search" id="invSearch" placeholder="Search bottles and ingredients" value="${h(ui.inventory.q)}" autocomplete="off"></label>
+      <label class="field field-select"><span class="sr-only">Category</span>
+        <select id="invCat"><option value="all">All categories</option>${cats.map((c) => `<option ${ui.inventory.category === c ? "selected" : ""}>${h(c)}</option>`).join("")}</select></label>
+      <label class="field field-select"><span class="sr-only">Show</span>
+        <select id="invShow">
+          ${[["all", "All items"], ["available", "Available"], ["unavailable", "Unavailable"], ["unconfirmed", "Needs confirming"]]
+            .map(([v, l]) => `<option value="${v}" ${ui.inventory.show === v ? "selected" : ""}>${l}</option>`).join("")}
+        </select></label>
+    </div>
+    <div class="inv-layout">
+      <div class="inv-lists" id="invLists"></div>
+      <aside class="inv-aside" id="invAside" aria-label="What you can make"></aside>
+    </div>
+  </section>`;
+  $("#invSearch").addEventListener("input", debounce((e) => { ui.inventory.q = e.target.value; updateInventory(); }, 120));
+  $("#invCat").addEventListener("change", (e) => { ui.inventory.category = e.target.value; updateInventory(); });
+  $("#invShow").addEventListener("change", (e) => { ui.inventory.show = e.target.value; updateInventory(); });
+
+  const lists = $("#invLists");
+  lists.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.matches("[data-toggle]")) store.setItem(t.dataset.toggle, { available: t.checked });
+    if (t.matches("[data-qty]")) store.setItem(t.dataset.qty, { quantity: t.value });
+  });
+  lists.addEventListener("keydown", (e) => { if (e.target.matches("[data-qty]") && e.key === "Enter") e.target.blur(); });
+  lists.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-confirm]");
+    if (b) store.setItem(b.dataset.confirm, { available: store.value(b.dataset.confirm).available });
+  });
+  updateInventory();
+}
+
+function invItemVisible(s) {
+  const { q, category, show } = ui.inventory;
+  const v = store.value(s.id);
+  if (category !== "all" && s.category !== category) return false;
+  if (show === "available" && !v.available) return false;
+  if (show === "unavailable" && v.available) return false;
+  if (show === "unconfirmed" && v.confirmed) return false;
+  if (!q) return true;
+  const ing = store.index.ingredientById.get(s.provides);
+  const text = normalizeName([s.name, s.category, ing.name, ...(ing.aliases || []), ...(s.aliases || [])].join(" "));
+  return normalizeName(q).split(" ").every((w) => text.includes(w));
+}
+
+function invRow(s) {
+  const v = store.value(s.id);
+  const used = store.index.usage.get(s.provides)?.size || 0;
+  return `<div class="inv-row ${v.available ? "is-on" : "is-off"} ${store.isDirty(s.id) ? "is-dirty" : ""}" data-row="${h(s.id)}">
+    <label class="switch"><input type="checkbox" data-toggle="${h(s.id)}" ${v.available ? "checked" : ""} aria-label="${h(s.name)} available"><span class="track" aria-hidden="true"></span></label>
+    <div class="inv-name">
+      <span class="name">${h(s.name)}</span>
+      <span class="inv-sub">${used ? `In ${plural(used, "recipe")}` : "Not used in current recipes"}${v.confirmed ? "" : ` · <button type="button" class="tag-confirm" data-confirm="${h(s.id)}" title="Mark as checked without changing availability">Confirm</button>`}</span>
+    </div>
+    <input class="qty" data-qty="${h(s.id)}" value="${h(v.quantity || "")}" placeholder="Qty" maxlength="40" aria-label="${h(s.name)} quantity (optional)">
+    <span class="dirty-dot" title="Not yet saved" aria-hidden="true"></span>
+  </div>`;
+}
+
+function updateInventory() {
+  const lists = $("#invLists");
+  if (!lists) return;
+  const sections = [["alcoholic", "Alcoholic"], ["non_alcoholic", "Non-alcoholic"]];
+  lists.innerHTML = sections.map(([key, label]) => {
+    const items = store.catalogue.stockItems.filter((s) => s.section === key && invItemVisible(s));
+    if (!items.length) return "";
+    const byCat = new Map();
+    for (const s of items) { if (!byCat.has(s.category)) byCat.set(s.category, []); byCat.get(s.category).push(s); }
+    return `<section class="inv-section"><header class="section-head"><h2>${label}</h2><span class="rule" aria-hidden="true"></span><span class="count">${items.length}</span></header>
+      ${[...byCat].map(([cat, ss]) => `<div class="inv-group"><h3 class="inv-cat">${h(cat)}</h3>${ss.map(invRow).join("")}</div>`).join("")}</section>`;
+  }).join("") || `<p class="empty">Nothing matches.</p>`;
+  updateInventoryLight();
+}
+
+/** Cheap update after a toggle: row states, summary and aside — keeps focus in place. */
+function updateInventoryLight() {
+  if (!$("#invLists")) return;
+  for (const row of $$("[data-row]")) {
+    const id = row.dataset.row;
+    const v = store.value(id);
+    row.classList.toggle("is-on", v.available);
+    row.classList.toggle("is-off", !v.available);
+    row.classList.toggle("is-dirty", store.isDirty(id));
+    const cb = $("[data-toggle]", row);
+    if (cb.checked !== v.available) cb.checked = v.available;
+    const qty = $("[data-qty]", row);
+    if (document.activeElement !== qty && qty.value !== (v.quantity || "")) qty.value = v.quantity || "";
+    const confirmBtn = $("[data-confirm]", row);
+    if (confirmBtn && v.confirmed) confirmBtn.previousSibling?.remove?.(), confirmBtn.remove();
+  }
+  const all = store.catalogue.stockItems;
+  const on = all.filter((s) => store.value(s.id).available).length;
+  const unconfirmed = all.filter((s) => !store.value(s.id).confirmed).length;
+  $("#invSummary").textContent = `${on} of ${all.length} items available${store.dirtyCount ? ` · ${plural(store.dirtyCount, "unsaved change")}` : ""}`;
+  $("#invNotices").innerHTML = readOnlyNotice() + (unconfirmed
+    ? `<div class="notice notice-soft"><p><strong>${plural(unconfirmed, "item")} to confirm.</strong> Fresh ingredients and mixers start as unavailable until you check them.
+       <button type="button" class="link" id="showUnconfirmed">Show them</button></p></div>` : "");
+  $("#showUnconfirmed")?.addEventListener("click", () => { ui.inventory.show = "unconfirmed"; $("#invShow").value = "unconfirmed"; updateInventory(); });
+  renderAside();
+}
+
+function renderAside() {
+  const aside = $("#invAside");
+  if (!aside) return;
+  const ready = [], notYet = [];
+  for (const c of store.catalogue.cocktails) {
+    const r = store.results.get(c.id);
+    if (r.status === "available") ready.push(c);
+    else if (r.status === "missing") notYet.push([c, r]);
+  }
+  notYet.sort((a, b) => a[1].missingRequired.length - b[1].missingRequired.length || a[0].name.localeCompare(b[0].name));
+  const ranking = unlockRanking(store.index, store.results).slice(0, 5);
+  aside.innerHTML = `
+    <section class="aside-block">
+      <h2>Ready now <span class="count">${ready.length}</span></h2>
+      ${ready.length ? `<ul class="pill-list">${ready.map((c) => `<li><a href="#/cocktail/${h(c.id)}">${h(c.name)}</a></li>`).join("")}</ul>` : `<p class="muted">Nothing yet — mark a few bottles available.</p>`}
+    </section>
+    ${ranking.length ? `<section class="aside-block">
+      <h2>Buy next</h2>
+      <ol class="unlock-list">${ranking.map((u) => `<li><span class="u-name">${h(ingName(u.ingredient))}</span><span class="u-count">+${u.cocktails.length}</span>
+        <span class="u-detail">${h(u.cocktails.map((id) => store.index.cocktailById.get(id).name).join(", "))}</span></li>`).join("")}</ol>
+    </section>` : ""}
+    <section class="aside-block">
+      <h2>Missing ingredients <span class="count">${notYet.length}</span></h2>
+      ${notYet.length ? `<ul class="missing-list">${notYet.map(([c, r]) => `<li><a href="#/cocktail/${h(c.id)}">${h(c.name)}</a><span>${h(r.missingRequired.map(ingName).join(", "))}</span></li>`).join("")}</ul>` : `<p class="muted">Everything on the menu can be made.</p>`}
+    </section>`;
+}
+
+// ------------------------------------------------------------------ SETTINGS
+function renderSettings(main) {
+  const cfg = store.config;
+  main.innerHTML = `
+  <section class="view view-settings">
+    <div class="page-head">
+      <p class="eyebrow">Behind the bar</p>
+      <h1 class="display">Settings</h1>
+      <p class="page-sub">Recipes are public to anyone with the link. Only the inventory needs GitHub, and only for saving.</p>
+    </div>
+    <div class="settings-grid">
+      <section class="panel" id="ghPanel">
+        <h2>GitHub connection</h2>
+        <p class="conn-status" id="connStatus"></p>
+        <form id="tokenForm" autocomplete="off" novalidate>
+          <label class="label" for="tokenInput">Fine-grained personal access token</label>
+          <input id="tokenInput" class="input" type="password" name="hcb-token" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-describedby="tokenHelp">
+          <label class="check"><input type="checkbox" id="rememberToken"> <span>Remember on this device <span class="muted">(stores it in localStorage — only on a private device)</span></span></label>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary" id="connectBtn">Connect</button>
+            <button type="button" class="btn" id="disconnectBtn">Disconnect</button>
+            <button type="button" class="btn btn-quiet" id="clearBtn">Clear</button>
+          </div>
+          <p class="help" id="tokenHelp">The token stays in this browser tab (sessionStorage) and is only sent to api.github.com. It needs <em>Contents: Read and write</em> on your cocktail repository only.
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a token ↗</a></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Repository</h2>
+        <form id="repoForm" class="repo-form">
+          <label class="label">Owner<input class="input" name="owner" value="${h(cfg.owner)}" placeholder="your-github-username" autocomplete="off" spellcheck="false"></label>
+          <label class="label">Repository<input class="input" name="repo" value="${h(cfg.repo)}" placeholder="home-cocktail-book" autocomplete="off" spellcheck="false"></label>
+          <label class="label">Branch<input class="input" name="branch" value="${h(cfg.branch)}" placeholder="main" autocomplete="off" spellcheck="false"></label>
+          <label class="label">Inventory file<input class="input" name="path" value="${h(cfg.path)}" placeholder="data/inventory.json" autocomplete="off" spellcheck="false"></label>
+          <div class="btn-row"><button type="submit" class="btn">Save &amp; reload</button></div>
+          <p class="help">${store.detected ? `Detected from this page's address: <code>${h(store.detected.owner)}/${h(store.detected.repo)}</code>.` : "On GitHub Pages the owner and repository are filled in automatically."}</p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Synchronisation</h2>
+        <dl class="kv" id="syncInfo"></dl>
+        <div class="btn-row" id="syncButtons"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Backup</h2>
+        <p class="help">Download the current inventory as JSON, or restore one. Imported items are matched by ID or by name (“Kahlua”, “Cointreau”…).</p>
+        <div class="btn-row">
+          <button type="button" class="btn" id="exportBtn">Export backup</button>
+          <label class="btn" for="importFile">Import backup</label>
+          <input type="file" id="importFile" accept="application/json,.json" class="sr-only">
+        </div>
+        <p class="help" id="importMsg">${h(ui.importMessage)}</p>
+      </section>
+
+      <section class="panel panel-wide">
+        <h2>The book</h2>
+        <p class="help" id="bookStats"></p>
+      </section>
+    </div>
+  </section>`;
+
+  $("#tokenForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const input = $("#tokenInput");
+    const value = input.value;
+    const ok = await store.connect(value, { remember: $("#rememberToken").checked });
+    if (ok) { input.value = ""; toast(`Connected as ${store.auth.login}.`); }
+  });
+  $("#disconnectBtn").addEventListener("click", () => {
+    if (store.dirtyCount && !confirm(`You have ${plural(store.dirtyCount, "unsaved change")}. They'll stay in this browser. Disconnect anyway?`)) return;
+    store.disconnect(); $("#tokenInput").value = ""; toast("Disconnected. The token was removed from this browser.");
+  });
+  $("#clearBtn").addEventListener("click", () => { $("#tokenInput").value = ""; $("#rememberToken").checked = false; $("#tokenInput").focus(); });
+  $("#repoForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const cfg = Object.fromEntries(new FormData(e.target));
+    if (!cfg.owner.trim() || !cfg.repo.trim()) { toast("Owner and repository are both required.", "warn"); return; }
+    await store.applyConfig(cfg);
+    toast("Repository settings saved.");
+  });
+  $("#exportBtn").addEventListener("click", exportBackup);
+  $("#importFile").addEventListener("change", importBackup);
+  updateSettings();
+}
+
+function updateSettings() {
+  const conn = $("#connStatus");
+  if (!conn) return;
+  const a = store.auth;
+  const map = {
+    connected: `<span class="status-dot ok"></span>Connected as <strong>${h(a.login)}</strong>${a.repo ? ` to <code>${h(a.repo)}</code>` : ""}${a.remember ? " · remembered on this device" : ""}`,
+    connecting: `<span class="status-dot busy"></span>Checking token…`,
+    error: `<span class="status-dot err"></span>${h(a.message)}`,
+    disconnected: `<span class="status-dot"></span>Not connected — browsing only.`,
+  };
+  conn.innerHTML = map[a.status] || "";
+  $("#connectBtn").disabled = a.status === "connecting";
+  $("#disconnectBtn").disabled = !store.hasToken && a.status !== "connected";
+
+  const snap = store.snapshot;
+  const source = { github: "GitHub (authenticated)", "github-public": "GitHub (public, read-only)", site: "Published site copy (read-only)", default: "Built-in defaults (file not on GitHub yet)", none: "—" }[snap.source];
+  $("#syncInfo").innerHTML = `
+    <dt>Status</dt><dd><span class="sync-inline" data-status="${h(store.sync.status)}">${h((SYNC_LABEL[store.sync.status] || (() => store.sync.status))())}</span>${store.sync.message ? `<br><span class="muted">${h(store.sync.message)}</span>` : ""}</dd>
+    <dt>Source</dt><dd>${h(source)}</dd>
+    <dt>Inventory updated</dt><dd>${h(dateTime(snap.updatedAt))}</dd>
+    <dt>Last loaded</dt><dd>${h(dateTime(snap.loadedAt))}</dd>
+    <dt>File version</dt><dd>${snap.sha ? `<code>${h(snap.sha.slice(0, 7))}</code>` : "—"}</dd>
+    <dt>Unsaved changes</dt><dd>${store.dirtyCount}</dd>`;
+  const btns = [`<button type="button" class="btn" id="reloadBtn">Reload from GitHub</button>`];
+  if (store.connected && store.dirtyCount) btns.push(`<button type="button" class="btn btn-primary" id="saveBtn">Save now</button>`);
+  if (store.remoteMissing && store.connected) btns.push(`<button type="button" class="btn btn-primary" id="createBtn">Create inventory file</button>`);
+  if (store.dirtyCount) btns.push(`<button type="button" class="btn btn-quiet" id="discardBtn">Discard local changes</button>`);
+  if (store.conflict) btns.push(`<button type="button" class="btn btn-primary" id="conflictBtn">Resolve conflict</button>`);
+  $("#syncButtons").innerHTML = btns.join("");
+  $("#reloadBtn").addEventListener("click", async () => { if (await store.load()) toast(store.dirtyCount ? "Reloaded. Your unsaved changes were kept on top." : "Inventory reloaded."); });
+  $("#saveBtn")?.addEventListener("click", () => store.save());
+  $("#createBtn")?.addEventListener("click", async () => { if (await store.createRemoteFile()) toast(`Created ${store.config.path} in the repository.`); });
+  $("#discardBtn")?.addEventListener("click", () => { if (confirm(`Discard ${plural(store.dirtyCount, "unsaved change")}?`)) store.discardChanges(); });
+  $("#conflictBtn")?.addEventListener("click", openConflict);
+
+  const cs = store.catalogue.cocktails;
+  const n = (s) => cs.filter((c) => c.status === s).length;
+  $("#bookStats").innerHTML = `${cs.length} cocktails across ${store.catalogue.categories.length} categories — ${n("standard")} standard recipes, ${n("draft")} drafts awaiting confirmation, ${n("pending")} still to be recorded.
+    ${store.catalogue.stockItems.length} inventory items. Excluded by agreement: ${store.catalogue.excluded.map(h).join(", ")}.`;
+}
+
+function exportBackup() {
+  const data = store.exportBackup();
+  const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `cocktail-inventory-backup-${data.exportedAt.slice(0, 10)}.json`;
+  document.body.append(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  toast("Backup downloaded.");
+}
+
+async function importBackup(e) {
+  const file = e.target.files?.[0];
+  e.target.value = "";
+  if (!file) return;
+  try {
+    if (file.size > 1_000_000) throw new Error("That file is too large to be an inventory backup.");
+    const json = JSON.parse(await file.text());
+    const r = store.importBackup(json);
+    ui.importMessage = `Imported ${plural(r.recognised, "item")} — ${plural(r.changed, "change")}${r.unknown.length ? `; skipped ${r.unknown.length} unknown: ${r.unknown.slice(0, 5).join(", ")}${r.unknown.length > 5 ? "…" : ""}` : ""}.${store.connected ? "" : " Connect GitHub to share them."}`;
+    toast(ui.importMessage);
+  } catch (err) {
+    ui.importMessage = err instanceof SyntaxError ? "That file isn't valid JSON." : err.message;
+    toast(ui.importMessage, "error");
+  }
+  const msg = $("#importMsg");
+  if (msg) msg.textContent = ui.importMessage;
+}
+
+// ------------------------------------------------------------------ CONFLICT DIALOG
+const describe = (v) => `${v.available ? "Available" : "Unavailable"}${v.quantity ? ` · ${v.quantity}` : ""}`;
+function openConflict() {
+  if (!store.conflict) return;
+  const dlg = $("#conflictDialog");
+  dlg.innerHTML = `
+    <form method="dialog" class="conflict" id="conflictForm">
+      <h2 id="conflictTitle" class="display">Changed on another device</h2>
+      <p class="help">While you were editing, these items were also changed elsewhere. Choose which version to keep — nothing is overwritten until you decide.</p>
+      <table class="conflict-table"><thead><tr><th>Item</th><th>Theirs (on GitHub)</th><th>Yours</th></tr></thead><tbody>
+      ${store.conflict.items.map(({ id, mine, theirs }) => `<tr>
+        <td>${h(store.index.stockById.get(id).name)}</td>
+        <td><label class="check"><input type="radio" name="c_${h(id)}" value="theirs" checked> <span>${h(describe(theirs))}</span></label></td>
+        <td><label class="check"><input type="radio" name="c_${h(id)}" value="mine"> <span>${h(describe(mine))}</span></label></td></tr>`).join("")}
+      </tbody></table>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary" value="apply">Apply choices</button>
+        <button type="button" class="btn" id="allMine">Keep all mine</button>
+      </div>
+    </form>`;
+  const apply = (forceMine = false) => {
+    const choices = new Map(store.conflict.items.map(({ id }) => [id, forceMine ? "mine" : (new FormData($("#conflictForm")).get(`c_${id}`) || "theirs")]));
+    dlg.close();
+    store.resolveConflict(choices);
+  };
+  $("#conflictForm").addEventListener("submit", (e) => { e.preventDefault(); apply(false); });
+  $("#allMine").addEventListener("click", () => apply(true));
+  dlg.addEventListener("cancel", (e) => e.preventDefault(), { once: true });
+  if (!dlg.open) dlg.showModal();
+}
+
+// ------------------------------------------------------------------ toasts
+function toast(message, tone = "info") {
+  const box = $("#toasts");
+  const el = document.createElement("div");
+  el.className = `toast toast-${tone}`;
+  el.textContent = message;
+  box.append(el);
+  setTimeout(() => el.classList.add("out"), tone === "error" ? 6000 : 3500);
+  setTimeout(() => el.remove(), tone === "error" ? 6400 : 3900);
+}
+
+boot();

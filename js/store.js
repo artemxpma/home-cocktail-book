@@ -1,0 +1,481 @@
+// Application state: catalogue + shared inventory + GitHub sync.
+// Inventory edits are tracked per item as {from, to} so concurrent edits on
+// other devices can be merged item-by-item instead of overwritten.
+
+import { buildIndex, availableIngredientSet, evaluateAll, resolveStockItem } from "./matching.js";
+import { GitHubClient, GitHubError, detectPagesRepo } from "./github.js";
+
+const KEYS = { token: "hcb.token", config: "hcb.config", pending: "hcb.pending" };
+const SAVE_DELAY_MS = 1200;
+const SCHEMA_VERSION = 1;
+
+const blankValue = () => ({ available: false, confirmed: false, quantity: null });
+const normQty = (q) => {
+  if (q === undefined || q === null) return null;
+  const s = String(q).trim().slice(0, 40);
+  return s ? s : null;
+};
+const cleanValue = (v = {}) => ({ available: Boolean(v.available), confirmed: Boolean(v.confirmed), quantity: normQty(v.quantity) });
+export const sameValue = (a, b) => a.available === b.available && a.confirmed === b.confirmed && normQty(a.quantity) === normQty(b.quantity);
+
+function safeStorage(s) {
+  return {
+    get(k) { try { return s?.getItem(k) ?? null; } catch { return null; } },
+    set(k, v) { try { s?.setItem(k, v); } catch { /* storage full or blocked */ } },
+    remove(k) { try { s?.removeItem(k); } catch { /* ignore */ } },
+  };
+}
+
+export class Store extends EventTarget {
+  #token = null;
+  #saveTimer = null;
+  #saving = false;
+  #saveAgain = false;
+
+  constructor({ catalogue, siteInventoryUrl = "data/inventory.json", local = globalThis.localStorage, session = globalThis.sessionStorage, fetchImpl, location = globalThis.location } = {}) {
+    super();
+    this.index = buildIndex(catalogue);
+    this.catalogue = catalogue;
+    this.siteInventoryUrl = siteInventoryUrl;
+    this.local = safeStorage(local);
+    this.session = safeStorage(session);
+    this.fetchImpl = fetchImpl || globalThis.fetch?.bind(globalThis);
+
+    const detected = detectPagesRepo(location);
+    const saved = this.#readJSON(this.local.get(KEYS.config)) || {};
+    this.config = {
+      owner: saved.owner ?? detected?.owner ?? "",
+      repo: saved.repo ?? detected?.repo ?? "",
+      branch: saved.branch || "main",
+      path: saved.path || "data/inventory.json",
+    };
+    this.detected = detected;
+
+    this.snapshot = { values: new Map(), extras: [], updatedAt: null, sha: null, source: "none", loadedAt: null };
+    this.changes = new Map(); // id -> {from, to}
+    this.remoteMissing = false;
+    this.conflict = null; // {items:[{id, mine, theirs}], remote}
+    this.sync = { status: "loading", message: "", at: null };
+    this.auth = { status: "disconnected", login: null, message: "", remember: false };
+
+    this.#restorePending();
+    this.#recompute();
+  }
+
+  // ------------------------------------------------------------ helpers
+  #readJSON(text) { try { return text ? JSON.parse(text) : null; } catch { return null; } }
+  #emit(reason) { this.dispatchEvent(new CustomEvent("change", { detail: { reason } })); }
+  toast(message, tone = "info") { this.dispatchEvent(new CustomEvent("toast", { detail: { message, tone } })); }
+  #setSync(status, message = "") { this.sync = { status, message, at: new Date() }; }
+
+  #client(withToken = true) {
+    return new GitHubClient({ ...this.config, token: withToken ? this.#token : null, fetchImpl: this.fetchImpl });
+  }
+
+  get connected() { return this.auth.status === "connected"; }
+  get hasToken() { return Boolean(this.#token); }
+  get dirtyCount() { return this.changes.size; }
+
+  /** Effective value of a stock item (snapshot + local change). */
+  value(id) {
+    const ch = this.changes.get(id);
+    if (ch) return ch.to;
+    return this.snapshot.values.get(id) || blankValue();
+  }
+  isDirty(id) { return this.changes.has(id); }
+
+  #recompute() {
+    this.available = availableIngredientSet(this.index, (id) => this.value(id).available);
+    this.results = evaluateAll(this.index, this.available);
+  }
+
+  // ------------------------------------------------------------ inventory documents
+  /** Parse an inventory.json document into snapshot form. Unknown items are kept untouched. */
+  #parseDoc(doc) {
+    if (!doc || typeof doc !== "object") throw new GitHubError("Inventory file has an unexpected format.", { kind: "invalid" });
+    const list = Array.isArray(doc.items) ? doc.items : Array.isArray(doc) ? doc : null;
+    if (!list) throw new GitHubError("Inventory file has no “items” list.", { kind: "invalid" });
+    const values = new Map();
+    const extras = [];
+    for (const item of list) {
+      if (item && this.index.stockById.has(item.id)) values.set(item.id, cleanValue(item));
+      else if (item) extras.push(item);
+    }
+    for (const s of this.catalogue.stockItems) if (!values.has(s.id)) values.set(s.id, blankValue());
+    return { values, extras, updatedAt: doc.updatedAt || null };
+  }
+
+  #buildDoc(values, updatedAt) {
+    return {
+      schemaVersion: SCHEMA_VERSION,
+      updatedAt,
+      items: [
+        ...this.catalogue.stockItems.map((s) => ({ id: s.id, name: s.name, ...cleanValue(values.get(s.id)) })),
+        ...this.snapshot.extras,
+      ],
+    };
+  }
+
+  #effectiveValues() {
+    const map = new Map();
+    for (const s of this.catalogue.stockItems) map.set(s.id, this.value(s.id));
+    return map;
+  }
+
+  // ------------------------------------------------------------ pending (unsaved) changes survive refresh
+  #persistPending() {
+    if (!this.changes.size) { this.local.remove(KEYS.pending); return; }
+    const changes = {};
+    for (const [id, ch] of this.changes) changes[id] = ch;
+    this.local.set(KEYS.pending, JSON.stringify({ savedAt: new Date().toISOString(), changes }));
+  }
+  #restorePending() {
+    const data = this.#readJSON(this.local.get(KEYS.pending));
+    if (!data?.changes) return;
+    for (const [id, ch] of Object.entries(data.changes)) {
+      if (this.index.stockById.has(id) && ch?.from && ch?.to) this.changes.set(id, { from: cleanValue(ch.from), to: cleanValue(ch.to) });
+    }
+  }
+
+  /**
+   * Re-base local changes onto a newer remote snapshot.
+   * - remote already equals my value → change dropped
+   * - remote unchanged from my base → change kept
+   * - remote changed to something else → conflict (never silently overwritten)
+   */
+  #rebase(remoteValues) {
+    const conflicts = [];
+    for (const [id, ch] of this.changes) {
+      const theirs = remoteValues.get(id) || blankValue();
+      if (sameValue(theirs, ch.to)) this.changes.delete(id);
+      else if (sameValue(theirs, ch.from)) { /* clean rebase */ }
+      else conflicts.push({ id, mine: ch.to, theirs, base: ch.from });
+    }
+    return conflicts;
+  }
+
+  // ------------------------------------------------------------ loading
+  async #fetchSiteInventory() {
+    const res = await this.fetchImpl(`${this.siteInventoryUrl}?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new GitHubError(`Couldn't load ${this.siteInventoryUrl} (${res.status}).`, { kind: "network" });
+    return res.json();
+  }
+
+  /** Fetch the newest inventory. Returns {doc, sha, source, missing}. */
+  async #fetchRemote() {
+    const cfgOk = this.#client().configured;
+    if (cfgOk && this.#token) {
+      const r = await this.#client().readJson();
+      if (r.notFound) return { doc: await this.#fetchSiteInventory(), sha: null, source: "default", missing: true };
+      return { doc: r.json, sha: r.sha, source: "github" };
+    }
+    // Public repo: read the live file without a token. A private repo answers 404,
+    // which is remembered for this tab so browsing doesn't repeat a failing request.
+    const noPublicKey = `hcb.noPublic:${this.config.owner}/${this.config.repo}`;
+    if (cfgOk && !this.session.get(noPublicKey)) {
+      try {
+        const r = await this.#client(false).readJson();
+        if (!r.notFound) return { doc: r.json, sha: r.sha, source: "github-public" };
+        this.session.set(noPublicKey, "1");
+      } catch { /* rate limit or offline → fall back to the published copy */ }
+    }
+    return { doc: await this.#fetchSiteInventory(), sha: null, source: "site" };
+  }
+
+  #applyRemote(remote) {
+    const parsed = this.#parseDoc(remote.doc);
+    const conflicts = this.#rebase(parsed.values);
+    this.snapshot = { ...parsed, sha: remote.sha, source: remote.source, loadedAt: new Date() };
+    this.remoteMissing = Boolean(remote.missing);
+    return conflicts;
+  }
+
+  async load({ quiet = false } = {}) {
+    if (!quiet) { this.#setSync("loading"); this.#emit("sync"); }
+    try {
+      const remote = await this.#fetchRemote();
+      if (quiet && remote.sha && remote.sha === this.snapshot.sha) return false;
+      const before = this.snapshot.sha;
+      const conflicts = this.#applyRemote(remote);
+      this.#persistPending();
+      if (conflicts.length) {
+        this.conflict = { items: conflicts };
+        this.#setSync("conflict", "Some items were changed on another device.");
+      } else {
+        this.conflict = null;
+        this.#setSync(this.#idleStatus());
+        if (this.changes.size && this.connected) this.scheduleSave(200);
+      }
+      this.#recompute();
+      this.#emit("load");
+      if (quiet && before && before !== remote.sha) this.toast("Inventory updated from another device.");
+      return true;
+    } catch (err) {
+      this.#handleError(err);
+      if (!this.snapshot.loadedAt) {
+        // Last resort so the menu still works offline.
+        try {
+          const conflicts = this.#applyRemote({ doc: await this.#fetchSiteInventory(), sha: null, source: "site" });
+          if (conflicts.length) this.conflict = { items: conflicts };
+          this.#recompute();
+        } catch { /* nothing else to try */ }
+      }
+      this.#emit("error");
+      return false;
+    }
+  }
+
+  #idleStatus() {
+    if (this.changes.size) return this.connected ? "pending" : "local";
+    if (this.remoteMissing) return "missing";
+    return this.connected ? "synced" : "readonly";
+  }
+
+  #handleError(err) {
+    const msg = err instanceof GitHubError ? err.message : "Something went wrong. Please try again.";
+    if (err instanceof GitHubError && err.kind === "auth") {
+      this.auth = { ...this.auth, status: "error", message: msg };
+    }
+    this.#setSync("error", msg);
+  }
+
+  // ------------------------------------------------------------ editing
+  /** Change one stock item. Toggling availability also marks it confirmed. */
+  setItem(id, patch, { save = true } = {}) {
+    if (!this.index.stockById.has(id)) return;
+    const current = this.value(id);
+    const next = cleanValue({ ...current, ...patch, ...("available" in patch ? { confirmed: true } : {}) });
+    const base = this.snapshot.values.get(id) || blankValue();
+    if (sameValue(next, base)) this.changes.delete(id);
+    else this.changes.set(id, { from: base, to: next });
+    this.#persistPending();
+    this.#recompute();
+    if (!this.#saving && this.sync.status !== "conflict") this.#setSync(this.#idleStatus());
+    this.#emit("edit");
+    if (save) this.scheduleSave();
+  }
+
+  discardChanges() {
+    this.changes.clear();
+    this.conflict = null;
+    this.#persistPending();
+    this.#recompute();
+    this.#setSync(this.#idleStatus());
+    this.#emit("discard");
+  }
+
+  scheduleSave(delay = SAVE_DELAY_MS) {
+    if (!this.connected) return;
+    clearTimeout(this.#saveTimer);
+    this.#saveTimer = setTimeout(() => this.save(), delay);
+  }
+
+  #commitMessage(sending) {
+    const parts = [...sending.keys()].map((id) => {
+      const s = this.index.stockById.get(id);
+      const to = sending.get(id).to;
+      return `${s.name}: ${to.available ? "available" : "unavailable"}${to.quantity ? ` (${to.quantity})` : ""}`;
+    });
+    const head = parts.slice(0, 3).join("; ");
+    return `Inventory — ${head}${parts.length > 3 ? `; +${parts.length - 3} more` : ""}`;
+  }
+
+  async save() {
+    clearTimeout(this.#saveTimer);
+    if (!this.connected) { this.#setSync(this.#idleStatus()); this.#emit("sync"); return false; }
+    if (this.conflict) return false;
+    if (this.#saving) { this.#saveAgain = true; return false; }
+    if (!this.changes.size && !this.remoteMissing) { this.#setSync(this.#idleStatus()); this.#emit("sync"); return true; }
+
+    this.#saving = true;
+    this.#setSync("saving");
+    this.#emit("sync");
+    let ok = false;
+    try {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const sending = new Map(this.changes);
+        const values = new Map(this.snapshot.values);
+        for (const [id, ch] of sending) values.set(id, ch.to);
+        const doc = this.#buildDoc(values, new Date().toISOString());
+        try {
+          const sha = await this.#client().writeJson(doc, this.snapshot.sha, sending.size ? this.#commitMessage(sending) : "Create inventory file");
+          // success: promote sent values into the snapshot
+          this.snapshot = { ...this.snapshot, values, updatedAt: doc.updatedAt, sha, source: "github", loadedAt: new Date() };
+          this.remoteMissing = false;
+          for (const [id, ch] of sending) {
+            const now = this.changes.get(id);
+            if (now === ch) this.changes.delete(id);
+            else if (now) now.from = values.get(id); // edited again while saving
+          }
+          ok = true;
+          break;
+        } catch (err) {
+          if (!(err instanceof GitHubError && err.kind === "conflict")) throw err;
+          // Someone else saved first. Fetch, merge item-by-item, retry if clean.
+          const remote = await this.#fetchRemote();
+          const conflicts = this.#applyRemote(remote);
+          if (conflicts.length) {
+            this.conflict = { items: conflicts };
+            this.#persistPending();
+            this.#recompute();
+            this.#setSync("conflict", "Some items were changed on another device.");
+            this.toast("Another device changed the same items — choose which version to keep.", "warn");
+            return false;
+          }
+          if (!this.changes.size) { ok = true; break; } // their version already matches ours
+          this.toast("Merged with changes made on another device.");
+        }
+      }
+      if (!ok) throw new GitHubError("Couldn't save after several attempts because the file keeps changing. Try Reload.", { kind: "conflict" });
+      this.#persistPending();
+      this.#recompute();
+      this.#setSync(this.changes.size ? "pending" : "saved");
+      return true;
+    } catch (err) {
+      this.#persistPending();
+      this.#handleError(err);
+      return false;
+    } finally {
+      this.#saving = false;
+      this.#emit("sync");
+      if (this.#saveAgain) { this.#saveAgain = false; if (this.changes.size && !this.conflict) this.scheduleSave(100); }
+    }
+  }
+
+  /** choices: Map id -> "mine" | "theirs" (default theirs). */
+  resolveConflict(choices) {
+    if (!this.conflict) return;
+    for (const { id, theirs } of this.conflict.items) {
+      const pick = choices.get(id) || "theirs";
+      const ch = this.changes.get(id);
+      if (!ch) continue;
+      if (pick === "theirs") this.changes.delete(id);
+      else ch.from = theirs; // keep mine, now based on the newest remote value
+    }
+    this.conflict = null;
+    this.#persistPending();
+    this.#recompute();
+    this.#setSync(this.#idleStatus());
+    this.#emit("resolve");
+    if (this.changes.size) this.scheduleSave(100);
+  }
+
+  /** Create data/inventory.json in the repository from the current state. */
+  async createRemoteFile() {
+    if (!this.remoteMissing) return;
+    return this.save();
+  }
+
+  // ------------------------------------------------------------ auth
+  async connect(token, { remember = false } = {}) {
+    const t = String(token || "").trim();
+    if (!t) { this.auth = { ...this.auth, status: "error", message: "Paste a token first." }; this.#emit("auth"); return false; }
+    this.auth = { ...this.auth, status: "connecting", message: "" };
+    this.#emit("auth");
+    const prev = this.#token;
+    this.#token = t;
+    try {
+      const info = await this.#client().validate();
+      this.session.set(KEYS.token, t);
+      if (remember) this.local.set(KEYS.token, t); else this.local.remove(KEYS.token);
+      this.auth = { status: "connected", login: info.login, repo: info.repoFullName, private: info.private, message: "", remember };
+      this.#emit("auth");
+      await this.load();
+      return true;
+    } catch (err) {
+      this.#token = prev && prev !== t ? prev : null;
+      if (!this.#token) { this.session.remove(KEYS.token); this.local.remove(KEYS.token); }
+      const message = err instanceof GitHubError ? err.message : "Couldn't validate the token.";
+      this.auth = { ...this.auth, status: "error", login: null, message };
+      this.#emit("auth");
+      return false;
+    }
+  }
+
+  /** Restore a token from this tab's session (or "remember on this device"). */
+  async restore() {
+    const fromSession = this.session.get(KEYS.token);
+    const fromLocal = this.local.get(KEYS.token);
+    const token = fromSession || fromLocal;
+    if (!token) { await this.load(); return; }
+    this.#token = token;
+    this.auth = { ...this.auth, status: "connecting", remember: Boolean(fromLocal) };
+    this.#emit("auth");
+    try {
+      const info = await this.#client().validate();
+      this.auth = { status: "connected", login: info.login, repo: info.repoFullName, private: info.private, message: "", remember: Boolean(fromLocal) };
+    } catch (err) {
+      const message = err instanceof GitHubError ? err.message : "Couldn't validate the saved token.";
+      if (err instanceof GitHubError && err.kind === "auth") { this.#forgetToken(); }
+      this.auth = { ...this.auth, status: "error", message };
+    }
+    this.#emit("auth");
+    await this.load();
+  }
+
+  #forgetToken() {
+    this.#token = null;
+    this.session.remove(KEYS.token);
+    this.local.remove(KEYS.token);
+  }
+
+  disconnect() {
+    clearTimeout(this.#saveTimer);
+    this.#forgetToken();
+    this.auth = { status: "disconnected", login: null, message: "", remember: false };
+    this.#setSync(this.#idleStatus());
+    this.#emit("auth");
+  }
+
+  setConfig(cfg) {
+    this.config = {
+      owner: String(cfg.owner ?? this.config.owner).trim(),
+      repo: String(cfg.repo ?? this.config.repo).trim(),
+      branch: String(cfg.branch ?? this.config.branch).trim() || "main",
+      path: String(cfg.path ?? this.config.path).trim().replace(/^\/+/, "") || "data/inventory.json",
+    };
+    this.local.set(KEYS.config, JSON.stringify(this.config));
+    this.#emit("config");
+  }
+
+  async applyConfig(cfg) {
+    this.setConfig(cfg);
+    if (this.#token) return this.connect(this.#token, { remember: this.auth.remember });
+    return this.load();
+  }
+
+  // ------------------------------------------------------------ backup
+  exportBackup() {
+    const doc = this.#buildDoc(this.#effectiveValues(), new Date().toISOString());
+    return { app: "Home Cocktail Book", kind: "inventory-backup", exportedAt: doc.updatedAt, ...doc };
+  }
+
+  /** Apply a backup as local changes (then saved like any edit). */
+  importBackup(json) {
+    const list = Array.isArray(json?.items) ? json.items : Array.isArray(json?.inventory?.items) ? json.inventory.items : Array.isArray(json) ? json : null;
+    if (!list) throw new Error("This file doesn't look like an inventory backup (no “items” list).");
+    const report = { recognised: 0, changed: 0, unknown: [] };
+    for (const entry of list) {
+      const id = resolveStockItem(entry, this.index);
+      if (!id) { report.unknown.push(String(entry?.name ?? entry?.id ?? "?")); continue; }
+      report.recognised++;
+      const before = this.value(id);
+      const patch = { available: Boolean(entry.available), quantity: entry.quantity ?? null, confirmed: entry.confirmed ?? true };
+      const next = cleanValue({ ...before, ...patch });
+      if (!sameValue(before, next)) { this.#forceValue(id, next); report.changed++; }
+    }
+    if (!report.recognised) throw new Error("No items in this file match the inventory.");
+    this.#persistPending();
+    this.#recompute();
+    this.#setSync(this.#idleStatus());
+    this.#emit("import");
+    this.scheduleSave(300);
+    return report;
+  }
+
+  #forceValue(id, next) {
+    const base = this.snapshot.values.get(id) || blankValue();
+    if (sameValue(next, base)) this.changes.delete(id);
+    else this.changes.set(id, { from: base, to: next });
+  }
+}

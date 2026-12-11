@@ -1,0 +1,235 @@
+// Browser test against a local static server, with api.github.com mocked.
+// Usage: python3 -m http.server 8765 (from the site folder), then: node tests/e2e.mjs [outDir]
+import { createRequire } from "node:module";
+import { readFileSync, mkdirSync } from "node:fs";
+import assert from "node:assert/strict";
+import { createMockGitHub } from "./mock-github.mjs";
+
+const require = createRequire(import.meta.url);
+let chromium;
+try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require(require.resolve("playwright", { paths: [process.env.NODE_PATH || "", "/home/claude/.npm-global/lib/node_modules"] }))); }
+
+const BASE = process.env.BASE_URL || "http://localhost:8765/";
+const OUT = process.argv[2] || "./e2e-shots";
+mkdirSync(OUT, { recursive: true });
+const PATH = "data/inventory.json";
+const gh = createMockGitHub({ files: { [PATH]: readFileSync(new URL("../data/inventory.json", import.meta.url), "utf8") } });
+
+const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
+const results = [];
+const step = async (name, fn) => {
+  try { await fn(); results.push(["PASS", name]); console.log("PASS", name); }
+  catch (e) { results.push(["FAIL", name, e.message]); console.log("FAIL", name, "\n   ", e.message.split("\n")[0]); }
+};
+
+async function newPage(viewport) {
+  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  // Expected browser logs: 404 (private repo read without token), 401 (wrong-token test), 409 (conflict test).
+  page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource.*(404|401|409)/.test(m.text())) errors.push(m.text()); });
+  await ctx.route("https://api.github.com/**", async (route) => {
+    const req = route.request();
+    const res = await gh.fetchImpl(req.url(), { method: req.method(), headers: req.headers().authorization ? { Authorization: req.headers().authorization } : {}, body: req.postData() });
+    await route.fulfill({ status: res.status, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: await res.text() });
+  });
+  await page.addInitScript(() => localStorage.setItem("hcb.config", JSON.stringify({ owner: "me", repo: "home-cocktail-book", branch: "main", path: "data/inventory.json" })));
+  return { ctx, page, errors };
+}
+
+const { ctx, page, errors } = await newPage({ width: 1366, height: 900 });
+
+await step("menu loads without a token and shows 54 cocktails", async () => {
+  await page.goto(BASE);
+  await page.waitForSelector(".card");
+  assert.equal(await page.locator(".card").count(), 54);
+  assert.match(await page.locator("#syncPill").textContent(), /Read-only/);
+  await page.screenshot({ path: `${OUT}/01-menu-desktop.png`, fullPage: false });
+});
+
+await step("availability shown on cards matches logic (default stock)", async () => {
+  assert.match(await page.locator('a[href="#/cocktail/negroni"] .chip').textContent(), /Ready/);
+  assert.match(await page.locator('a[href="#/cocktail/daiquiri"] .chip').textContent(), /Missing: Lime/);
+  assert.match(await page.locator('a[href="#/cocktail/velvet_room"] .chip').textContent(), /Recipe to confirm/);
+});
+
+await step("alias search: 'kahlua' finds coffee-liqueur drinks", async () => {
+  await page.fill("#menuSearch", "kahlua");
+  await page.waitForTimeout(250);
+  const names = await page.locator(".card-title").allTextContents();
+  assert.ok(names.includes("Espresso Martini") && names.includes("Revolver (rye adaptation)"), names.join(","));
+  assert.ok(!names.includes("Negroni"));
+  await page.fill("#menuSearch", "");
+  await page.waitForTimeout(200);
+});
+
+await step("recipe dialog opens with ml, method, glass and bottle notes", async () => {
+  await page.click('a[href="#/cocktail/negroni"]');
+  await page.waitForSelector("#recipeDialog[open] .spec");
+  const text = await page.locator("#recipeDialog").textContent();
+  for (const s of ["30 ml", "Gin", "Campari", "Sweet Vermouth", "Method", "Rocks glass", "Beefeater"]) assert.ok(text.includes(s), s);
+  await page.screenshot({ path: `${OUT}/02-recipe-desktop.png` });
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector("#recipeDialog").open && !location.hash.includes("cocktail"));
+});
+
+await step("recipes A–Z index renders and filters ready-only", async () => {
+  await page.goto(BASE + "#/recipes");
+  await page.waitForSelector(".index-row");
+  assert.equal(await page.locator(".index-row").count(), 54);
+  await page.check("#recReady");
+  const ready = await page.locator(".index-row").count();
+  assert.ok(ready > 0 && ready < 54, String(ready));
+  await page.screenshot({ path: `${OUT}/03-recipes-desktop.png` });
+});
+
+await step("connect: wrong token shows error, token never rendered", async () => {
+  await page.goto(BASE + "#/settings");
+  await page.fill("#tokenInput", "github_pat_WRONGWRONGWRONG123456");
+  await page.click("#connectBtn");
+  await page.waitForSelector(".status-dot.err");
+  const html = await page.content();
+  assert.ok(!html.includes("WRONGWRONGWRONG"), "token appears in DOM");
+  assert.equal(await page.evaluate(() => sessionStorage.getItem("hcb.token")), null);
+});
+
+await step("connect: valid token → connected, sessionStorage only, field cleared", async () => {
+  await page.fill("#tokenInput", gh.token);
+  assert.equal(await page.getAttribute("#tokenInput", "type"), "password");
+  await page.click("#connectBtn");
+  await page.waitForSelector(".status-dot.ok");
+  assert.match(await page.locator("#connStatus").textContent(), /tester/);
+  assert.equal(await page.inputValue("#tokenInput"), "");
+  assert.equal(await page.evaluate(() => localStorage.getItem("hcb.token")), null);
+  assert.ok(await page.evaluate(() => !!sessionStorage.getItem("hcb.token")));
+  assert.ok(!(await page.content()).includes(gh.token));
+  await page.waitForFunction(() => document.querySelector("#syncPill").dataset.status === "synced");
+  await page.screenshot({ path: `${OUT}/04-settings-desktop.png`, fullPage: true });
+});
+
+await step("inventory toggle saves to GitHub with SHA; availability recalculates", async () => {
+  await page.goto(BASE + "#/inventory");
+  await page.waitForSelector('[data-toggle="lime"]');
+  const before = await page.locator("#invAside .aside-block").first().locator(".count").textContent();
+  await page.locator('[data-row="lime"] .switch').click();
+  await page.locator('[data-row="simple_syrup"] .switch').click();
+  await page.waitForFunction(() => document.querySelector("#syncPill").dataset.status === "saved", null, { timeout: 8000 });
+  const after = await page.locator("#invAside .aside-block").first().locator(".count").textContent();
+  assert.ok(Number(after) > Number(before), `${before} → ${after}`);
+  const remote = gh.read(PATH);
+  assert.equal(remote.items.find((i) => i.id === "lime").available, true);
+  const puts = gh.log.filter((l) => l.method === "PUT");
+  assert.ok(puts.length >= 1);
+  await page.screenshot({ path: `${OUT}/05-inventory-desktop.png` });
+});
+
+await step("quantity field saves", async () => {
+  await page.fill('[data-qty="campari"]', "half bottle");
+  await page.press('[data-qty="campari"]', "Enter");
+  await page.waitForFunction(() => document.querySelector("#syncPill").dataset.status === "saved", null, { timeout: 8000 });
+  await page.waitForTimeout(300);
+  assert.equal(gh.read(PATH).items.find((i) => i.id === "campari").quantity, "half bottle");
+});
+
+await step("persistence: reload page → still connected, data from GitHub", async () => {
+  await page.reload();
+  await page.waitForSelector('[data-toggle="lime"]');
+  await page.waitForFunction(() => document.querySelector("#syncPill").dataset.status === "synced", null, { timeout: 8000 });
+  assert.equal(await page.isChecked('[data-toggle="lime"]'), true);
+  assert.equal(await page.inputValue('[data-qty="campari"]'), "half bottle");
+});
+
+await step("second device sees changes; concurrent same-item edit opens conflict dialog", async () => {
+  const other = await newPage({ width: 1200, height: 800 });
+  await other.page.goto(BASE + "#/settings");
+  await other.page.fill("#tokenInput", gh.token);
+  await other.page.click("#connectBtn");
+  await other.page.waitForSelector(".status-dot.ok");
+  await other.page.goto(BASE + "#/inventory");
+  await other.page.waitForSelector('[data-toggle="lime"]');
+  assert.equal(await other.page.isChecked('[data-toggle="lime"]'), true, "device B sees device A's save");
+
+  // Device B changes Campari; device A (stale) also changes Campari.
+  await other.page.locator('[data-row="campari"] .switch').click();
+  await other.page.waitForFunction(() => document.querySelector("#syncPill").dataset.status === "saved", null, { timeout: 8000 });
+  await page.locator('[data-row="campari"] input[data-qty]').fill("new bottle");
+  await page.press('[data-qty="campari"]', "Enter");
+  await page.waitForSelector("#conflictDialog[open]", { timeout: 8000 });
+  await page.screenshot({ path: `${OUT}/06-conflict.png` });
+  assert.equal(gh.read(PATH).items.find((i) => i.id === "campari").available, false, "B's change not overwritten");
+  // keep theirs
+  await page.click('#conflictForm button[type="submit"]');
+  await page.waitForFunction(() => !document.querySelector("#conflictDialog").open);
+  assert.equal(await page.isChecked('[data-toggle="campari"]'), false);
+  await other.ctx.close();
+});
+
+await step("reload button refreshes from GitHub", async () => {
+  gh.externalWrite(PATH, (doc) => { const it = doc.items.find((i) => i.id === "cola"); it.available = true; it.confirmed = true; });
+  await page.goto(BASE + "#/settings");
+  await page.click("#reloadBtn");
+  await page.waitForTimeout(400);
+  await page.goto(BASE + "#/inventory");
+  await page.waitForSelector('[data-toggle="cola"]');
+  assert.equal(await page.isChecked('[data-toggle="cola"]'), true);
+});
+
+await step("export backup downloads JSON with all items", async () => {
+  await page.goto(BASE + "#/settings");
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#exportBtn")]);
+  const path = await dl.path();
+  const json = JSON.parse(readFileSync(path, "utf8"));
+  assert.equal(json.items.length, 56);
+  assert.equal(json.kind, "inventory-backup");
+});
+
+await step("import backup applies and saves", async () => {
+  await page.setInputFiles("#importFile", { name: "b.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ items: [{ name: "Ginger Beer", available: true }, { name: "Nope", available: true }] })) });
+  await page.waitForFunction(() => /Imported/.test(document.querySelector("#importMsg").textContent));
+  assert.match(await page.locator("#importMsg").textContent(), /skipped 1 unknown/);
+  await page.waitForFunction(() => document.querySelector("#syncPill").dataset.status === "saved", null, { timeout: 8000 });
+  assert.equal(gh.read(PATH).items.find((i) => i.id === "ginger_beer").available, true);
+});
+
+await step("disconnect removes the token", async () => {
+  await page.click("#disconnectBtn");
+  assert.equal(await page.evaluate(() => sessionStorage.getItem("hcb.token")), null);
+  assert.match(await page.locator("#connStatus").textContent(), /Not connected/);
+});
+
+await step("no console errors on desktop", async () => { assert.deepEqual(errors, [], errors.join(" | ")); });
+await ctx.close();
+
+// ---- mobile
+const m = await newPage({ width: 390, height: 844 });
+await step("mobile: menu, recipe and inventory fit the viewport", async () => {
+  await m.page.goto(BASE);
+  await m.page.waitForSelector(".card");
+  const overflow = async () => m.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  assert.ok((await overflow()) <= 0, `menu overflows by ${await overflow()}px`);
+  await m.page.screenshot({ path: `${OUT}/07-menu-mobile.png` });
+  await m.page.click('a[href="#/cocktail/whiskey_sour"]');
+  await m.page.waitForSelector("#recipeDialog[open] .spec");
+  await m.page.screenshot({ path: `${OUT}/08-recipe-mobile.png` });
+  await m.page.keyboard.press("Escape");
+  await m.page.goto(BASE + "#/inventory");
+  await m.page.waitForSelector(".inv-row");
+  assert.ok((await overflow()) <= 0, `inventory overflows by ${await overflow()}px`);
+  await m.page.screenshot({ path: `${OUT}/09-inventory-mobile.png` });
+  await m.page.goto(BASE + "#/recipes");
+  await m.page.waitForSelector(".index-row");
+  assert.ok((await overflow()) <= 0, `recipes overflows`);
+  await m.page.screenshot({ path: `${OUT}/10-recipes-mobile.png` });
+  await m.page.goto(BASE + "#/settings");
+  await m.page.waitForSelector("#tokenInput");
+  assert.ok((await overflow()) <= 0, `settings overflows`);
+  await m.page.screenshot({ path: `${OUT}/11-settings-mobile.png`, fullPage: true });
+});
+await step("no console errors on mobile", async () => { assert.deepEqual(m.errors, []); });
+await m.ctx.close();
+
+await browser.close();
+const failed = results.filter((r) => r[0] === "FAIL");
+console.log(`\n${results.length - failed.length}/${results.length} passed`);
+process.exit(failed.length ? 1 : 0);

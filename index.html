@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Home Cocktail Book</title>
+  <meta name="description" content="A private cocktail menu, recipe book and bar inventory.">
+  <meta name="theme-color" content="#0e1613">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230e1613'/%3E%3Cpath d='M22 30 Q50 70 78 30 Z M50 52 L50 80 M36 82 L64 82' stroke='%23c9a45c' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="#/menu" aria-label="Home Cocktail Book — menu">
+        <span class="brand-kicker">Private bar</span>
+        <span class="brand-name">Home Cocktail Book</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#/menu" data-nav="menu">Menu</a>
+        <a href="#/recipes" data-nav="recipes">Recipes</a>
+        <a href="#/inventory" data-nav="inventory">Inventory</a>
+        <a href="#/settings" data-nav="settings">Settings</a>
+      </nav>
+      <a class="sync-pill" id="syncPill" href="#/settings" data-status="loading" aria-live="polite">
+        <span class="sync-dot" aria-hidden="true"></span><span class="sync-label">Loading…</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="loading-screen" id="boot">Opening the bar…</div>
+  </main>
+
+  <footer class="site-footer">
+    <span>Home Cocktail Book</span>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <span>All measures in ml</span>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <span>Please drink responsibly</span>
+  </footer>
+
+  <dialog id="recipeDialog" class="recipe-dialog" aria-labelledby="recipeTitle"></dialog>
+  <dialog id="conflictDialog" class="conflict-dialog" aria-labelledby="conflictTitle"></dialog>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">This site needs JavaScript to show the menu.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

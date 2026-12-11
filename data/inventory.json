@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-11T21:00:00Z",
+  "items": [
+    {
+      "id": "absolut",
+      "name": "Absolut Vodka",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "russian_standard",
+      "name": "Russian Standard Vodka",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "beefeater",
+      "name": "Beefeater London Dry Gin",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "monkey_47",
+      "name": "Monkey 47 Dry Gin",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "tanqueray_00",
+      "name": "Tanqueray 0.0",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "planteray_3_stars",
+      "name": "Planteray 3 Stars — White Rum",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "havana_club_7",
+      "name": "Havana Club 7 Años — Aged Rum",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "olmeca_silver",
+      "name": "Olmeca Silver — Blanco",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "olmeca_gold",
+      "name": "Olmeca Gold",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "jameson",
+      "name": "Jameson — Irish Whiskey",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "bulleit_rye",
+      "name": "Bulleit Rye — Rye Whiskey",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "laphroaig_10",
+      "name": "Laphroaig 10 — Islay Single Malt Scotch Whisky",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "hennessy",
+      "name": "Hennessy",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "disaronno",
+      "name": "Disaronno Amaretto",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "maraschino",
+      "name": "Maraschino",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "kahlua",
+      "name": "Kahlúa — Coffee Liqueur",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "cointreau",
+      "name": "Cointreau — Orange Liqueur",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "campari",
+      "name": "Campari",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "xuxu",
+      "name": "XUXU — Strawberry Liqueur",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "st_germain",
+      "name": "St-Germain — Elderflower Liqueur",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "absinthe",
+      "name": "Absinthe",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "baileys",
+      "name": "Baileys — Irish Cream",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "fernet",
+      "name": "Fernet",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "sweet_vermouth",
+      "name": "Sweet Vermouth",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "dry_vermouth",
+      "name": "Dry Vermouth",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "orgeat",
+      "name": "Orgeat",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "angostura_aromatic",
+      "name": "Angostura Aromatic Bitters",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "angostura_orange",
+      "name": "Angostura Orange Bitters",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "lemon",
+      "name": "Lemon",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "lime",
+      "name": "Lime",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "orange",
+      "name": "Orange / Orange Juice",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "pineapple",
+      "name": "Pineapple Juice",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "tomato",
+      "name": "Tomato Juice",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "simple_syrup",
+      "name": "Simple Syrup",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "demerara_syrup",
+      "name": "Demerara Syrup",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "honey_syrup",
+      "name": "Honey Syrup",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "grenadine",
+      "name": "Grenadine",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "agave_syrup",
+      "name": "Agave Syrup",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "tonic",
+      "name": "Tonic Water",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "soda",
+      "name": "Soda Water",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "ginger_beer",
+      "name": "Ginger Beer",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "ginger_ale",
+      "name": "Ginger Ale",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "cola",
+      "name": "Cola",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "sparkling_wine",
+      "name": "Sparkling Wine",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "coffee",
+      "name": "Espresso / Coffee",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "cream",
+      "name": "Cream",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "egg",
+      "name": "Eggs / Egg White",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "worcestershire",
+      "name": "Worcestershire Sauce",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "tabasco",
+      "name": "Tabasco",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "salt",
+      "name": "Salt",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "black_pepper",
+      "name": "Black Pepper",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "saline",
+      "name": "Saline Solution",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "mint",
+      "name": "Fresh Mint",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "nutmeg",
+      "name": "Nutmeg",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "cherry",
+      "name": "Cocktail Cherries",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
+      "id": "olive",
+      "name": "Olives",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    }
+  ]
+}

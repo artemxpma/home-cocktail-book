@@ -1,0 +1,3064 @@
+{
+  "schemaVersion": 1,
+  "title": "Home Cocktail Book",
+  "units": "ml",
+  "categories": [
+    "Classics & Sours",
+    "Classics & Spirit-Forward",
+    "Classics & Highballs",
+    "Highballs",
+    "Whiskey & Spirit-Forward / Craft & Modern",
+    "Desserts & Coffee"
+  ],
+  "glasses": {
+    "coupe": "Coupe",
+    "nick_nora": "Nick & Nora / Martini glass",
+    "rocks": "Rocks glass",
+    "highball": "Highball",
+    "collins": "Collins glass",
+    "flute": "Champagne flute",
+    "wine": "Wine glass",
+    "mug": "Copper mug",
+    "shot": "Shot glass",
+    "irish_coffee": "Irish coffee glass"
+  },
+  "excluded": [
+    "Black Russian",
+    "Cuba Libre",
+    "Martinez",
+    "Japanese Coffee Cocktail",
+    "Mary Pickford",
+    "Bloody Mary"
+  ],
+  "ingredients": [
+    {
+      "id": "vodka",
+      "name": "Vodka",
+      "recipeName": "Vodka",
+      "aliases": []
+    },
+    {
+      "id": "gin",
+      "name": "Gin",
+      "recipeName": "Gin",
+      "aliases": [
+        "London dry gin",
+        "Dry gin",
+        "Old Tom gin"
+      ]
+    },
+    {
+      "id": "na_gin",
+      "name": "Non-alcoholic Gin",
+      "recipeName": "Non-alcoholic Gin",
+      "aliases": [
+        "Alcohol-free gin",
+        "Gin 0.0"
+      ]
+    },
+    {
+      "id": "white_rum",
+      "name": "White Rum",
+      "recipeName": "White Rum",
+      "aliases": [
+        "Light rum",
+        "Silver rum",
+        "Blanco rum"
+      ]
+    },
+    {
+      "id": "aged_rum",
+      "name": "Aged Rum",
+      "recipeName": "Aged Rum",
+      "aliases": [
+        "Dark rum",
+        "Gold rum",
+        "Anejo rum",
+        "Añejo rum"
+      ]
+    },
+    {
+      "id": "tequila",
+      "name": "Tequila",
+      "recipeName": "Tequila (blanco)",
+      "aliases": [
+        "Blanco tequila",
+        "Silver tequila",
+        "Tequila blanco",
+        "Gold tequila"
+      ]
+    },
+    {
+      "id": "american_whiskey",
+      "name": "Bourbon or Rye Whiskey",
+      "recipeName": "Rye whiskey (or bourbon)",
+      "aliases": [
+        "Bourbon",
+        "Rye",
+        "Rye whiskey",
+        "American whiskey",
+        "Whiskey"
+      ]
+    },
+    {
+      "id": "irish_whiskey",
+      "name": "Irish Whiskey",
+      "recipeName": "Irish Whiskey",
+      "aliases": []
+    },
+    {
+      "id": "scotch",
+      "name": "Scotch Whisky",
+      "recipeName": "Scotch Whisky",
+      "aliases": [
+        "Scotch",
+        "Islay scotch",
+        "Single malt scotch",
+        "Blended scotch"
+      ]
+    },
+    {
+      "id": "cognac",
+      "name": "Cognac",
+      "recipeName": "Cognac",
+      "aliases": [
+        "Brandy"
+      ]
+    },
+    {
+      "id": "amaretto",
+      "name": "Amaretto",
+      "recipeName": "Amaretto",
+      "aliases": []
+    },
+    {
+      "id": "maraschino",
+      "name": "Maraschino Liqueur",
+      "recipeName": "Maraschino Liqueur",
+      "aliases": [
+        "Maraschino"
+      ]
+    },
+    {
+      "id": "coffee_liqueur",
+      "name": "Coffee Liqueur",
+      "recipeName": "Coffee Liqueur",
+      "aliases": [
+        "Kahlua",
+        "Kahlúa"
+      ]
+    },
+    {
+      "id": "orange_liqueur",
+      "name": "Orange Liqueur",
+      "recipeName": "Orange Liqueur",
+      "aliases": [
+        "Triple sec",
+        "Cointreau",
+        "Curacao",
+        "Curaçao",
+        "Orange curacao",
+        "Grand Marnier"
+      ]
+    },
+    {
+      "id": "campari",
+      "name": "Campari",
+      "recipeName": "Campari",
+      "aliases": [
+        "Bitter red aperitivo"
+      ]
+    },
+    {
+      "id": "strawberry_liqueur",
+      "name": "Strawberry Liqueur",
+      "recipeName": "Strawberry Liqueur",
+      "aliases": [
+        "XUXU"
+      ]
+    },
+    {
+      "id": "elderflower_liqueur",
+      "name": "Elderflower Liqueur",
+      "recipeName": "Elderflower Liqueur",
+      "aliases": [
+        "St-Germain",
+        "St Germain",
+        "Elderflower"
+      ]
+    },
+    {
+      "id": "absinthe",
+      "name": "Absinthe",
+      "recipeName": "Absinthe",
+      "aliases": [
+        "Pastis"
+      ]
+    },
+    {
+      "id": "irish_cream",
+      "name": "Irish Cream",
+      "recipeName": "Irish Cream",
+      "aliases": [
+        "Baileys",
+        "Irish cream liqueur"
+      ]
+    },
+    {
+      "id": "fernet",
+      "name": "Fernet",
+      "recipeName": "Fernet",
+      "aliases": [
+        "Fernet-Branca",
+        "Fernet Branca"
+      ]
+    },
+    {
+      "id": "sweet_vermouth",
+      "name": "Sweet Vermouth",
+      "recipeName": "Sweet Vermouth",
+      "aliases": [
+        "Rosso vermouth",
+        "Red vermouth",
+        "Italian vermouth"
+      ]
+    },
+    {
+      "id": "dry_vermouth",
+      "name": "Dry Vermouth",
+      "recipeName": "Dry Vermouth",
+      "aliases": [
+        "French vermouth",
+        "Extra dry vermouth"
+      ]
+    },
+    {
+      "id": "orgeat",
+      "name": "Orgeat",
+      "recipeName": "Orgeat syrup",
+      "aliases": [
+        "Almond syrup"
+      ]
+    },
+    {
+      "id": "angostura",
+      "name": "Aromatic Bitters",
+      "recipeName": "Angostura bitters",
+      "aliases": [
+        "Angostura",
+        "Angostura bitters",
+        "Angostura aromatic bitters"
+      ]
+    },
+    {
+      "id": "orange_bitters",
+      "name": "Orange Bitters",
+      "recipeName": "Orange Bitters",
+      "aliases": [
+        "Angostura orange bitters"
+      ]
+    },
+    {
+      "id": "lemon",
+      "name": "Lemon",
+      "recipeName": "Fresh lemon juice",
+      "aliases": [
+        "Lemon juice",
+        "Lemon peel",
+        "Lemon twist"
+      ]
+    },
+    {
+      "id": "lime",
+      "name": "Lime",
+      "recipeName": "Fresh lime juice",
+      "aliases": [
+        "Lime juice",
+        "Lime wedge",
+        "Lime wheel"
+      ]
+    },
+    {
+      "id": "orange",
+      "name": "Orange / Orange Juice",
+      "recipeName": "Orange juice",
+      "aliases": [
+        "Orange",
+        "Orange juice",
+        "Orange peel",
+        "OJ"
+      ]
+    },
+    {
+      "id": "pineapple",
+      "name": "Pineapple Juice",
+      "recipeName": "Pineapple Juice",
+      "aliases": [
+        "Pineapple"
+      ]
+    },
+    {
+      "id": "tomato",
+      "name": "Tomato Juice",
+      "recipeName": "Tomato Juice",
+      "aliases": []
+    },
+    {
+      "id": "simple_syrup",
+      "name": "Simple Syrup",
+      "recipeName": "Simple Syrup",
+      "aliases": [
+        "Sugar syrup",
+        "Gomme"
+      ]
+    },
+    {
+      "id": "demerara_syrup",
+      "name": "Demerara Syrup",
+      "recipeName": "Demerara Syrup",
+      "aliases": [
+        "Rich demerara syrup",
+        "Brown sugar syrup"
+      ]
+    },
+    {
+      "id": "honey_syrup",
+      "name": "Honey Syrup",
+      "recipeName": "Honey Syrup",
+      "aliases": [
+        "Honey"
+      ]
+    },
+    {
+      "id": "grenadine",
+      "name": "Grenadine",
+      "recipeName": "Grenadine",
+      "aliases": []
+    },
+    {
+      "id": "agave_syrup",
+      "name": "Agave Syrup",
+      "recipeName": "Agave Syrup",
+      "aliases": [
+        "Agave nectar",
+        "Agave"
+      ]
+    },
+    {
+      "id": "tonic",
+      "name": "Tonic Water",
+      "recipeName": "Tonic Water",
+      "aliases": [
+        "Tonic"
+      ]
+    },
+    {
+      "id": "soda",
+      "name": "Soda Water",
+      "recipeName": "Soda Water",
+      "aliases": [
+        "Club soda",
+        "Sparkling water",
+        "Soda"
+      ]
+    },
+    {
+      "id": "ginger_beer",
+      "name": "Ginger Beer",
+      "recipeName": "Ginger Beer",
+      "aliases": []
+    },
+    {
+      "id": "ginger_ale",
+      "name": "Ginger Ale",
+      "recipeName": "Ginger Ale",
+      "aliases": []
+    },
+    {
+      "id": "cola",
+      "name": "Cola",
+      "recipeName": "Cola",
+      "aliases": []
+    },
+    {
+      "id": "sparkling_wine",
+      "name": "Sparkling Wine",
+      "recipeName": "Sparkling Wine",
+      "aliases": [
+        "Champagne",
+        "Prosecco",
+        "Cava",
+        "Cremant"
+      ]
+    },
+    {
+      "id": "coffee",
+      "name": "Espresso / Coffee",
+      "recipeName": "Espresso",
+      "aliases": [
+        "Espresso",
+        "Coffee",
+        "Hot coffee",
+        "Coffee beans",
+        "Cold brew"
+      ]
+    },
+    {
+      "id": "cream",
+      "name": "Cream",
+      "recipeName": "Cream",
+      "aliases": [
+        "Heavy cream",
+        "Double cream",
+        "Whipped cream",
+        "Whipping cream"
+      ]
+    },
+    {
+      "id": "egg",
+      "name": "Eggs / Egg White",
+      "recipeName": "Egg white",
+      "aliases": [
+        "Egg white",
+        "Egg",
+        "Aquafaba"
+      ]
+    },
+    {
+      "id": "worcestershire",
+      "name": "Worcestershire Sauce",
+      "recipeName": "Worcestershire Sauce",
+      "aliases": []
+    },
+    {
+      "id": "tabasco",
+      "name": "Tabasco",
+      "recipeName": "Tabasco",
+      "aliases": [
+        "Hot sauce"
+      ]
+    },
+    {
+      "id": "salt",
+      "name": "Salt",
+      "recipeName": "Salt",
+      "aliases": [
+        "Salt rim",
+        "Flaky salt"
+      ]
+    },
+    {
+      "id": "black_pepper",
+      "name": "Black Pepper",
+      "recipeName": "Black Pepper",
+      "aliases": [
+        "Pepper"
+      ]
+    },
+    {
+      "id": "saline",
+      "name": "Saline Solution",
+      "recipeName": "Saline Solution",
+      "aliases": [
+        "Saline"
+      ]
+    },
+    {
+      "id": "mint",
+      "name": "Fresh Mint",
+      "recipeName": "Fresh Mint",
+      "aliases": [
+        "Mint",
+        "Mint sprig"
+      ]
+    },
+    {
+      "id": "nutmeg",
+      "name": "Nutmeg",
+      "recipeName": "Nutmeg",
+      "aliases": [
+        "Grated nutmeg"
+      ]
+    },
+    {
+      "id": "cherry",
+      "name": "Cocktail Cherries",
+      "recipeName": "Cocktail cherry",
+      "aliases": [
+        "Cherry",
+        "Maraschino cherry",
+        "Cocktail cherry",
+        "Luxardo cherry"
+      ]
+    },
+    {
+      "id": "olive",
+      "name": "Olives",
+      "recipeName": "Olive",
+      "aliases": [
+        "Olive",
+        "Green olive"
+      ]
+    }
+  ],
+  "stockItems": [
+    {
+      "id": "absolut",
+      "name": "Absolut Vodka",
+      "section": "alcoholic",
+      "category": "Vodka",
+      "provides": "vodka",
+      "aliases": [
+        "Absolut"
+      ]
+    },
+    {
+      "id": "russian_standard",
+      "name": "Russian Standard Vodka",
+      "section": "alcoholic",
+      "category": "Vodka",
+      "provides": "vodka",
+      "aliases": [
+        "Russian Standard"
+      ]
+    },
+    {
+      "id": "beefeater",
+      "name": "Beefeater London Dry Gin",
+      "section": "alcoholic",
+      "category": "Gin",
+      "provides": "gin",
+      "aliases": [
+        "Beefeater"
+      ]
+    },
+    {
+      "id": "monkey_47",
+      "name": "Monkey 47 Dry Gin",
+      "section": "alcoholic",
+      "category": "Gin",
+      "provides": "gin",
+      "aliases": [
+        "Monkey 47"
+      ]
+    },
+    {
+      "id": "tanqueray_00",
+      "name": "Tanqueray 0.0",
+      "section": "alcoholic",
+      "category": "Non-alcoholic gin",
+      "provides": "na_gin",
+      "aliases": [
+        "Tanqueray 0.0",
+        "Tanqueray 0"
+      ]
+    },
+    {
+      "id": "planteray_3_stars",
+      "name": "Planteray 3 Stars — White Rum",
+      "section": "alcoholic",
+      "category": "Rum",
+      "provides": "white_rum",
+      "aliases": [
+        "Planteray 3 Stars",
+        "Planteray",
+        "Plantation 3 Stars"
+      ]
+    },
+    {
+      "id": "havana_club_7",
+      "name": "Havana Club 7 Años — Aged Rum",
+      "section": "alcoholic",
+      "category": "Rum",
+      "provides": "aged_rum",
+      "aliases": [
+        "Havana Club 7",
+        "Havana Club"
+      ]
+    },
+    {
+      "id": "olmeca_silver",
+      "name": "Olmeca Silver — Blanco",
+      "section": "alcoholic",
+      "category": "Tequila",
+      "provides": "tequila",
+      "aliases": [
+        "Olmeca Blanco"
+      ]
+    },
+    {
+      "id": "olmeca_gold",
+      "name": "Olmeca Gold",
+      "section": "alcoholic",
+      "category": "Tequila",
+      "provides": "tequila"
+    },
+    {
+      "id": "jameson",
+      "name": "Jameson — Irish Whiskey",
+      "section": "alcoholic",
+      "category": "Whiskey",
+      "provides": "irish_whiskey"
+    },
+    {
+      "id": "bulleit_rye",
+      "name": "Bulleit Rye — Rye Whiskey",
+      "section": "alcoholic",
+      "category": "Whiskey",
+      "provides": "american_whiskey",
+      "aliases": [
+        "Bulleit"
+      ]
+    },
+    {
+      "id": "laphroaig_10",
+      "name": "Laphroaig 10 — Islay Single Malt Scotch Whisky",
+      "section": "alcoholic",
+      "category": "Whiskey",
+      "provides": "scotch",
+      "aliases": [
+        "Laphroaig"
+      ]
+    },
+    {
+      "id": "hennessy",
+      "name": "Hennessy",
+      "section": "alcoholic",
+      "category": "Cognac",
+      "provides": "cognac"
+    },
+    {
+      "id": "disaronno",
+      "name": "Disaronno Amaretto",
+      "section": "alcoholic",
+      "category": "Liqueurs & aperitifs",
+      "provides": "amaretto",
+      "aliases": [
+        "Disaronno"
+      ]
+    },
+    {
+      "id": "maraschino",
+      "name": "Maraschino",
+      "section": "alcoholic",
+      "category": "Liqueurs & aperitifs",
+      "provides": "maraschino"
+    },
+    {
+      "id": "kahlua",
+      "name": "Kahlúa — Coffee Liqueur",
+      "section": "alcoholic",
+      "category": "Liqueurs & aperitifs",
+      "provides": "coffee_liqueur"
+    },
+    {
+      "id": "cointreau",
+      "name": "Cointreau — Orange Liqueur",
+      "section": "alcoholic",
+      "category": "Liqueurs & aperitifs",
+      "provides": "orange_liqueur"
+    },
+    {
+      "id": "campari",
+      "name": "Campari",
+      "section": "alcoholic",
+      "category": "Liqueurs & aperitifs",
+      "provides": "campari"
+    },
+    {
+      "id": "xuxu",
+      "name": "XUXU — Strawberry Liqueur",
+      "section": "alcoholic",
+      "category": "Liqueurs & aperitifs",
+      "provides": "strawberry_liqueur"
+    },
+    {
+      "id": "st_germain",
+      "name": "St-Germain — Elderflower Liqueur",
+      "section": "alcoholic",
+      "category": "Liqueurs & aperitifs",
+      "provides": "elderflower_liqueur"
+    },
+    {
+      "id": "absinthe",
+      "name": "Absinthe",
+      "section": "alcoholic",
+      "category": "Liqueurs & aperitifs",
+      "provides": "absinthe"
+    },
+    {
+      "id": "baileys",
+      "name": "Baileys — Irish Cream",
+      "section": "alcoholic",
+      "category": "Liqueurs & aperitifs",
+      "provides": "irish_cream"
+    },
+    {
+      "id": "fernet",
+      "name": "Fernet",
+      "section": "alcoholic",
+      "category": "Liqueurs & aperitifs",
+      "provides": "fernet"
+    },
+    {
+      "id": "sweet_vermouth",
+      "name": "Sweet Vermouth",
+      "section": "alcoholic",
+      "category": "Vermouth & modifiers",
+      "provides": "sweet_vermouth"
+    },
+    {
+      "id": "dry_vermouth",
+      "name": "Dry Vermouth",
+      "section": "alcoholic",
+      "category": "Vermouth & modifiers",
+      "provides": "dry_vermouth"
+    },
+    {
+      "id": "orgeat",
+      "name": "Orgeat",
+      "section": "alcoholic",
+      "category": "Vermouth & modifiers",
+      "provides": "orgeat"
+    },
+    {
+      "id": "angostura_aromatic",
+      "name": "Angostura Aromatic Bitters",
+      "section": "alcoholic",
+      "category": "Bitters",
+      "provides": "angostura"
+    },
+    {
+      "id": "angostura_orange",
+      "name": "Angostura Orange Bitters",
+      "section": "alcoholic",
+      "category": "Bitters",
+      "provides": "orange_bitters"
+    },
+    {
+      "id": "lemon",
+      "name": "Lemon",
+      "section": "non_alcoholic",
+      "category": "Juices & fresh",
+      "provides": "lemon"
+    },
+    {
+      "id": "lime",
+      "name": "Lime",
+      "section": "non_alcoholic",
+      "category": "Juices & fresh",
+      "provides": "lime"
+    },
+    {
+      "id": "orange",
+      "name": "Orange / Orange Juice",
+      "section": "non_alcoholic",
+      "category": "Juices & fresh",
+      "provides": "orange"
+    },
+    {
+      "id": "pineapple",
+      "name": "Pineapple Juice",
+      "section": "non_alcoholic",
+      "category": "Juices & fresh",
+      "provides": "pineapple"
+    },
+    {
+      "id": "tomato",
+      "name": "Tomato Juice",
+      "section": "non_alcoholic",
+      "category": "Juices & fresh",
+      "provides": "tomato"
+    },
+    {
+      "id": "simple_syrup",
+      "name": "Simple Syrup",
+      "section": "non_alcoholic",
+      "category": "Syrups & sweeteners",
+      "provides": "simple_syrup"
+    },
+    {
+      "id": "demerara_syrup",
+      "name": "Demerara Syrup",
+      "section": "non_alcoholic",
+      "category": "Syrups & sweeteners",
+      "provides": "demerara_syrup"
+    },
+    {
+      "id": "honey_syrup",
+      "name": "Honey Syrup",
+      "section": "non_alcoholic",
+      "category": "Syrups & sweeteners",
+      "provides": "honey_syrup"
+    },
+    {
+      "id": "grenadine",
+      "name": "Grenadine",
+      "section": "non_alcoholic",
+      "category": "Syrups & sweeteners",
+      "provides": "grenadine"
+    },
+    {
+      "id": "agave_syrup",
+      "name": "Agave Syrup",
+      "section": "non_alcoholic",
+      "category": "Syrups & sweeteners",
+      "provides": "agave_syrup"
+    },
+    {
+      "id": "tonic",
+      "name": "Tonic Water",
+      "section": "non_alcoholic",
+      "category": "Mixers",
+      "provides": "tonic"
+    },
+    {
+      "id": "soda",
+      "name": "Soda Water",
+      "section": "non_alcoholic",
+      "category": "Mixers",
+      "provides": "soda"
+    },
+    {
+      "id": "ginger_beer",
+      "name": "Ginger Beer",
+      "section": "non_alcoholic",
+      "category": "Mixers",
+      "provides": "ginger_beer"
+    },
+    {
+      "id": "ginger_ale",
+      "name": "Ginger Ale",
+      "section": "non_alcoholic",
+      "category": "Mixers",
+      "provides": "ginger_ale"
+    },
+    {
+      "id": "cola",
+      "name": "Cola",
+      "section": "non_alcoholic",
+      "category": "Mixers",
+      "provides": "cola"
+    },
+    {
+      "id": "sparkling_wine",
+      "name": "Sparkling Wine",
+      "section": "non_alcoholic",
+      "category": "Mixers",
+      "provides": "sparkling_wine"
+    },
+    {
+      "id": "coffee",
+      "name": "Espresso / Coffee",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "coffee"
+    },
+    {
+      "id": "cream",
+      "name": "Cream",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "cream"
+    },
+    {
+      "id": "egg",
+      "name": "Eggs / Egg White",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "egg"
+    },
+    {
+      "id": "worcestershire",
+      "name": "Worcestershire Sauce",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "worcestershire"
+    },
+    {
+      "id": "tabasco",
+      "name": "Tabasco",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "tabasco"
+    },
+    {
+      "id": "salt",
+      "name": "Salt",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "salt"
+    },
+    {
+      "id": "black_pepper",
+      "name": "Black Pepper",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "black_pepper"
+    },
+    {
+      "id": "saline",
+      "name": "Saline Solution",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "saline"
+    },
+    {
+      "id": "mint",
+      "name": "Fresh Mint",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "mint"
+    },
+    {
+      "id": "nutmeg",
+      "name": "Nutmeg",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "nutmeg"
+    },
+    {
+      "id": "cherry",
+      "name": "Cocktail Cherries",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "cherry"
+    },
+    {
+      "id": "olive",
+      "name": "Olives",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "olive"
+    }
+  ],
+  "cocktails": [
+    {
+      "id": "bees_knees",
+      "name": "Bee's Knees",
+      "category": "Classics & Sours",
+      "glass": "coupe",
+      "technique": "Shaken",
+      "ice": "",
+      "color": "#e8c96a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 22.5
+        },
+        {
+          "ingredient": "honey_syrup",
+          "role": "required",
+          "ml": 22.5
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a shaker with ice.",
+        "Shake hard for 10–12 seconds.",
+        "Double-strain into a chilled coupe."
+      ],
+      "notes": "Honey syrup is 2:1 or 1:1 honey to warm water; use 1:1 for this spec.",
+      "image": null
+    },
+    {
+      "id": "margarita",
+      "name": "Margarita",
+      "category": "Classics & Sours",
+      "glass": "coupe",
+      "technique": "Shaken",
+      "ice": "",
+      "color": "#dfe3a1",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "tequila",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "orange_liqueur",
+          "role": "required",
+          "ml": 20
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 25
+        },
+        {
+          "ingredient": "agave_syrup",
+          "role": "optional",
+          "ml": 5
+        },
+        {
+          "ingredient": "salt",
+          "role": "garnish",
+          "label": "Salt rim (half)"
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wheel"
+        }
+      ],
+      "method": [
+        "Salt half the rim of a chilled coupe (optional).",
+        "Shake all ingredients with ice.",
+        "Double-strain into the coupe, or over fresh ice in a rocks glass."
+      ],
+      "notes": "Add the agave only if your limes are particularly sharp.",
+      "image": null
+    },
+    {
+      "id": "daiquiri",
+      "name": "Daiquiri",
+      "category": "Classics & Sours",
+      "glass": "coupe",
+      "technique": "Shaken",
+      "ice": "",
+      "color": "#eef0c8",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "white_rum",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 25
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wheel"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a shaker with ice.",
+        "Shake hard for 10–12 seconds.",
+        "Double-strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "sidecar",
+      "name": "Sidecar",
+      "category": "Classics & Sours",
+      "glass": "coupe",
+      "technique": "Shaken",
+      "ice": "",
+      "color": "#e0a54a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "cognac",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "orange_liqueur",
+          "role": "required",
+          "ml": 25
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 20
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a shaker with ice.",
+        "Shake hard for 10–12 seconds.",
+        "Double-strain into a chilled coupe."
+      ],
+      "notes": "A sugared half-rim is traditional but optional.",
+      "image": null
+    },
+    {
+      "id": "whiskey_sour",
+      "name": "Whiskey Sour",
+      "category": "Classics & Sours",
+      "glass": "rocks",
+      "technique": "Shaken",
+      "ice": "Fresh cubes",
+      "color": "#e6b85c",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 20
+        },
+        {
+          "ingredient": "egg",
+          "role": "optional",
+          "ml": 30,
+          "label": "Egg white (about 1 egg)"
+        },
+        {
+          "ingredient": "angostura",
+          "role": "garnish",
+          "label": "3 drops of bitters on the foam"
+        },
+        {
+          "ingredient": "cherry",
+          "role": "garnish",
+          "label": "Cocktail cherry"
+        }
+      ],
+      "method": [
+        "Dry-shake all ingredients without ice for 10 seconds (if using egg white).",
+        "Add ice and shake hard for 10–12 seconds.",
+        "Strain into a rocks glass over fresh ice."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "gin_sour",
+      "name": "Gin Sour",
+      "category": "Classics & Sours",
+      "glass": "rocks",
+      "technique": "Shaken",
+      "ice": "Fresh cubes",
+      "color": "#efe4b0",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 20
+        },
+        {
+          "ingredient": "egg",
+          "role": "optional",
+          "ml": 30,
+          "label": "Egg white (about 1 egg)"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        }
+      ],
+      "method": [
+        "Dry-shake all ingredients without ice for 10 seconds (if using egg white).",
+        "Add ice and shake hard for 10–12 seconds.",
+        "Strain into a rocks glass over fresh ice."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "casino",
+      "name": "Casino",
+      "category": "Classics & Sours",
+      "glass": "coupe",
+      "technique": "Shaken",
+      "ice": "",
+      "color": "#f0ead2",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "maraschino",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "orange_bitters",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "cherry",
+          "role": "garnish",
+          "label": "Cocktail cherry"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a shaker with ice.",
+        "Shake hard for 10–12 seconds.",
+        "Double-strain into a chilled coupe."
+      ],
+      "notes": "Traditionally made with Old Tom gin; London dry works with a touch more maraschino.",
+      "image": null
+    },
+    {
+      "id": "old_fashioned",
+      "name": "Old Fashioned",
+      "category": "Classics & Sours",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "One large cube",
+      "color": "#c47a2c",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "demerara_syrup",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "orange_bitters",
+          "role": "optional",
+          "amount": "1 dash"
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange peel, expressed"
+        }
+      ],
+      "method": [
+        "Add syrup and bitters to a rocks glass.",
+        "Add whiskey and a large ice cube.",
+        "Stir for 20–30 seconds.",
+        "Express the orange peel over the drink and drop it in."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "fancy_free",
+      "name": "Fancy Free",
+      "category": "Classics & Sours",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#c9853a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "maraschino",
+          "role": "required",
+          "ml": 10
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "1 dash"
+        },
+        {
+          "ingredient": "orange_bitters",
+          "role": "required",
+          "amount": "1 dash"
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "between_the_sheets",
+      "name": "Between the Sheets",
+      "category": "Classics & Sours",
+      "glass": "coupe",
+      "technique": "Shaken",
+      "ice": "",
+      "color": "#e4b66a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "cognac",
+          "role": "required",
+          "ml": 25
+        },
+        {
+          "ingredient": "white_rum",
+          "role": "required",
+          "ml": 25
+        },
+        {
+          "ingredient": "orange_liqueur",
+          "role": "required",
+          "ml": 25
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Flamed orange twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a shaker with ice.",
+        "Shake hard for 10–12 seconds.",
+        "Double-strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "amaretto_sour",
+      "name": "Amaretto Sour",
+      "category": "Classics & Sours",
+      "glass": "rocks",
+      "technique": "Shaken",
+      "ice": "Fresh cubes",
+      "color": "#e2a54c",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "amaretto",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 10
+        },
+        {
+          "ingredient": "egg",
+          "role": "optional",
+          "ml": 30,
+          "label": "Egg white (about 1 egg)"
+        },
+        {
+          "ingredient": "cherry",
+          "role": "garnish",
+          "label": "Cocktail cherry"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon wheel"
+        }
+      ],
+      "method": [
+        "Dry-shake all ingredients without ice for 10 seconds (if using egg white).",
+        "Add ice and shake hard for 10–12 seconds.",
+        "Strain into a rocks glass over fresh ice."
+      ],
+      "notes": "Variation (Morgenthaler): 45 ml amaretto + 22.5 ml cask-strength bourbon or rye, same lemon and syrup.",
+      "image": null
+    },
+    {
+      "id": "sazerac",
+      "name": "Sazerac (adapted)",
+      "category": "Classics & Sours",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "No ice",
+      "color": "#b5612b",
+      "status": "draft",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "demerara_syrup",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "3 dashes"
+        },
+        {
+          "ingredient": "absinthe",
+          "role": "required",
+          "amount": "Rinse"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon peel, expressed and discarded"
+        }
+      ],
+      "method": [
+        "Rinse a chilled rocks glass with absinthe and discard the excess.",
+        "Stir whiskey, syrup and bitters with ice.",
+        "Strain into the rinsed glass, no ice.",
+        "Express the lemon peel over the top and discard."
+      ],
+      "notes": "DRAFT ADAPTATION: assumes Angostura replaces Peychaud's (not in stock). Confirm against your version.",
+      "image": null
+    },
+    {
+      "id": "french_gimlet",
+      "name": "French Gimlet",
+      "category": "Classics & Sours",
+      "glass": "coupe",
+      "technique": "Shaken",
+      "ice": "",
+      "color": "#e9efc9",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "elderflower_liqueur",
+          "role": "required",
+          "ml": 22.5
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 22.5
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wheel"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a shaker with ice.",
+        "Shake hard for 10–12 seconds.",
+        "Double-strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "mai_tai",
+      "name": "Mai Tai (Cointreau version)",
+      "category": "Classics & Sours",
+      "glass": "rocks",
+      "technique": "Shaken",
+      "ice": "Crushed",
+      "color": "#d38a3c",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "aged_rum",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "orange_liqueur",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "orgeat",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "optional",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "mint",
+          "role": "garnish",
+          "label": "Mint sprig"
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Spent lime shell"
+        }
+      ],
+      "method": [
+        "Shake all ingredients with ice.",
+        "Strain over crushed ice in a rocks glass.",
+        "Garnish with a mint sprig and the spent lime shell."
+      ],
+      "notes": "Cointreau stands in for orange curaçao.",
+      "image": null
+    },
+    {
+      "id": "negroni",
+      "name": "Negroni",
+      "category": "Classics & Spirit-Forward",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "One large cube",
+      "color": "#b3261e",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "campari",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "sweet_vermouth",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange peel"
+        }
+      ],
+      "method": [
+        "Stir all ingredients with ice.",
+        "Strain over a large ice cube in a rocks glass.",
+        "Garnish with an orange peel."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "martini",
+      "name": "Martini",
+      "category": "Classics & Spirit-Forward",
+      "glass": "nick_nora",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#f2f0e2",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "dry_vermouth",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "orange_bitters",
+          "role": "optional",
+          "amount": "1 dash"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        },
+        {
+          "ingredient": "olive",
+          "role": "garnish",
+          "label": "Olive (alternative)"
+        }
+      ],
+      "method": [
+        "Stir gin, vermouth and bitters with ice for 30 seconds.",
+        "Strain into a chilled Nick & Nora or martini glass.",
+        "Garnish with a lemon twist or an olive."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "manhattan",
+      "name": "Manhattan",
+      "category": "Classics & Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#8f3a1e",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "sweet_vermouth",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "cherry",
+          "role": "garnish",
+          "label": "Cocktail cherry"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "toronto",
+      "name": "Toronto",
+      "category": "Classics & Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#7d3a1c",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "fernet",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "americano",
+      "name": "Americano",
+      "category": "Classics & Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#c2402a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "campari",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "sweet_vermouth",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "soda",
+          "role": "required",
+          "ml": 60,
+          "label": "Soda water, to top"
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange slice"
+        }
+      ],
+      "method": [
+        "Build Campari and vermouth over ice in a highball.",
+        "Top with soda water and stir gently.",
+        "Garnish with an orange slice."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "french_75",
+      "name": "French 75",
+      "category": "Highballs",
+      "glass": "flute",
+      "technique": "Shaken & topped",
+      "ice": "",
+      "color": "#f3e7b0",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "sparkling_wine",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        }
+      ],
+      "method": [
+        "Shake gin, lemon and syrup with ice.",
+        "Strain into a chilled flute.",
+        "Top with sparkling wine.",
+        "Garnish with a lemon twist."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "gin_and_tonic",
+      "name": "Gin & Tonic",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#e9f1ee",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "tonic",
+          "role": "required",
+          "ml": 150
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wedge"
+        }
+      ],
+      "method": [
+        "Fill a highball with ice.",
+        "Add gin, then top with chilled tonic.",
+        "Stir once and garnish."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "tom_collins",
+      "name": "Tom Collins",
+      "category": "Highballs",
+      "glass": "collins",
+      "technique": "Shaken & topped",
+      "ice": "Cubes",
+      "color": "#f1edcf",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 25
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 20
+        },
+        {
+          "ingredient": "soda",
+          "role": "required",
+          "ml": 90
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon wheel"
+        },
+        {
+          "ingredient": "cherry",
+          "role": "garnish",
+          "label": "Cocktail cherry"
+        }
+      ],
+      "method": [
+        "Shake gin, lemon and syrup with ice.",
+        "Strain into an ice-filled Collins glass.",
+        "Top with soda water and garnish."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "moscow_mule",
+      "name": "Moscow Mule",
+      "category": "Highballs",
+      "glass": "mug",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#e7d9a8",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "vodka",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "ginger_beer",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wedge"
+        },
+        {
+          "ingredient": "mint",
+          "role": "garnish",
+          "label": "Mint sprig (optional)"
+        }
+      ],
+      "method": [
+        "Fill a copper mug with ice.",
+        "Add vodka and lime juice.",
+        "Top with ginger beer and stir gently."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "dark_n_stormy",
+      "name": "Dark 'n' Stormy",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#8a5a2b",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "aged_rum",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "ginger_beer",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "lime",
+          "role": "optional",
+          "ml": 10
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wedge"
+        }
+      ],
+      "method": [
+        "Fill a highball with ice and add ginger beer (and lime, if using).",
+        "Float the rum on top.",
+        "Garnish with a lime wedge."
+      ],
+      "notes": "Traditionally a dark rum; the aged rum makes a lighter version.",
+      "image": null
+    },
+    {
+      "id": "tequila_sunrise",
+      "name": "Tequila Sunrise",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#f0902e",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "tequila",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "orange",
+          "role": "required",
+          "ml": 100
+        },
+        {
+          "ingredient": "grenadine",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange slice"
+        },
+        {
+          "ingredient": "cherry",
+          "role": "garnish",
+          "label": "Cocktail cherry"
+        }
+      ],
+      "method": [
+        "Build tequila and orange juice over ice.",
+        "Slowly pour grenadine down the side so it sinks.",
+        "Garnish; do not stir."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "garibaldi",
+      "name": "Garibaldi",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#e8653a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "campari",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "orange",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange wedge"
+        }
+      ],
+      "method": [
+        "Pour Campari over ice.",
+        "Top with orange juice (ideally freshly squeezed and whipped frothy in a blender).",
+        "Garnish."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "campari_soda",
+      "name": "Campari Soda",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#d1352b",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "campari",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "soda",
+          "role": "required",
+          "ml": 100
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange slice"
+        }
+      ],
+      "method": [
+        "Pour Campari over ice.",
+        "Top with chilled soda water.",
+        "Garnish."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "screwdriver",
+      "name": "Screwdriver",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#f4a83a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "vodka",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "orange",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange slice"
+        }
+      ],
+      "method": [
+        "Pour vodka over ice.",
+        "Top with orange juice and stir."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "elderflower_collins",
+      "name": "Elderflower Collins",
+      "category": "Highballs",
+      "glass": "collins",
+      "technique": "Shaken & topped",
+      "ice": "Cubes",
+      "color": "#eef0d6",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 40
+        },
+        {
+          "ingredient": "elderflower_liqueur",
+          "role": "required",
+          "ml": 20
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 20
+        },
+        {
+          "ingredient": "soda",
+          "role": "required",
+          "ml": 90
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon wheel"
+        }
+      ],
+      "method": [
+        "Shake gin, St-Germain and lemon with ice.",
+        "Strain into an ice-filled Collins glass.",
+        "Top with soda water."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "gin_gin_highball",
+      "name": "Gin Gin Highball",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#ece2b4",
+      "status": "draft",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "ginger_ale",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "lime",
+          "role": "optional",
+          "ml": 10
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wedge"
+        }
+      ],
+      "method": [
+        "Fill a highball with ice.",
+        "Add gin (and lime, if using).",
+        "Top with ginger ale and stir gently."
+      ],
+      "notes": "DRAFT: assumed gin + ginger ale highball. Replace with your agreed proportions.",
+      "image": null
+    },
+    {
+      "id": "st_germain_spritz",
+      "name": "St-Germain Spritz",
+      "category": "Highballs",
+      "glass": "wine",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#efe7b8",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "elderflower_liqueur",
+          "role": "required",
+          "ml": 40
+        },
+        {
+          "ingredient": "sparkling_wine",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "soda",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        }
+      ],
+      "method": [
+        "Fill a wine glass with ice.",
+        "Add St-Germain, then sparkling wine, then soda.",
+        "Stir gently and garnish."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "strawberry_vodka_cooler",
+      "name": "Strawberry Vodka Cooler",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#ef8a8f",
+      "status": "draft",
+      "ingredients": [
+        {
+          "ingredient": "vodka",
+          "role": "required",
+          "ml": 40
+        },
+        {
+          "ingredient": "strawberry_liqueur",
+          "role": "required",
+          "ml": 20
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "soda",
+          "role": "required",
+          "ml": 90
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wheel"
+        },
+        {
+          "ingredient": "mint",
+          "role": "garnish",
+          "label": "Mint sprig"
+        }
+      ],
+      "method": [
+        "Build vodka, strawberry liqueur and lime over ice.",
+        "Top with soda water and stir gently.",
+        "Garnish."
+      ],
+      "notes": "DRAFT: house drink — proportions are a starting point, please confirm.",
+      "image": null
+    },
+    {
+      "id": "godfather",
+      "name": "Godfather",
+      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "One large cube",
+      "color": "#a8642a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "scotch",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "amaretto",
+          "role": "required",
+          "ml": 22.5
+        }
+      ],
+      "method": [
+        "Stir with ice.",
+        "Strain over a large cube in a rocks glass."
+      ],
+      "notes": "Laphroaig makes a very smoky Godfather — reduce to 35 ml and add 10 ml more amaretto if it's too much.",
+      "image": null
+    },
+    {
+      "id": "french_connection",
+      "name": "French Connection",
+      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "One large cube",
+      "color": "#b06a2a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "cognac",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "amaretto",
+          "role": "required",
+          "ml": 22.5
+        }
+      ],
+      "method": [
+        "Stir with ice.",
+        "Strain over a large cube in a rocks glass."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "jungle_bird",
+      "name": "Jungle Bird",
+      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "glass": "rocks",
+      "technique": "Shaken",
+      "ice": "Cubes",
+      "color": "#c4492e",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "aged_rum",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "campari",
+          "role": "required",
+          "ml": 22.5
+        },
+        {
+          "ingredient": "pineapple",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "demerara_syrup",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "pineapple",
+          "role": "garnish",
+          "label": "Pineapple wedge or fronds"
+        }
+      ],
+      "method": [
+        "Shake all ingredients with ice.",
+        "Strain over fresh ice in a rocks glass.",
+        "Garnish."
+      ],
+      "notes": "Originally made with blackstrap rum.",
+      "image": null
+    },
+    {
+      "id": "penicillin",
+      "name": "Penicillin (adapted)",
+      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "glass": "rocks",
+      "technique": "Shaken",
+      "ice": "One large cube",
+      "color": "#e0b25a",
+      "status": "draft",
+      "ingredients": [
+        {
+          "ingredient": "irish_whiskey",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 22.5
+        },
+        {
+          "ingredient": "honey_syrup",
+          "role": "required",
+          "ml": 22.5
+        },
+        {
+          "ingredient": "scotch",
+          "role": "required",
+          "ml": 7.5,
+          "label": "Islay scotch float"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon peel"
+        }
+      ],
+      "method": [
+        "Shake whiskey, lemon and honey syrup with ice.",
+        "Strain over a large cube.",
+        "Float the Islay scotch on top."
+      ],
+      "notes": "DRAFT ADAPTATION: assumes Irish whiskey as the base and honey syrup without ginger (no ginger in stock). Add fresh ginger if available.",
+      "image": null
+    },
+    {
+      "id": "improved_whiskey_cocktail",
+      "name": "Improved Whiskey Cocktail",
+      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "One large cube",
+      "color": "#b8702e",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "maraschino",
+          "role": "required",
+          "ml": 5
+        },
+        {
+          "ingredient": "demerara_syrup",
+          "role": "required",
+          "ml": 5
+        },
+        {
+          "ingredient": "absinthe",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        }
+      ],
+      "method": [
+        "Stir all ingredients with ice.",
+        "Strain over a large cube in a rocks glass.",
+        "Garnish with a lemon twist."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "irish_whiskey_highball",
+      "name": "Irish Whiskey Highball",
+      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#e2c27a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "irish_whiskey",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "ginger_ale",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon wedge"
+        }
+      ],
+      "method": [
+        "Fill a highball with ice.",
+        "Add whiskey and top with ginger ale.",
+        "Stir once and garnish."
+      ],
+      "notes": "Soda water makes a drier version.",
+      "image": null
+    },
+    {
+      "id": "elder_fashioned",
+      "name": "Elder Fashioned",
+      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "One large cube",
+      "color": "#e8d79a",
+      "status": "draft",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "elderflower_liqueur",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "orange_bitters",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange twist"
+        }
+      ],
+      "method": [
+        "Stir all ingredients with ice.",
+        "Strain over a large cube.",
+        "Garnish with an orange twist."
+      ],
+      "notes": "DRAFT: follows the St-Germain gin version. If yours is whiskey-based, swap the base and confirm proportions.",
+      "image": null
+    },
+    {
+      "id": "revolver",
+      "name": "Revolver (rye adaptation)",
+      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#5e2d17",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "coffee_liqueur",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "orange_bitters",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Flamed orange peel"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "Rye in place of the original high-rye bourbon.",
+      "image": null
+    },
+    {
+      "id": "west_indian",
+      "name": "West Indian",
+      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "glass": "rocks",
+      "technique": "",
+      "ice": "",
+      "color": "#a07040",
+      "status": "pending",
+      "ingredients": [],
+      "method": [],
+      "notes": "Recipe to confirm — not in the agreed specification.",
+      "image": null
+    },
+    {
+      "id": "japanese_cocktail",
+      "name": "Japanese Cocktail",
+      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#c98f4a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "cognac",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "orgeat",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "hanky_panky",
+      "name": "Hanky Panky",
+      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#7a2a1a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "sweet_vermouth",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "fernet",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "tuxedo",
+      "name": "Tuxedo",
+      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#f0ecd8",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "dry_vermouth",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "maraschino",
+          "role": "required",
+          "ml": 5
+        },
+        {
+          "ingredient": "absinthe",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "orange_bitters",
+          "role": "required",
+          "amount": "3 dashes"
+        },
+        {
+          "ingredient": "cherry",
+          "role": "garnish",
+          "label": "Cocktail cherry"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "This is the Tuxedo No. 2.",
+      "image": null
+    },
+    {
+      "id": "botanical_white_sour",
+      "name": "Botanical White Sour",
+      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "glass": "coupe",
+      "technique": "",
+      "ice": "",
+      "color": "#efe9d6",
+      "status": "pending",
+      "ingredients": [],
+      "method": [],
+      "notes": "Recipe to confirm — not in the agreed specification.",
+      "image": null
+    },
+    {
+      "id": "velvet_room",
+      "name": "Velvet Room",
+      "category": "Whiskey & Spirit-Forward / Craft & Modern",
+      "glass": "coupe",
+      "technique": "",
+      "ice": "",
+      "color": "#6b2430",
+      "status": "pending",
+      "ingredients": [],
+      "method": [],
+      "notes": "Recipe to confirm — not in the agreed specification.",
+      "image": null
+    },
+    {
+      "id": "espresso_martini",
+      "name": "Espresso Martini",
+      "category": "Desserts & Coffee",
+      "glass": "coupe",
+      "technique": "Shaken",
+      "ice": "",
+      "color": "#3a2216",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "vodka",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "coffee_liqueur",
+          "role": "required",
+          "ml": 20
+        },
+        {
+          "ingredient": "coffee",
+          "role": "required",
+          "ml": 30,
+          "label": "Fresh espresso"
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "optional",
+          "ml": 10
+        },
+        {
+          "ingredient": "coffee",
+          "role": "garnish",
+          "label": "3 coffee beans"
+        }
+      ],
+      "method": [
+        "Shake all ingredients very hard with ice.",
+        "Double-strain into a chilled coupe.",
+        "Garnish with three coffee beans."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "white_russian",
+      "name": "White Russian",
+      "category": "Desserts & Coffee",
+      "glass": "rocks",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#e8dccb",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "vodka",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "coffee_liqueur",
+          "role": "required",
+          "ml": 20
+        },
+        {
+          "ingredient": "cream",
+          "role": "required",
+          "ml": 30
+        }
+      ],
+      "method": [
+        "Build vodka and coffee liqueur over ice.",
+        "Float lightly whipped cream on top."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "mudslide",
+      "name": "Mudslide",
+      "category": "Desserts & Coffee",
+      "glass": "rocks",
+      "technique": "Shaken",
+      "ice": "Cubes",
+      "color": "#b89478",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "vodka",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "coffee_liqueur",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "irish_cream",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "cream",
+          "role": "optional",
+          "ml": 30
+        }
+      ],
+      "method": [
+        "Shake all ingredients with ice.",
+        "Strain over fresh ice."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "b_52",
+      "name": "B-52",
+      "category": "Desserts & Coffee",
+      "glass": "shot",
+      "technique": "Layered",
+      "ice": "",
+      "color": "#a8642a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "coffee_liqueur",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "irish_cream",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "orange_liqueur",
+          "role": "required",
+          "ml": 15
+        }
+      ],
+      "method": [
+        "Pour coffee liqueur into a shot glass.",
+        "Layer Irish cream over the back of a bar spoon.",
+        "Layer orange liqueur on top."
+      ],
+      "notes": "Grand Marnier is traditional; Cointreau layers less cleanly, so pour very slowly.",
+      "image": null
+    },
+    {
+      "id": "irish_coffee",
+      "name": "Irish Coffee",
+      "category": "Desserts & Coffee",
+      "glass": "irish_coffee",
+      "technique": "Built",
+      "ice": "None (hot)",
+      "color": "#4a2c1c",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "irish_whiskey",
+          "role": "required",
+          "ml": 40
+        },
+        {
+          "ingredient": "coffee",
+          "role": "required",
+          "ml": 120,
+          "label": "Hot coffee"
+        },
+        {
+          "ingredient": "demerara_syrup",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "cream",
+          "role": "required",
+          "ml": 30,
+          "label": "Lightly whipped cream"
+        },
+        {
+          "ingredient": "nutmeg",
+          "role": "optional",
+          "amount": "A grating",
+          "label": "Nutmeg, grated over the top"
+        }
+      ],
+      "method": [
+        "Warm the glass with hot water and discard.",
+        "Add whiskey, syrup and hot coffee; stir.",
+        "Float the lightly whipped cream over the back of a spoon."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "baby_guinness",
+      "name": "Baby Guinness",
+      "category": "Desserts & Coffee",
+      "glass": "shot",
+      "technique": "Layered",
+      "ice": "",
+      "color": "#2b1a12",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "coffee_liqueur",
+          "role": "required",
+          "ml": 22.5
+        },
+        {
+          "ingredient": "irish_cream",
+          "role": "required",
+          "ml": 7.5
+        }
+      ],
+      "method": [
+        "Pour coffee liqueur into a shot glass.",
+        "Gently float Irish cream on top over the back of a bar spoon."
+      ],
+      "notes": "",
+      "image": null
+    },
+    {
+      "id": "brandy_plush",
+      "name": "Brandy Plush",
+      "category": "Desserts & Coffee",
+      "glass": "coupe",
+      "technique": "",
+      "ice": "",
+      "color": "#c88a5a",
+      "status": "pending",
+      "ingredients": [],
+      "method": [],
+      "notes": "Recipe to confirm — not in the agreed specification.",
+      "image": null
+    },
+    {
+      "id": "coffee_negroni",
+      "name": "Coffee Negroni",
+      "category": "Desserts & Coffee",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "One large cube",
+      "color": "#6e2318",
+      "status": "draft",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "campari",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "sweet_vermouth",
+          "role": "required",
+          "ml": 22.5
+        },
+        {
+          "ingredient": "coffee_liqueur",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange peel"
+        }
+      ],
+      "method": [
+        "Stir all ingredients with ice.",
+        "Strain over a large cube.",
+        "Garnish with an orange peel."
+      ],
+      "notes": "DRAFT: one common build. Alternatives infuse the Campari with coffee beans instead of using liqueur. Confirm your version.",
+      "image": null
+    }
+  ]
+}

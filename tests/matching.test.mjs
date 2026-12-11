@@ -1,0 +1,119 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import {
+  buildIndex, normalizeName, resolveIngredient, resolveStockItem, availableIngredientSet,
+  evaluateCocktail, evaluateAll, unlockRanking, mainIngredients, cocktailMatchesQuery,
+} from "../js/matching.js";
+
+const catalogue = JSON.parse(readFileSync(new URL("../data/catalogue.json", import.meta.url), "utf8"));
+const inventory = JSON.parse(readFileSync(new URL("../data/inventory.json", import.meta.url), "utf8"));
+const index = buildIndex(catalogue);
+const availFrom = (ids) => availableIngredientSet(index, (id) => ids.has(id));
+
+test("catalogue matches the agreed list", () => {
+  assert.equal(catalogue.cocktails.length, 54);
+  const expected = ["Bee's Knees", "Margarita", "Daiquiri", "Sidecar", "Whiskey Sour", "Gin Sour", "Casino", "Old Fashioned", "Fancy Free",
+    "Between the Sheets", "Amaretto Sour", "Sazerac (adapted)", "French Gimlet", "Mai Tai (Cointreau version)", "Negroni", "Martini",
+    "Manhattan", "Toronto", "Americano", "French 75", "Gin & Tonic", "Tom Collins", "Moscow Mule", "Dark 'n' Stormy", "Tequila Sunrise",
+    "Garibaldi", "Campari Soda", "Screwdriver", "Elderflower Collins", "Gin Gin Highball", "St-Germain Spritz", "Strawberry Vodka Cooler",
+    "Godfather", "French Connection", "Jungle Bird", "Penicillin (adapted)", "Improved Whiskey Cocktail", "Irish Whiskey Highball",
+    "Elder Fashioned", "Revolver (rye adaptation)", "West Indian", "Japanese Cocktail", "Hanky Panky", "Tuxedo", "Botanical White Sour",
+    "Velvet Room", "Espresso Martini", "White Russian", "Mudslide", "B-52", "Irish Coffee", "Baby Guinness", "Brandy Plush", "Coffee Negroni"];
+  assert.deepEqual(catalogue.cocktails.map((c) => c.name), expected);
+  for (const banned of ["Black Russian", "Cuba Libre", "Martinez", "Japanese Coffee Cocktail", "Mary Pickford", "Bloody Mary"]) {
+    assert.ok(!catalogue.cocktails.some((c) => c.name === banned), banned);
+  }
+});
+
+test("every recipe uses ml or a named small measure, and generic ingredients only", () => {
+  const brands = /beefeater|monkey|absolut|russian standard|planteray|havana|olmeca|jameson|bulleit|laphroaig|hennessy|disaronno|kahl|baileys|xuxu/i;
+  for (const c of catalogue.cocktails) {
+    for (const l of c.ingredients) {
+      assert.ok(typeof l.ml === "number" || typeof l.amount === "string" || l.role === "garnish", `${c.id}/${l.ingredient}`);
+      assert.ok(!brands.test(index.ingredientById.get(l.ingredient).recipeName), `${c.id} uses a brand`);
+    }
+  }
+});
+
+test("inventory file covers every stock item with unique ids", () => {
+  const ids = inventory.items.map((i) => i.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual([...ids].sort(), catalogue.stockItems.map((s) => s.id).sort());
+  for (const s of catalogue.stockItems.filter((s) => s.section === "non_alcoholic")) {
+    const item = inventory.items.find((i) => i.id === s.id);
+    assert.equal(item.confirmed, false, `${s.id} should need confirmation`);
+  }
+});
+
+test("aliases normalise to the generic ingredient", () => {
+  assert.equal(normalizeName("Kahlúa — Coffee Liqueur"), "kahlua coffee liqueur");
+  assert.equal(resolveIngredient("Coffee Liqueur", index), "coffee_liqueur");
+  assert.equal(resolveIngredient("Kahlua", index), "coffee_liqueur");
+  assert.equal(resolveIngredient("Orange Liqueur", index), "orange_liqueur");
+  assert.equal(resolveIngredient("Cointreau", index), "orange_liqueur");
+  assert.equal(resolveIngredient("Triple Sec", index), "orange_liqueur");
+  assert.equal(resolveIngredient("Beefeater", index), "gin");
+  assert.equal(resolveIngredient("Champagne", index), "sparkling_wine");
+  assert.equal(resolveIngredient("Gin (London dry)", index), "gin");
+  assert.equal(resolveIngredient("Unobtainium", index), null);
+  assert.equal(resolveStockItem({ name: "Kahlua - Coffee Liqueur" }, index), "kahlua");
+  assert.equal(resolveStockItem({ name: "Cointreau" }, index), "cointreau");
+  assert.equal(resolveStockItem({ name: "Gin" }, index), null, "ambiguous: two gins");
+});
+
+test("any one brand bottle satisfies the generic ingredient", () => {
+  const avail = availFrom(new Set(["monkey_47"]));
+  assert.ok(avail.has("gin"));
+  assert.ok(!availFrom(new Set(["tanqueray_00"])).has("gin"), "0.0 gin is not gin");
+});
+
+test("required, optional and garnish lines are treated differently", () => {
+  const daiquiri = index.cocktailById.get("daiquiri");
+  assert.equal(evaluateCocktail(daiquiri, availFrom(new Set(["planteray_3_stars", "lime", "simple_syrup"]))).status, "available");
+  const r = evaluateCocktail(daiquiri, availFrom(new Set(["planteray_3_stars", "simple_syrup"])));
+  assert.equal(r.status, "missing");
+  assert.deepEqual(r.missingRequired, ["lime"]);
+
+  // Whiskey Sour: egg white optional, cherry garnish → neither blocks
+  const ws = index.cocktailById.get("whiskey_sour");
+  const r2 = evaluateCocktail(ws, availFrom(new Set(["bulleit_rye", "lemon", "simple_syrup"])));
+  assert.equal(r2.status, "available");
+  assert.deepEqual(r2.missingOptional, ["egg"]);
+  assert.deepEqual(r2.missingGarnish.sort(), ["angostura", "cherry"]);
+
+  // Missing ingredients are listed once even if used twice (lemon juice + lemon twist)
+  const bk = evaluateCocktail(index.cocktailById.get("bees_knees"), availFrom(new Set(["beefeater"])));
+  assert.deepEqual(bk.missingRequired.sort(), ["honey_syrup", "lemon"]);
+});
+
+test("pending recipes are never reported as available or missing", () => {
+  const r = evaluateCocktail(index.cocktailById.get("velvet_room"), availFrom(new Set(catalogue.stockItems.map((s) => s.id))));
+  assert.equal(r.status, "pending");
+});
+
+test("with everything in stock, every non-pending cocktail is available", () => {
+  const results = evaluateAll(index, availFrom(new Set(catalogue.stockItems.map((s) => s.id))));
+  const counts = { available: 0, missing: 0, pending: 0 };
+  for (const r of results.values()) counts[r.status]++;
+  assert.deepEqual(counts, { available: 50, missing: 0, pending: 4 });
+});
+
+test("default inventory: spirits only → stirred drinks available, citrus drinks missing", () => {
+  const stock = new Set(inventory.items.filter((i) => i.available).map((i) => i.id));
+  const results = evaluateAll(index, availFrom(stock));
+  assert.equal(results.get("negroni").status, "available");
+  assert.equal(results.get("manhattan").status, "available");
+  assert.equal(results.get("daiquiri").status, "missing");
+  const ranking = unlockRanking(index, results);
+  assert.ok(ranking.length > 0);
+  assert.ok(ranking[0].cocktails.length >= ranking.at(-1).cocktails.length);
+});
+
+test("search is alias-aware and card ingredients skip bitters", () => {
+  const espresso = index.cocktailById.get("espresso_martini");
+  assert.ok(cocktailMatchesQuery(espresso, "kahlua", index));
+  assert.ok(cocktailMatchesQuery(espresso, "coffee vodka", index));
+  assert.ok(!cocktailMatchesQuery(espresso, "campari", index));
+  assert.deepEqual(mainIngredients(index.cocktailById.get("old_fashioned"), index), ["Bourbon or Rye Whiskey", "Demerara Syrup"]);
+});
