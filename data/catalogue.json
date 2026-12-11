@@ -18,9 +18,6 @@
     "wine": "Wine glass"
   },
   "excluded": [
-    "Cuba Libre",
-    "Martinez",
-    "Japanese Coffee Cocktail",
     "Mary Pickford",
     "Bloody Mary"
   ],
@@ -1672,6 +1669,50 @@
       "image": null
     },
     {
+      "id": "martinez",
+      "name": "Martinez",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#8a2f22",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "sweet_vermouth",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "maraschino",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "Old Tom gin is traditional; London dry makes it drier. Orange bitters instead of Angostura is a common variation.",
+      "image": null
+    },
+    {
       "id": "toronto",
       "name": "Toronto",
       "category": "Spirit-Forward",
@@ -2109,6 +2150,45 @@
         "Top with orange juice and stir."
       ],
       "notes": "",
+      "image": null
+    },
+    {
+      "id": "cuba_libre",
+      "name": "Cuba Libre",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#4a2414",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "white_rum",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 10
+        },
+        {
+          "ingredient": "cola",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wedge"
+        }
+      ],
+      "method": [
+        "Fill a highball with ice.",
+        "Add rum and lime juice.",
+        "Top with cola, stir gently and garnish."
+      ],
+      "notes": "Aged rum makes a richer version.",
       "image": null
     },
     {
@@ -3111,6 +3191,50 @@
         "Garnish with an orange peel."
       ],
       "notes": "Some versions infuse the Campari with coffee beans instead of using coffee liqueur.",
+      "image": null
+    },
+    {
+      "id": "japanese_coffee_cocktail",
+      "name": "Japanese Coffee Cocktail",
+      "category": "Desserts",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#5a3420",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "cognac",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "coffee_liqueur",
+          "role": "required",
+          "ml": 10
+        },
+        {
+          "ingredient": "orgeat",
+          "role": "required",
+          "ml": 10
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "House build: the Japanese Cocktail (cognac, orgeat, bitters) with coffee liqueur.",
       "image": null
     }
   ]
