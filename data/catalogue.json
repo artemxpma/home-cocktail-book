@@ -933,13 +933,13 @@
   ],
   "cocktails": [
     {
-      "id": "bees_knees",
-      "name": "Bee's Knees",
+      "id": "martini",
+      "name": "Martini",
       "category": "Spirit-Forward",
       "glass": "coupe",
-      "technique": "Shaken",
+      "technique": "Stirred",
       "ice": "",
-      "color": "#e8c96a",
+      "color": "#f2f0e2",
       "status": "standard",
       "ingredients": [
         {
@@ -948,12 +948,401 @@
           "ml": 60
         },
         {
+          "ingredient": "dry_vermouth",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "orange_bitters",
+          "role": "optional",
+          "amount": "1 dash"
+        },
+        {
           "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        },
+        {
+          "ingredient": "olive",
+          "role": "garnish",
+          "label": "Olive (alternative)"
+        }
+      ],
+      "method": [
+        "Stir gin, vermouth and bitters with ice for 30 seconds.",
+        "Strain into a chilled coupe.",
+        "Garnish with a lemon twist or an olive."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "Grew out of the sweeter Martinez in the late 1800s and became steadily drier through the 20th century. The definitive stirred gin cocktail."
+    },
+    {
+      "id": "dirty_martini",
+      "name": "Dirty Martini",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#e9e4c8",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "dry_vermouth",
+          "role": "required",
+          "ml": 10
+        },
+        {
+          "ingredient": "olive",
+          "role": "required",
+          "ml": 15,
+          "label": "Olive brine"
+        },
+        {
+          "ingredient": "olive",
+          "role": "garnish",
+          "label": "Olives"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "More or less brine to taste.",
+      "image": null,
+      "description": "A Martini made savoury with a splash of olive brine; around since the early 1900s and fashionable again from the 1990s."
+    },
+    {
+      "id": "martinez",
+      "name": "Martinez",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#8a2f22",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "sweet_vermouth",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "maraschino",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "Old Tom gin is traditional; London dry makes it drier. Orange bitters instead of Angostura is a common variation.",
+      "image": null,
+      "description": "Usually called the Martini's ancestor, printed in the 1880s. Richer and sweeter than its descendant, with Old Tom gin, sweet vermouth and maraschino."
+    },
+    {
+      "id": "tuxedo",
+      "name": "Tuxedo",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#f0ecd8",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "dry_vermouth",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "maraschino",
+          "role": "required",
+          "ml": 5
+        },
+        {
+          "ingredient": "absinthe",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "orange_bitters",
+          "role": "required",
+          "amount": "3 dashes"
+        },
+        {
+          "ingredient": "cherry",
+          "role": "garnish",
+          "label": "Cocktail cherry"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "This is the Tuxedo No. 2.",
+      "image": null,
+      "description": "Named after the Tuxedo Club in upstate New York around the 1880s–90s. A dry Martini dressed up with maraschino, absinthe and orange bitters."
+    },
+    {
+      "id": "hanky_panky",
+      "name": "Hanky Panky",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#7a2a1a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "sweet_vermouth",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "fernet",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "Created by Ada Coleman, head bartender at the Savoy's American Bar in the early 1900s, for the actor Sir Charles Hawtrey. Fernet gives the sweet Martini a bitter edge."
+    },
+    {
+      "id": "bronx",
+      "name": "Bronx",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Shaken",
+      "ice": "",
+      "color": "#e2984a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "sweet_vermouth",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "dry_vermouth",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "orange",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a shaker with ice.",
+        "Shake hard for 10–12 seconds.",
+        "Double-strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "Created in New York around 1900 and named after the borough. A Perfect Martini with orange juice, hugely popular before Prohibition."
+    },
+    {
+      "id": "negroni",
+      "name": "Negroni",
+      "category": "Spirit-Forward",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "One large cube",
+      "color": "#b3261e",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "campari",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "sweet_vermouth",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange peel"
+        }
+      ],
+      "method": [
+        "Stir all ingredients with ice.",
+        "Strain over a large ice cube in a rocks glass.",
+        "Garnish with an orange peel."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "Florence, around 1919: Count Camillo Negroni asked for his Americano to be strengthened with gin instead of soda. Equal parts, endlessly copied."
+    },
+    {
+      "id": "kingston_negroni",
+      "name": "Kingston Negroni",
+      "category": "Spirit-Forward",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "One large cube",
+      "color": "#a33a22",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "aged_rum",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "campari",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "sweet_vermouth",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange peel"
+        }
+      ],
+      "method": [
+        "Stir all ingredients with ice.",
+        "Strain over a large cube in a rocks glass."
+      ],
+      "notes": "Originally made with funky Jamaican rum.",
+      "image": null,
+      "description": "A rum Negroni made famous at New York's Death & Co with funky Jamaican rum."
+    },
+    {
+      "id": "boulevardier",
+      "name": "Boulevardier",
+      "category": "Spirit-Forward",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "One large cube",
+      "color": "#8e2a1c",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "campari",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "sweet_vermouth",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange peel"
+        }
+      ],
+      "method": [
+        "Stir all ingredients with ice.",
+        "Strain over a large cube in a rocks glass."
+      ],
+      "notes": "Bourbon is traditional; rye makes it spicier.",
+      "image": null,
+      "description": "Created in 1920s Paris and named after Erskine Gwynne's magazine for expatriates — a Negroni with whiskey in place of gin."
+    },
+    {
+      "id": "old_pal",
+      "name": "Old Pal",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#b4482a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "campari",
           "role": "required",
           "ml": 22.5
         },
         {
-          "ingredient": "honey_syrup",
+          "ingredient": "dry_vermouth",
           "role": "required",
           "ml": 22.5
         },
@@ -964,98 +1353,532 @@
         }
       ],
       "method": [
-        "Add all ingredients to a shaker with ice.",
-        "Shake hard for 10–12 seconds.",
-        "Double-strain into a chilled coupe."
-      ],
-      "notes": "Honey syrup is 2:1 or 1:1 honey to warm water; use 1:1 for this spec.",
-      "image": null,
-      "description": "A Prohibition-era gin sour. Honey and lemon were said to tame the rough bathtub gin of the 1920s, and the name was period slang for “the very best”."
-    },
-    {
-      "id": "margarita",
-      "name": "Margarita",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Shaken",
-      "ice": "",
-      "color": "#dfe3a1",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "tequila",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "orange_liqueur",
-          "role": "required",
-          "ml": 20
-        },
-        {
-          "ingredient": "lime",
-          "role": "required",
-          "ml": 25
-        },
-        {
-          "ingredient": "salt",
-          "role": "garnish",
-          "label": "Salt rim (half)"
-        },
-        {
-          "ingredient": "lime",
-          "role": "garnish",
-          "label": "Lime wheel"
-        }
-      ],
-      "method": [
-        "Salt half the rim of a chilled coupe (optional).",
-        "Shake all ingredients with ice.",
-        "Double-strain into the coupe, or over fresh ice in a rocks glass."
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
       ],
       "notes": "",
       "image": null,
-      "description": "Mexico's most famous cocktail, with several competing origin stories from the 1930s–40s. Structurally it's a tequila daisy — and margarita is Spanish for daisy."
+      "description": "From Harry MacElhone's 1922 book, credited to a Paris sportswriter. A drier, sharper cousin of the Boulevardier made with dry vermouth."
     },
     {
-      "id": "daiquiri",
-      "name": "Daiquiri",
+      "id": "manhattan",
+      "name": "Manhattan",
       "category": "Spirit-Forward",
       "glass": "coupe",
-      "technique": "Shaken",
+      "technique": "Stirred",
       "ice": "",
-      "color": "#eef0c8",
+      "color": "#8f3a1e",
       "status": "standard",
       "ingredients": [
         {
-          "ingredient": "white_rum",
+          "ingredient": "american_whiskey",
           "role": "required",
           "ml": 60
         },
         {
-          "ingredient": "lime",
+          "ingredient": "sweet_vermouth",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "cherry",
+          "role": "garnish",
+          "label": "Cocktail cherry"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "Created in New York in the 1870s–80s. Whiskey, sweet vermouth and bitters — the template for a huge family of stirred drinks."
+    },
+    {
+      "id": "rob_roy",
+      "name": "Rob Roy",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#9a4a22",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "scotch",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "sweet_vermouth",
           "role": "required",
           "ml": 25
         },
         {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "cherry",
+          "role": "garnish",
+          "label": "Cocktail cherry"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "Laphroaig makes a very smoky Rob Roy — a blended Scotch is the usual choice.",
+      "image": null,
+      "description": "Created in New York in 1894 for an operetta named after the Scottish folk hero: a Manhattan made with Scotch."
+    },
+    {
+      "id": "toronto",
+      "name": "Toronto",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#7d3a1c",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "fernet",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
           "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "First recorded in 1922 as a Fernet cocktail popular in Toronto. Rye whiskey with a bracing dose of bitter, minty Fernet."
+    },
+    {
+      "id": "old_fashioned",
+      "name": "Old Fashioned",
+      "category": "Spirit-Forward",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "One large cube",
+      "color": "#c47a2c",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "orange_bitters",
+          "role": "optional",
+          "amount": "1 dash"
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange peel, expressed"
+        }
+      ],
+      "method": [
+        "Add syrup and bitters to a rocks glass.",
+        "Add whiskey and a large ice cube.",
+        "Stir for 20–30 seconds.",
+        "Express the orange peel over the drink and drop it in."
+      ],
+      "notes": "Demerara syrup is better here than plain simple syrup.",
+      "image": null,
+      "description": "The original definition of a “cocktail”: spirit, sugar, water and bitters. By the late 1800s drinkers asked for their whiskey cocktail the old-fashioned way, and the name stuck."
+    },
+    {
+      "id": "sazerac",
+      "name": "Sazerac",
+      "category": "Spirit-Forward",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "No ice",
+      "color": "#b5612b",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "3 dashes"
+        },
+        {
+          "ingredient": "absinthe",
+          "role": "required",
+          "amount": "Rinse"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon peel, expressed and discarded"
+        }
+      ],
+      "method": [
+        "Rinse a chilled rocks glass with absinthe and discard the excess.",
+        "Stir whiskey, syrup and bitters with ice.",
+        "Strain into the rinsed glass, no ice.",
+        "Express the lemon peel over the top and discard."
+      ],
+      "notes": "Adapted: Angostura replaces Peychaud's. Demerara syrup is better here than plain simple syrup.",
+      "image": null,
+      "description": "New Orleans' signature drink, dating from the mid-1800s. First made with cognac, it switched to rye when phylloxera wiped out French vineyards; the absinthe rinse is essential."
+    },
+    {
+      "id": "improved_whiskey_cocktail",
+      "name": "Improved Whiskey Cocktail",
+      "category": "Spirit-Forward",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "One large cube",
+      "color": "#b8702e",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "maraschino",
+          "role": "required",
+          "ml": 5
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 5
+        },
+        {
+          "ingredient": "absinthe",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        }
+      ],
+      "method": [
+        "Stir all ingredients with ice.",
+        "Strain over a large cube in a rocks glass.",
+        "Garnish with a lemon twist."
+      ],
+      "notes": "Demerara syrup is better here than plain simple syrup.",
+      "image": null,
+      "description": "In the 1870s, “improving” a basic cocktail meant adding a touch of maraschino and absinthe. This is the whiskey version, a forerunner of the Sazerac style."
+    },
+    {
+      "id": "fancy_free",
+      "name": "Fancy Free",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#c9853a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "maraschino",
+          "role": "required",
+          "ml": 10
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "1 dash"
+        },
+        {
+          "ingredient": "orange_bitters",
+          "role": "required",
+          "amount": "1 dash"
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "A little-known mid-century relative of the Old Fashioned, stirred up with maraschino and two kinds of bitters for a rounder, cherry-tinged finish."
+    },
+    {
+      "id": "elder_fashioned",
+      "name": "Elder Fashioned",
+      "category": "Spirit-Forward",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "One large cube",
+      "color": "#e8d79a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "elderflower_liqueur",
           "role": "required",
           "ml": 15
         },
         {
-          "ingredient": "lime",
+          "ingredient": "orange_bitters",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "orange",
           "role": "garnish",
-          "label": "Lime wheel"
+          "label": "Orange twist"
         }
       ],
       "method": [
-        "Add all ingredients to a shaker with ice.",
-        "Shake hard for 10–12 seconds.",
-        "Double-strain into a chilled coupe."
+        "Stir all ingredients with ice.",
+        "Strain over a large cube.",
+        "Garnish with an orange twist."
+      ],
+      "notes": "The St-Germain gin version.",
+      "image": null,
+      "description": "The Old Fashioned template sweetened with elderflower liqueur instead of sugar — floral, light and very easy to drink."
+    },
+    {
+      "id": "west_indian",
+      "name": "West Indian",
+      "category": "Spirit-Forward",
+      "glass": "rocks",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#d9b878",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "4 dashes"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 5
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 5
+        }
+      ],
+      "method": [
+        "Add the syrup and bitters to a rocks glass.",
+        "Add the lemon juice and gin.",
+        "Add ice and stir until well chilled."
+      ],
+      "notes": "Built and stirred in the glass, Savoy-style. Originally made with a sugar cube muddled with the bitters; 5 ml syrup replaces it. 5 ml = 1 teaspoon.",
+      "image": null,
+      "description": "An old recipe recorded in the Savoy era: essentially a gin Old Fashioned with a squeeze of lemon, built and stirred in the glass."
+    },
+    {
+      "id": "revolver",
+      "name": "Revolver",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#5e2d17",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "coffee_liqueur",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "orange_bitters",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Flamed orange peel"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "Rye adaptation: rye in place of the original high-rye bourbon.",
+      "image": null,
+      "description": "Created by Jon Santer in San Francisco in the mid-2000s. Whiskey, coffee liqueur and orange bitters, finished with a flamed orange peel."
+    },
+    {
+      "id": "godfather",
+      "name": "Godfather",
+      "category": "Spirit-Forward",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "One large cube",
+      "color": "#a8642a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "scotch",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "amaretto",
+          "role": "required",
+          "ml": 22.5
+        }
+      ],
+      "method": [
+        "Stir with ice.",
+        "Strain over a large cube in a rocks glass."
+      ],
+      "notes": "Laphroaig makes a very smoky Godfather — reduce to 35 ml and add 10 ml more amaretto if it's too much.",
+      "image": null,
+      "description": "A 1970s product of the amaretto craze, named after the 1972 film. Two ingredients: Scotch and almond liqueur."
+    },
+    {
+      "id": "godmother",
+      "name": "Godmother",
+      "category": "Spirit-Forward",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "One large cube",
+      "color": "#e8c58a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "vodka",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "amaretto",
+          "role": "required",
+          "ml": 22.5
+        }
+      ],
+      "method": [
+        "Stir all ingredients with ice.",
+        "Strain over a large cube in a rocks glass."
       ],
       "notes": "",
       "image": null,
-      "description": "Named after a mining town near Santiago de Cuba, where American engineers mixed local rum, lime and sugar around 1900. Later a Hemingway favourite at Havana's El Floridita."
+      "description": "The Godfather's 1970s vodka sibling: simply vodka and amaretto."
+    },
+    {
+      "id": "french_connection",
+      "name": "French Connection",
+      "category": "Spirit-Forward",
+      "glass": "rocks",
+      "technique": "Stirred",
+      "ice": "One large cube",
+      "color": "#b06a2a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "cognac",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "amaretto",
+          "role": "required",
+          "ml": 22.5
+        }
+      ],
+      "method": [
+        "Stir with ice.",
+        "Strain over a large cube in a rocks glass."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "The Godfather's sibling, with cognac in place of Scotch, named after the 1971 film."
     },
     {
       "id": "sidecar",
@@ -1098,24 +1921,235 @@
       "description": "Born around the end of the First World War in Paris or London. Cognac, orange liqueur and lemon became the template for a whole family of sours."
     },
     {
-      "id": "whiskey_sour",
-      "name": "Whiskey Sour",
+      "id": "between_the_sheets",
+      "name": "Between the Sheets",
       "category": "Spirit-Forward",
-      "glass": "rocks",
+      "glass": "coupe",
       "technique": "Shaken",
-      "ice": "Fresh cubes",
-      "color": "#e6b85c",
+      "ice": "",
+      "color": "#e4b66a",
       "status": "standard",
       "ingredients": [
         {
-          "ingredient": "american_whiskey",
+          "ingredient": "cognac",
+          "role": "required",
+          "ml": 25
+        },
+        {
+          "ingredient": "white_rum",
+          "role": "required",
+          "ml": 25
+        },
+        {
+          "ingredient": "orange_liqueur",
+          "role": "required",
+          "ml": 25
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Flamed orange twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a shaker with ice.",
+        "Shake hard for 10–12 seconds.",
+        "Double-strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "A 1920s–30s riff on the Sidecar, usually credited to Harry MacElhone's bar in Paris, with rum splitting the base with cognac."
+    },
+    {
+      "id": "white_lady",
+      "name": "White Lady",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Shaken",
+      "ice": "",
+      "color": "#f2ecd6",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "orange_liqueur",
+          "role": "required",
+          "ml": 25
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 20
+        },
+        {
+          "ingredient": "egg",
+          "role": "optional",
+          "ml": 15,
+          "label": "Egg white (half an egg)"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        }
+      ],
+      "method": [
+        "Dry-shake all ingredients without ice if using egg white.",
+        "Add ice and shake hard.",
+        "Double-strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "Credited to Harry MacElhone and refined by Harry Craddock at the Savoy in the 1920s–30s — a gin Sidecar, sometimes shaken with egg white."
+    },
+    {
+      "id": "japanese_cocktail",
+      "name": "Japanese Cocktail",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Stirred",
+      "ice": "",
+      "color": "#c98f4a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "cognac",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "orgeat",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a mixing glass with ice.",
+        "Stir for 20–30 seconds until well chilled.",
+        "Strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "One of the cocktails in Jerry Thomas's 1862 guide, probably named in honour of the first Japanese delegation to visit the United States in 1860. Nothing Japanese inside — just cognac, orgeat and bitters."
+    },
+    {
+      "id": "gimlet",
+      "name": "Gimlet",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Shaken",
+      "ice": "",
+      "color": "#e6edc4",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 20
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wheel"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a shaker with ice.",
+        "Shake hard for 10–12 seconds.",
+        "Double-strain into a chilled coupe."
+      ],
+      "notes": "The original used sweetened lime cordial; fresh lime and syrup make it brighter.",
+      "image": null,
+      "description": "Born in the British Royal Navy, where lime fought scurvy and gin made it go down easier. Originally made with sweetened lime cordial."
+    },
+    {
+      "id": "french_gimlet",
+      "name": "French Gimlet",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Shaken",
+      "ice": "",
+      "color": "#e9efc9",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "elderflower_liqueur",
+          "role": "required",
+          "ml": 22.5
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 22.5
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wheel"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a shaker with ice.",
+        "Shake hard for 10–12 seconds.",
+        "Double-strain into a chilled coupe."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "A modern twist on the Gimlet — the British navy's gin-and-lime — softened with elderflower liqueur."
+    },
+    {
+      "id": "southside",
+      "name": "Southside",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Shaken",
+      "ice": "",
+      "color": "#dbe8c4",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
           "role": "required",
           "ml": 60
         },
         {
           "ingredient": "lemon",
           "role": "required",
-          "ml": 30
+          "ml": 25
         },
         {
           "ingredient": "simple_syrup",
@@ -1123,30 +2157,65 @@
           "ml": 20
         },
         {
-          "ingredient": "egg",
+          "ingredient": "mint",
           "role": "required",
-          "ml": 30,
-          "label": "Egg white (about 1 egg)"
+          "amount": "6–8 leaves",
+          "label": "Fresh mint leaves"
         },
         {
-          "ingredient": "angostura",
+          "ingredient": "mint",
           "role": "garnish",
-          "label": "3 drops of bitters on the foam"
-        },
-        {
-          "ingredient": "cherry",
-          "role": "garnish",
-          "label": "Cocktail cherry"
+          "label": "Mint leaf"
         }
       ],
       "method": [
-        "Dry-shake all ingredients without ice for 10 seconds.",
-        "Add ice and shake hard for 10–12 seconds.",
-        "Strain into a rocks glass over fresh ice."
+        "Shake all ingredients hard with ice.",
+        "Double-strain into a chilled coupe.",
+        "Float a mint leaf on top."
       ],
       "notes": "",
       "image": null,
-      "description": "Already in Jerry Thomas's 1862 bar guide, the Whiskey Sour descends from sailors' rations of spirit and citrus. Egg white is optional and gives a silky foam."
+      "description": "A Prohibition-era gin sour with fresh mint, linked to Chicago's South Side and New York's 21 Club."
+    },
+    {
+      "id": "bees_knees",
+      "name": "Bee's Knees",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Shaken",
+      "ice": "",
+      "color": "#e8c96a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 22.5
+        },
+        {
+          "ingredient": "honey_syrup",
+          "role": "required",
+          "ml": 22.5
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a shaker with ice.",
+        "Shake hard for 10–12 seconds.",
+        "Double-strain into a chilled coupe."
+      ],
+      "notes": "Honey syrup is 2:1 or 1:1 honey to warm water; use 1:1 for this spec.",
+      "image": null,
+      "description": "A Prohibition-era gin sour. Honey and lemon were said to tame the rough bathtub gin of the 1920s, and the name was period slang for “the very best”."
     },
     {
       "id": "gin_sour",
@@ -1240,59 +2309,64 @@
       "description": "Recorded in Hugo Ensslin's 1916 Recipes for Mixed Drinks. A close cousin of the Aviation without the violet liqueur: gin, maraschino, lemon and orange bitters."
     },
     {
-      "id": "old_fashioned",
-      "name": "Old Fashioned",
+      "id": "whiskey_sour",
+      "name": "Whiskey Sour",
       "category": "Spirit-Forward",
       "glass": "rocks",
-      "technique": "Stirred",
-      "ice": "One large cube",
-      "color": "#c47a2c",
+      "technique": "Shaken",
+      "ice": "Fresh cubes",
+      "color": "#e6b85c",
       "status": "standard",
       "ingredients": [
         {
           "ingredient": "american_whiskey",
           "role": "required",
           "ml": 60
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 30
         },
         {
           "ingredient": "simple_syrup",
           "role": "required",
-          "ml": 7.5
+          "ml": 20
+        },
+        {
+          "ingredient": "egg",
+          "role": "required",
+          "ml": 30,
+          "label": "Egg white (about 1 egg)"
         },
         {
           "ingredient": "angostura",
-          "role": "required",
-          "amount": "2 dashes"
-        },
-        {
-          "ingredient": "orange_bitters",
-          "role": "optional",
-          "amount": "1 dash"
-        },
-        {
-          "ingredient": "orange",
           "role": "garnish",
-          "label": "Orange peel, expressed"
+          "label": "3 drops of bitters on the foam"
+        },
+        {
+          "ingredient": "cherry",
+          "role": "garnish",
+          "label": "Cocktail cherry"
         }
       ],
       "method": [
-        "Add syrup and bitters to a rocks glass.",
-        "Add whiskey and a large ice cube.",
-        "Stir for 20–30 seconds.",
-        "Express the orange peel over the drink and drop it in."
+        "Dry-shake all ingredients without ice for 10 seconds.",
+        "Add ice and shake hard for 10–12 seconds.",
+        "Strain into a rocks glass over fresh ice."
       ],
-      "notes": "Demerara syrup is better here than plain simple syrup.",
+      "notes": "",
       "image": null,
-      "description": "The original definition of a “cocktail”: spirit, sugar, water and bitters. By the late 1800s drinkers asked for their whiskey cocktail the old-fashioned way, and the name stuck."
+      "description": "Already in Jerry Thomas's 1862 bar guide, the Whiskey Sour descends from sailors' rations of spirit and citrus. Egg white is optional and gives a silky foam."
     },
     {
-      "id": "fancy_free",
-      "name": "Fancy Free",
+      "id": "gold_rush",
+      "name": "Gold Rush",
       "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Stirred",
-      "ice": "",
-      "color": "#c9853a",
+      "glass": "rocks",
+      "technique": "Shaken",
+      "ice": "One large cube",
+      "color": "#e4b45a",
       "status": "standard",
       "ingredients": [
         {
@@ -1301,59 +2375,84 @@
           "ml": 60
         },
         {
-          "ingredient": "maraschino",
+          "ingredient": "lemon",
           "role": "required",
-          "ml": 10
+          "ml": 22.5
         },
         {
-          "ingredient": "angostura",
+          "ingredient": "honey_syrup",
           "role": "required",
-          "amount": "1 dash"
-        },
-        {
-          "ingredient": "orange_bitters",
-          "role": "required",
-          "amount": "1 dash"
-        },
-        {
-          "ingredient": "orange",
-          "role": "garnish",
-          "label": "Orange twist"
+          "ml": 22.5
         }
       ],
       "method": [
-        "Add all ingredients to a mixing glass with ice.",
-        "Stir for 20–30 seconds until well chilled.",
-        "Strain into a chilled coupe."
+        "Shake all ingredients hard with ice.",
+        "Strain over a large cube in a rocks glass."
       ],
-      "notes": "",
+      "notes": "Bourbon is the original base.",
       "image": null,
-      "description": "A little-known mid-century relative of the Old Fashioned, stirred up with maraschino and two kinds of bitters for a rounder, cherry-tinged finish."
+      "description": "A modern classic from New York's Milk & Honey in the early 2000s — essentially a Whiskey Sour sweetened with honey."
     },
     {
-      "id": "between_the_sheets",
-      "name": "Between the Sheets",
+      "id": "penicillin",
+      "name": "Penicillin",
+      "category": "Spirit-Forward",
+      "glass": "rocks",
+      "technique": "Shaken",
+      "ice": "One large cube",
+      "color": "#e0b25a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "irish_whiskey",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 22.5
+        },
+        {
+          "ingredient": "honey_syrup",
+          "role": "required",
+          "ml": 22.5
+        },
+        {
+          "ingredient": "scotch",
+          "role": "required",
+          "ml": 7.5,
+          "label": "Islay scotch float"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon peel"
+        }
+      ],
+      "method": [
+        "Shake whiskey, lemon and honey syrup with ice.",
+        "Strain over a large cube.",
+        "Float the Islay scotch on top."
+      ],
+      "notes": "Adapted: Irish whiskey base and plain honey syrup instead of honey-ginger. Add fresh ginger if you have it.",
+      "image": null,
+      "description": "Created by Sam Ross at Milk & Honey in New York in 2005 and quickly a modern classic: whisky, lemon, honey and ginger with a smoky Islay float."
+    },
+    {
+      "id": "ward_eight",
+      "name": "Ward Eight",
       "category": "Spirit-Forward",
       "glass": "coupe",
       "technique": "Shaken",
       "ice": "",
-      "color": "#e4b66a",
+      "color": "#d8643a",
       "status": "standard",
       "ingredients": [
         {
-          "ingredient": "cognac",
+          "ingredient": "american_whiskey",
           "role": "required",
-          "ml": 25
-        },
-        {
-          "ingredient": "white_rum",
-          "role": "required",
-          "ml": 25
-        },
-        {
-          "ingredient": "orange_liqueur",
-          "role": "required",
-          "ml": 25
+          "ml": 60
         },
         {
           "ingredient": "lemon",
@@ -1362,8 +2461,18 @@
         },
         {
           "ingredient": "orange",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "grenadine",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "cherry",
           "role": "garnish",
-          "label": "Flamed orange twist"
+          "label": "Cocktail cherry"
         }
       ],
       "method": [
@@ -1373,7 +2482,7 @@
       ],
       "notes": "",
       "image": null,
-      "description": "A 1920s–30s riff on the Sidecar, usually credited to Harry MacElhone's bar in Paris, with rum splitting the base with cognac."
+      "description": "Boston, 1898, named after the city's Ward 8 political district. A rye sour brightened with orange and grenadine."
     },
     {
       "id": "amaretto_sour",
@@ -1427,75 +2536,29 @@
       "description": "A 1970s favourite from the years when amaretto boomed in America. Long dismissed as too sweet, it was rescued by modern bartenders with fresh lemon and egg white."
     },
     {
-      "id": "sazerac",
-      "name": "Sazerac",
-      "category": "Spirit-Forward",
-      "glass": "rocks",
-      "technique": "Stirred",
-      "ice": "No ice",
-      "color": "#b5612b",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "american_whiskey",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "simple_syrup",
-          "role": "required",
-          "ml": 7.5
-        },
-        {
-          "ingredient": "angostura",
-          "role": "required",
-          "amount": "3 dashes"
-        },
-        {
-          "ingredient": "absinthe",
-          "role": "required",
-          "amount": "Rinse"
-        },
-        {
-          "ingredient": "lemon",
-          "role": "garnish",
-          "label": "Lemon peel, expressed and discarded"
-        }
-      ],
-      "method": [
-        "Rinse a chilled rocks glass with absinthe and discard the excess.",
-        "Stir whiskey, syrup and bitters with ice.",
-        "Strain into the rinsed glass, no ice.",
-        "Express the lemon peel over the top and discard."
-      ],
-      "notes": "Adapted: Angostura replaces Peychaud's. Demerara syrup is better here than plain simple syrup.",
-      "image": null,
-      "description": "New Orleans' signature drink, dating from the mid-1800s. First made with cognac, it switched to rye when phylloxera wiped out French vineyards; the absinthe rinse is essential."
-    },
-    {
-      "id": "french_gimlet",
-      "name": "French Gimlet",
+      "id": "daiquiri",
+      "name": "Daiquiri",
       "category": "Spirit-Forward",
       "glass": "coupe",
       "technique": "Shaken",
       "ice": "",
-      "color": "#e9efc9",
+      "color": "#eef0c8",
       "status": "standard",
       "ingredients": [
         {
-          "ingredient": "gin",
+          "ingredient": "white_rum",
           "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "elderflower_liqueur",
-          "role": "required",
-          "ml": 22.5
+          "ml": 60
         },
         {
           "ingredient": "lime",
           "role": "required",
-          "ml": 22.5
+          "ml": 25
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 15
         },
         {
           "ingredient": "lime",
@@ -1510,262 +2573,82 @@
       ],
       "notes": "",
       "image": null,
-      "description": "A modern twist on the Gimlet — the British navy's gin-and-lime — softened with elderflower liqueur."
+      "description": "Named after a mining town near Santiago de Cuba, where American engineers mixed local rum, lime and sugar around 1900. Later a Hemingway favourite at Havana's El Floridita."
     },
     {
-      "id": "mai_tai",
-      "name": "Mai Tai",
-      "category": "Highballs",
-      "glass": "mai_tai",
+      "id": "strawberry_daiquiri",
+      "name": "Strawberry Daiquiri",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
       "technique": "Shaken",
-      "ice": "Crushed",
-      "color": "#d38a3c",
+      "ice": "",
+      "color": "#e6606a",
       "status": "standard",
       "ingredients": [
         {
-          "ingredient": "aged_rum",
+          "ingredient": "white_rum",
           "role": "required",
-          "ml": 60
+          "ml": 50
         },
         {
-          "ingredient": "orange_liqueur",
+          "ingredient": "strawberry_liqueur",
           "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "orgeat",
-          "role": "required",
-          "ml": 15
+          "ml": 20
         },
         {
           "ingredient": "lime",
           "role": "required",
-          "ml": 30
+          "ml": 25
         },
         {
           "ingredient": "simple_syrup",
-          "role": "optional",
-          "ml": 7.5
-        },
-        {
-          "ingredient": "mint",
-          "role": "garnish",
-          "label": "Mint sprig"
+          "role": "required",
+          "ml": 10
         },
         {
           "ingredient": "lime",
           "role": "garnish",
-          "label": "Spent lime shell"
+          "label": "Lime wheel"
         }
       ],
       "method": [
-        "Shake all ingredients with ice.",
-        "Strain over crushed ice in a tiki mug.",
-        "Garnish with a mint sprig and the spent lime shell."
-      ],
-      "notes": "Cointreau version: Cointreau stands in for orange curaçao.",
-      "image": null,
-      "description": "Trader Vic Bergeron's 1944 creation in Oakland; legend says a Tahitian guest called it “maita'i” — “good”. The cornerstone of tiki, served long over crushed ice."
-    },
-    {
-      "id": "negroni",
-      "name": "Negroni",
-      "category": "Spirit-Forward",
-      "glass": "rocks",
-      "technique": "Stirred",
-      "ice": "One large cube",
-      "color": "#b3261e",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "gin",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "campari",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "sweet_vermouth",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "orange",
-          "role": "garnish",
-          "label": "Orange peel"
-        }
-      ],
-      "method": [
-        "Stir all ingredients with ice.",
-        "Strain over a large ice cube in a rocks glass.",
-        "Garnish with an orange peel."
+        "Add all ingredients to a shaker with ice.",
+        "Shake hard for 10–12 seconds.",
+        "Double-strain into a chilled coupe."
       ],
       "notes": "",
       "image": null,
-      "description": "Florence, around 1919: Count Camillo Negroni asked for his Americano to be strengthened with gin instead of soda. Equal parts, endlessly copied."
+      "description": "The fruity cousin of the Daiquiri. Here strawberry liqueur brings the fruit without a blender."
     },
     {
-      "id": "martini",
-      "name": "Martini",
+      "id": "el_presidente",
+      "name": "El Presidente",
       "category": "Spirit-Forward",
       "glass": "coupe",
       "technique": "Stirred",
       "ice": "",
-      "color": "#f2f0e2",
+      "color": "#d9824a",
       "status": "standard",
       "ingredients": [
         {
-          "ingredient": "gin",
+          "ingredient": "white_rum",
           "role": "required",
-          "ml": 60
+          "ml": 45
         },
         {
           "ingredient": "dry_vermouth",
           "role": "required",
-          "ml": 15
+          "ml": 22.5
         },
         {
-          "ingredient": "orange_bitters",
-          "role": "optional",
-          "amount": "1 dash"
-        },
-        {
-          "ingredient": "lemon",
-          "role": "garnish",
-          "label": "Lemon twist"
-        },
-        {
-          "ingredient": "olive",
-          "role": "garnish",
-          "label": "Olive (alternative)"
-        }
-      ],
-      "method": [
-        "Stir gin, vermouth and bitters with ice for 30 seconds.",
-        "Strain into a chilled coupe.",
-        "Garnish with a lemon twist or an olive."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "Grew out of the sweeter Martinez in the late 1800s and became steadily drier through the 20th century. The definitive stirred gin cocktail."
-    },
-    {
-      "id": "manhattan",
-      "name": "Manhattan",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Stirred",
-      "ice": "",
-      "color": "#8f3a1e",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "american_whiskey",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "sweet_vermouth",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "angostura",
-          "role": "required",
-          "amount": "2 dashes"
-        },
-        {
-          "ingredient": "cherry",
-          "role": "garnish",
-          "label": "Cocktail cherry"
-        }
-      ],
-      "method": [
-        "Add all ingredients to a mixing glass with ice.",
-        "Stir for 20–30 seconds until well chilled.",
-        "Strain into a chilled coupe."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "Created in New York in the 1870s–80s. Whiskey, sweet vermouth and bitters — the template for a huge family of stirred drinks."
-    },
-    {
-      "id": "martinez",
-      "name": "Martinez",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Stirred",
-      "ice": "",
-      "color": "#8a2f22",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "gin",
-          "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "sweet_vermouth",
-          "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "maraschino",
+          "ingredient": "orange_liqueur",
           "role": "required",
           "ml": 7.5
         },
         {
-          "ingredient": "angostura",
+          "ingredient": "grenadine",
           "role": "required",
-          "amount": "2 dashes"
-        },
-        {
-          "ingredient": "lemon",
-          "role": "garnish",
-          "label": "Lemon twist"
-        }
-      ],
-      "method": [
-        "Add all ingredients to a mixing glass with ice.",
-        "Stir for 20–30 seconds until well chilled.",
-        "Strain into a chilled coupe."
-      ],
-      "notes": "Old Tom gin is traditional; London dry makes it drier. Orange bitters instead of Angostura is a common variation.",
-      "image": null,
-      "description": "Usually called the Martini's ancestor, printed in the 1880s. Richer and sweeter than its descendant, with Old Tom gin, sweet vermouth and maraschino."
-    },
-    {
-      "id": "toronto",
-      "name": "Toronto",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Stirred",
-      "ice": "",
-      "color": "#7d3a1c",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "american_whiskey",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "fernet",
-          "role": "required",
-          "ml": 7.5
-        },
-        {
-          "ingredient": "simple_syrup",
-          "role": "required",
-          "ml": 7.5
-        },
-        {
-          "ingredient": "angostura",
-          "role": "required",
-          "amount": "2 dashes"
+          "ml": 5
         },
         {
           "ingredient": "orange",
@@ -1780,66 +2663,35 @@
       ],
       "notes": "",
       "image": null,
-      "description": "First recorded in 1922 as a Fernet cocktail popular in Toronto. Rye whiskey with a bracing dose of bitter, minty Fernet."
+      "description": "A Cuban classic popular with Americans in Prohibition-era Havana and named after a Cuban president: rum, dry vermouth, orange liqueur and grenadine."
     },
     {
-      "id": "americano",
-      "name": "Americano",
-      "category": "Highballs",
-      "glass": "highball",
-      "technique": "Built",
+      "id": "jungle_bird",
+      "name": "Jungle Bird",
+      "category": "Spirit-Forward",
+      "glass": "rocks",
+      "technique": "Shaken",
       "ice": "Cubes",
-      "color": "#c2402a",
+      "color": "#c4492e",
       "status": "standard",
       "ingredients": [
+        {
+          "ingredient": "aged_rum",
+          "role": "required",
+          "ml": 45
+        },
         {
           "ingredient": "campari",
           "role": "required",
-          "ml": 30
+          "ml": 22.5
         },
         {
-          "ingredient": "sweet_vermouth",
+          "ingredient": "pineapple",
           "role": "required",
-          "ml": 30
+          "ml": 45
         },
         {
-          "ingredient": "soda",
-          "role": "required",
-          "ml": 60,
-          "label": "Soda water, to top"
-        },
-        {
-          "ingredient": "orange",
-          "role": "garnish",
-          "label": "Orange slice"
-        }
-      ],
-      "method": [
-        "Build Campari and vermouth over ice in a highball.",
-        "Top with soda water and stir gently.",
-        "Garnish with an orange slice."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "Born in Milan in the 1860s as the Milano-Torino — Campari from Milan, vermouth from Turin — lengthened with soda. The name is said to come from American visitors who loved it."
-    },
-    {
-      "id": "french_75",
-      "name": "French 75",
-      "category": "Highballs",
-      "glass": "coupe",
-      "technique": "Shaken & topped",
-      "ice": "",
-      "color": "#f3e7b0",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "gin",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "lemon",
+          "ingredient": "lime",
           "role": "required",
           "ml": 15
         },
@@ -1849,25 +2701,64 @@
           "ml": 15
         },
         {
-          "ingredient": "sparkling_wine",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "lemon",
+          "ingredient": "pineapple",
           "role": "garnish",
-          "label": "Lemon twist"
+          "label": "Pineapple wedge or fronds"
         }
       ],
       "method": [
-        "Shake gin, lemon and syrup with ice.",
-        "Strain into a chilled coupe.",
-        "Top with sparkling wine.",
-        "Garnish with a lemon twist."
+        "Shake all ingredients with ice.",
+        "Strain over fresh ice in a rocks glass.",
+        "Garnish."
+      ],
+      "notes": "Originally made with blackstrap rum. Demerara syrup is better here than plain simple syrup.",
+      "image": null,
+      "description": "Created in 1978 at the Aviary bar of the Kuala Lumpur Hilton. Forgotten for decades, it was revived by the craft-cocktail movement as a bitter tiki classic."
+    },
+    {
+      "id": "margarita",
+      "name": "Margarita",
+      "category": "Spirit-Forward",
+      "glass": "coupe",
+      "technique": "Shaken",
+      "ice": "",
+      "color": "#dfe3a1",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "tequila",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "orange_liqueur",
+          "role": "required",
+          "ml": 20
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 25
+        },
+        {
+          "ingredient": "salt",
+          "role": "garnish",
+          "label": "Salt rim (half)"
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wheel"
+        }
+      ],
+      "method": [
+        "Salt half the rim of a chilled coupe (optional).",
+        "Shake all ingredients with ice.",
+        "Double-strain into the coupe, or over fresh ice in a rocks glass."
       ],
       "notes": "",
       "image": null,
-      "description": "A First World War-era drink named after the French 75 mm field gun, for its kick. Gin sour topped with sparkling wine."
+      "description": "Mexico's most famous cocktail, with several competing origin stories from the 1930s–40s. Structurally it's a tequila daisy — and margarita is Spanish for daisy."
     },
     {
       "id": "gin_and_tonic",
@@ -1953,405 +2844,6 @@
       "notes": "",
       "image": null,
       "description": "Printed in Jerry Thomas's 1876 guide: a gin sour lengthened with soda in a tall glass, which gave its name to the Collins glass."
-    },
-    {
-      "id": "moscow_mule",
-      "name": "Moscow Mule",
-      "category": "Highballs",
-      "glass": "mug",
-      "technique": "Built",
-      "ice": "Cubes",
-      "color": "#e7d9a8",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "vodka",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "lime",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "ginger_beer",
-          "role": "required",
-          "ml": 120
-        },
-        {
-          "ingredient": "lime",
-          "role": "garnish",
-          "label": "Lime wedge"
-        },
-        {
-          "ingredient": "mint",
-          "role": "garnish",
-          "label": "Mint sprig"
-        }
-      ],
-      "method": [
-        "Fill a copper mug with ice.",
-        "Add vodka and lime juice.",
-        "Top with ginger beer and stir gently."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "Created in Los Angeles in 1941 to sell two products nobody wanted — vodka and ginger beer. The copper mug was part of the marketing."
-    },
-    {
-      "id": "dark_n_stormy",
-      "name": "Dark 'n' Stormy",
-      "category": "Highballs",
-      "glass": "highball",
-      "technique": "Built",
-      "ice": "Cubes",
-      "color": "#8a5a2b",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "aged_rum",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "ginger_beer",
-          "role": "required",
-          "ml": 120
-        },
-        {
-          "ingredient": "lime",
-          "role": "optional",
-          "ml": 10
-        },
-        {
-          "ingredient": "lime",
-          "role": "garnish",
-          "label": "Lime wedge"
-        }
-      ],
-      "method": [
-        "Fill a highball with ice and add ginger beer (and lime, if using).",
-        "Float the rum on top.",
-        "Garnish with a lime wedge."
-      ],
-      "notes": "Traditionally a dark rum; the aged rum makes a lighter version.",
-      "image": null,
-      "description": "Bermuda's national drink: dark rum floated on spicy ginger beer, said to look like a storm cloud."
-    },
-    {
-      "id": "tequila_sunrise",
-      "name": "Tequila Sunrise",
-      "category": "Highballs",
-      "glass": "highball",
-      "technique": "Built",
-      "ice": "Cubes",
-      "color": "#f0902e",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "tequila",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "orange",
-          "role": "required",
-          "ml": 100
-        },
-        {
-          "ingredient": "grenadine",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "orange",
-          "role": "garnish",
-          "label": "Orange slice"
-        },
-        {
-          "ingredient": "cherry",
-          "role": "garnish",
-          "label": "Cocktail cherry"
-        }
-      ],
-      "method": [
-        "Build tequila and orange juice over ice.",
-        "Slowly pour grenadine down the side so it sinks.",
-        "Garnish; do not stir."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "The modern version comes from a Sausalito bar in the early 1970s and spread worldwide after the Rolling Stones adopted it on tour. Grenadine sinks to form the sunrise."
-    },
-    {
-      "id": "garibaldi",
-      "name": "Garibaldi",
-      "category": "Highballs",
-      "glass": "highball",
-      "technique": "Built",
-      "ice": "Cubes",
-      "color": "#e8653a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "campari",
-          "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "orange",
-          "role": "required",
-          "ml": 120
-        },
-        {
-          "ingredient": "orange",
-          "role": "garnish",
-          "label": "Orange wedge"
-        }
-      ],
-      "method": [
-        "Pour Campari over ice.",
-        "Top with orange juice (ideally freshly squeezed and whipped frothy in a blender).",
-        "Garnish."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "Named after Giuseppe Garibaldi, hero of Italian unification: Campari from the north meets oranges from the south."
-    },
-    {
-      "id": "campari_soda",
-      "name": "Campari Soda",
-      "category": "Highballs",
-      "glass": "highball",
-      "technique": "Built",
-      "ice": "Cubes",
-      "color": "#d1352b",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "campari",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "soda",
-          "role": "required",
-          "ml": 100
-        },
-        {
-          "ingredient": "orange",
-          "role": "garnish",
-          "label": "Orange slice"
-        }
-      ],
-      "method": [
-        "Pour Campari over ice.",
-        "Top with chilled soda water.",
-        "Garnish."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "A Milanese aperitivo so popular that since 1932 it has also been sold pre-mixed in a bottle designed by futurist artist Fortunato Depero."
-    },
-    {
-      "id": "screwdriver",
-      "name": "Screwdriver",
-      "category": "Highballs",
-      "glass": "highball",
-      "technique": "Built",
-      "ice": "Cubes",
-      "color": "#f4a83a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "vodka",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "orange",
-          "role": "required",
-          "ml": 120
-        },
-        {
-          "ingredient": "orange",
-          "role": "garnish",
-          "label": "Orange slice"
-        }
-      ],
-      "method": [
-        "Pour vodka over ice.",
-        "Top with orange juice and stir."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "A mid-20th-century classic; legend says oil workers stirred vodka into their orange juice with a screwdriver."
-    },
-    {
-      "id": "cuba_libre",
-      "name": "Cuba Libre",
-      "category": "Highballs",
-      "glass": "highball",
-      "technique": "Built",
-      "ice": "Cubes",
-      "color": "#4a2414",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "white_rum",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "lime",
-          "role": "required",
-          "ml": 10
-        },
-        {
-          "ingredient": "cola",
-          "role": "required",
-          "ml": 120
-        },
-        {
-          "ingredient": "lime",
-          "role": "garnish",
-          "label": "Lime wedge"
-        }
-      ],
-      "method": [
-        "Fill a highball with ice.",
-        "Add rum and lime juice.",
-        "Top with cola, stir gently and garnish."
-      ],
-      "notes": "Aged rum makes a richer version.",
-      "image": null,
-      "description": "Havana, around 1900: rum, newly arrived American cola and lime, toasted as “¡Por Cuba libre!” — free Cuba."
-    },
-    {
-      "id": "bloody_mary",
-      "name": "Bloody Mary",
-      "category": "Highballs",
-      "glass": "highball",
-      "technique": "Rolled",
-      "ice": "Cubes",
-      "color": "#b8322a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "vodka",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "tomato",
-          "role": "required",
-          "ml": 120
-        },
-        {
-          "ingredient": "lemon",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "worcestershire",
-          "role": "required",
-          "amount": "4 dashes"
-        },
-        {
-          "ingredient": "tabasco",
-          "role": "required",
-          "amount": "3 dashes"
-        },
-        {
-          "ingredient": "salt",
-          "role": "required",
-          "amount": "A pinch"
-        },
-        {
-          "ingredient": "black_pepper",
-          "role": "required",
-          "amount": "A pinch",
-          "label": "Freshly ground black pepper"
-        },
-        {
-          "ingredient": "lemon",
-          "role": "garnish",
-          "label": "Lemon wedge"
-        }
-      ],
-      "method": [
-        "Add all ingredients to a shaker tin with ice.",
-        "Roll gently between two tins (pour back and forth) rather than shaking, so the tomato juice doesn't froth.",
-        "Strain into an ice-filled highball.",
-        "Garnish with a lemon wedge."
-      ],
-      "notes": "Adjust the hot sauce and pepper to taste. A celery stick is the classic extra garnish.",
-      "image": null,
-      "description": "Usually credited to Fernand Petiot at Harry's New York Bar in Paris in the 1920s, then refined with spice at the St. Regis in New York in the 1930s. The classic brunch and hangover drink."
-    },
-    {
-      "id": "michelada",
-      "name": "Michelada",
-      "category": "Highballs",
-      "glass": "pint",
-      "technique": "Built",
-      "ice": "Cubes",
-      "color": "#b4482a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "lager",
-          "role": "required",
-          "ml": 330
-        },
-        {
-          "ingredient": "lime",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "tomato",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "tabasco",
-          "role": "required",
-          "amount": "4 dashes"
-        },
-        {
-          "ingredient": "worcestershire",
-          "role": "required",
-          "amount": "3 dashes"
-        },
-        {
-          "ingredient": "black_pepper",
-          "role": "required",
-          "amount": "A pinch",
-          "label": "Freshly ground black pepper"
-        },
-        {
-          "ingredient": "salt",
-          "role": "garnish",
-          "label": "Salt rim"
-        },
-        {
-          "ingredient": "lime",
-          "role": "garnish",
-          "label": "Lime wedge"
-        }
-      ],
-      "method": [
-        "Run a lime wedge around the rim of a pint glass and dip it in salt.",
-        "Add lime juice, tomato juice, hot sauce, Worcestershire and pepper.",
-        "Fill the glass with ice.",
-        "Top slowly with ice-cold beer and stir gently.",
-        "Garnish with a lime wedge."
-      ],
-      "notes": "Use a light Mexican lager. Chili salt or Tajín on the rim adds extra heat.",
-      "image": null,
-      "description": "Mexico's beer cocktail: ice-cold lager with lime, salt and spice. The name is often explained as “mi chela helada” — my cold beer. Versions range from simple lime-and-salt to this savoury tomato style."
     },
     {
       "id": "elderflower_collins",
@@ -2444,6 +2936,442 @@
       "description": "A long gin-and-ginger drink in the spirit of the Gin-Gin Mule, the 2000s New York modern classic."
     },
     {
+      "id": "moscow_mule",
+      "name": "Moscow Mule",
+      "category": "Highballs",
+      "glass": "mug",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#e7d9a8",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "vodka",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "ginger_beer",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wedge"
+        },
+        {
+          "ingredient": "mint",
+          "role": "garnish",
+          "label": "Mint sprig"
+        }
+      ],
+      "method": [
+        "Fill a copper mug with ice.",
+        "Add vodka and lime juice.",
+        "Top with ginger beer and stir gently."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "Created in Los Angeles in 1941 to sell two products nobody wanted — vodka and ginger beer. The copper mug was part of the marketing."
+    },
+    {
+      "id": "kentucky_mule",
+      "name": "Kentucky Mule",
+      "category": "Highballs",
+      "glass": "mug",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#c9934a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "american_whiskey",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "ginger_beer",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wedge"
+        },
+        {
+          "ingredient": "mint",
+          "role": "garnish",
+          "label": "Mint sprig"
+        }
+      ],
+      "method": [
+        "Fill a copper mug with ice.",
+        "Add whiskey and lime juice.",
+        "Top with ginger beer and stir gently."
+      ],
+      "notes": "Bourbon is traditional.",
+      "image": null,
+      "description": "The Moscow Mule made with American whiskey: spicy ginger beer meets whiskey's caramel and spice."
+    },
+    {
+      "id": "irish_mule",
+      "name": "Irish Mule",
+      "category": "Highballs",
+      "glass": "mug",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#d4b06a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "irish_whiskey",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "ginger_beer",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wedge"
+        }
+      ],
+      "method": [
+        "Fill a copper mug with ice.",
+        "Add whiskey and lime juice.",
+        "Top with ginger beer and stir gently."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "The Mule with Irish whiskey — softer and smoother than the vodka original."
+    },
+    {
+      "id": "mexican_mule",
+      "name": "Mexican Mule",
+      "category": "Highballs",
+      "glass": "mug",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#e3d79e",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "tequila",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "ginger_beer",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wedge"
+        }
+      ],
+      "method": [
+        "Fill a copper mug with ice.",
+        "Add tequila and lime juice.",
+        "Top with ginger beer and stir gently."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "The Mule with tequila; lime and ginger suit agave perfectly."
+    },
+    {
+      "id": "dark_n_stormy",
+      "name": "Dark 'n' Stormy",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#8a5a2b",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "aged_rum",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "ginger_beer",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "lime",
+          "role": "optional",
+          "ml": 10
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wedge"
+        }
+      ],
+      "method": [
+        "Fill a highball with ice and add ginger beer (and lime, if using).",
+        "Float the rum on top.",
+        "Garnish with a lime wedge."
+      ],
+      "notes": "Traditionally a dark rum; the aged rum makes a lighter version.",
+      "image": null,
+      "description": "Bermuda's national drink: dark rum floated on spicy ginger beer, said to look like a storm cloud."
+    },
+    {
+      "id": "irish_whiskey_highball",
+      "name": "Irish Whiskey Highball",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#e2c27a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "irish_whiskey",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "ginger_ale",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon wedge"
+        }
+      ],
+      "method": [
+        "Fill a highball with ice.",
+        "Add whiskey and top with ginger ale.",
+        "Stir once and garnish."
+      ],
+      "notes": "Soda water makes a drier version.",
+      "image": null,
+      "description": "A simple highball that shows off the smooth, light character of Irish whiskey."
+    },
+    {
+      "id": "horses_neck",
+      "name": "Horse's Neck",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#d9a65a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "cognac",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "ginger_ale",
+          "role": "required",
+          "ml": 150
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "2 dashes"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Long spiral of lemon peel"
+        }
+      ],
+      "method": [
+        "Hang a long spiral of lemon peel inside a highball, curling over the rim.",
+        "Fill with ice, add cognac and bitters.",
+        "Top with ginger ale."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "Started in the 1890s as ginger ale with a long lemon peel; the spirit came later. The peel curling over the rim is the horse's neck."
+    },
+    {
+      "id": "americano",
+      "name": "Americano",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#c2402a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "campari",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "sweet_vermouth",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "soda",
+          "role": "required",
+          "ml": 60,
+          "label": "Soda water, to top"
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange slice"
+        }
+      ],
+      "method": [
+        "Build Campari and vermouth over ice in a highball.",
+        "Top with soda water and stir gently.",
+        "Garnish with an orange slice."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "Born in Milan in the 1860s as the Milano-Torino — Campari from Milan, vermouth from Turin — lengthened with soda. The name is said to come from American visitors who loved it."
+    },
+    {
+      "id": "campari_soda",
+      "name": "Campari Soda",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#d1352b",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "campari",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "soda",
+          "role": "required",
+          "ml": 100
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange slice"
+        }
+      ],
+      "method": [
+        "Pour Campari over ice.",
+        "Top with chilled soda water.",
+        "Garnish."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "A Milanese aperitivo so popular that since 1932 it has also been sold pre-mixed in a bottle designed by futurist artist Fortunato Depero."
+    },
+    {
+      "id": "garibaldi",
+      "name": "Garibaldi",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#e8653a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "campari",
+          "role": "required",
+          "ml": 45
+        },
+        {
+          "ingredient": "orange",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange wedge"
+        }
+      ],
+      "method": [
+        "Pour Campari over ice.",
+        "Top with orange juice (ideally freshly squeezed and whipped frothy in a blender).",
+        "Garnish."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "Named after Giuseppe Garibaldi, hero of Italian unification: Campari from the north meets oranges from the south."
+    },
+    {
+      "id": "negroni_sbagliato",
+      "name": "Negroni Sbagliato",
+      "category": "Highballs",
+      "glass": "wine",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#c43a2c",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "campari",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "sweet_vermouth",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "sparkling_wine",
+          "role": "required",
+          "ml": 90
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange slice"
+        }
+      ],
+      "method": [
+        "Fill a wine glass with ice.",
+        "Add Campari and vermouth.",
+        "Top with sparkling wine and stir gently."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "“Sbagliato” means “mistaken”: at Milan's Bar Basso in the late 1960s, sparkling wine reportedly went in instead of gin."
+    },
+    {
       "id": "st_germain_spritz",
       "name": "St-Germain Spritz",
       "category": "Highballs",
@@ -2487,6 +3415,467 @@
       "notes": "",
       "image": null,
       "description": "A close cousin of the Hugo spritz from South Tyrol: elderflower, sparkling wine, soda and mint."
+    },
+    {
+      "id": "french_75",
+      "name": "French 75",
+      "category": "Highballs",
+      "glass": "coupe",
+      "technique": "Shaken & topped",
+      "ice": "",
+      "color": "#f3e7b0",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "sparkling_wine",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon twist"
+        }
+      ],
+      "method": [
+        "Shake gin, lemon and syrup with ice.",
+        "Strain into a chilled coupe.",
+        "Top with sparkling wine.",
+        "Garnish with a lemon twist."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "A First World War-era drink named after the French 75 mm field gun, for its kick. Gin sour topped with sparkling wine."
+    },
+    {
+      "id": "mimosa",
+      "name": "Mimosa",
+      "category": "Highballs",
+      "glass": "wine",
+      "technique": "Built",
+      "ice": "None",
+      "color": "#f3b54a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "orange",
+          "role": "required",
+          "ml": 75,
+          "label": "Fresh orange juice"
+        },
+        {
+          "ingredient": "sparkling_wine",
+          "role": "required",
+          "ml": 75
+        }
+      ],
+      "method": [
+        "Pour chilled orange juice into a wine glass.",
+        "Top slowly with chilled sparkling wine."
+      ],
+      "notes": "Fresh-squeezed juice makes all the difference.",
+      "image": null,
+      "description": "Credited to Frank Meier at the Ritz in Paris in 1925: equal parts sparkling wine and orange juice, the brunch staple."
+    },
+    {
+      "id": "death_in_the_afternoon",
+      "name": "Death in the Afternoon",
+      "category": "Highballs",
+      "glass": "coupe",
+      "technique": "Built",
+      "ice": "None",
+      "color": "#e3ead2",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "absinthe",
+          "role": "required",
+          "ml": 20
+        },
+        {
+          "ingredient": "sparkling_wine",
+          "role": "required",
+          "ml": 120
+        }
+      ],
+      "method": [
+        "Pour absinthe into a chilled coupe.",
+        "Slowly top with ice-cold sparkling wine until it turns milky."
+      ],
+      "notes": "Potent — sip slowly.",
+      "image": null,
+      "description": "Ernest Hemingway's contribution to a 1935 celebrity cocktail book: absinthe topped with chilled Champagne until it turns opalescent."
+    },
+    {
+      "id": "mojito",
+      "name": "Mojito",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Crushed",
+      "color": "#e3ead0",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "white_rum",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 25
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "mint",
+          "role": "required",
+          "amount": "8–10 leaves",
+          "label": "Fresh mint leaves"
+        },
+        {
+          "ingredient": "soda",
+          "role": "required",
+          "ml": 60,
+          "label": "Soda water, to top"
+        },
+        {
+          "ingredient": "mint",
+          "role": "garnish",
+          "label": "Mint sprig"
+        }
+      ],
+      "method": [
+        "Gently press the mint with the syrup and lime juice in a highball.",
+        "Add the rum and fill with crushed ice.",
+        "Top with soda, stir from the bottom and garnish with a mint sprig."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "Cuba's classic highball of rum, lime, sugar, mint and soda, with roots in 19th-century Havana and famously served at La Bodeguita del Medio."
+    },
+    {
+      "id": "cuba_libre",
+      "name": "Cuba Libre",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#4a2414",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "white_rum",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 10
+        },
+        {
+          "ingredient": "cola",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wedge"
+        }
+      ],
+      "method": [
+        "Fill a highball with ice.",
+        "Add rum and lime juice.",
+        "Top with cola, stir gently and garnish."
+      ],
+      "notes": "Aged rum makes a richer version.",
+      "image": null,
+      "description": "Havana, around 1900: rum, newly arrived American cola and lime, toasted as “¡Por Cuba libre!” — free Cuba."
+    },
+    {
+      "id": "fernet_con_coca",
+      "name": "Fernet con Coca",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#2e1a12",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "fernet",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "cola",
+          "role": "required",
+          "ml": 150
+        }
+      ],
+      "method": [
+        "Fill a highball with ice.",
+        "Add Fernet, then pour cola slowly down the side (it foams).",
+        "Stir once."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "Argentina's national drink, especially beloved in Córdoba — bitter Fernet softened with cola."
+    },
+    {
+      "id": "mai_tai",
+      "name": "Mai Tai",
+      "category": "Highballs",
+      "glass": "mai_tai",
+      "technique": "Shaken",
+      "ice": "Crushed",
+      "color": "#d38a3c",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "aged_rum",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "orange_liqueur",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "orgeat",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "optional",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "mint",
+          "role": "garnish",
+          "label": "Mint sprig"
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Spent lime shell"
+        }
+      ],
+      "method": [
+        "Shake all ingredients with ice.",
+        "Strain over crushed ice in a tiki mug.",
+        "Garnish with a mint sprig and the spent lime shell."
+      ],
+      "notes": "Cointreau version: Cointreau stands in for orange curaçao.",
+      "image": null,
+      "description": "Trader Vic Bergeron's 1944 creation in Oakland; legend says a Tahitian guest called it “maita'i” — “good”. The cornerstone of tiki, served long over crushed ice."
+    },
+    {
+      "id": "planters_punch",
+      "name": "Planter's Punch",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Shaken & topped",
+      "ice": "Crushed",
+      "color": "#c8582e",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "aged_rum",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "simple_syrup",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "grenadine",
+          "role": "required",
+          "ml": 7.5
+        },
+        {
+          "ingredient": "angostura",
+          "role": "required",
+          "amount": "3 dashes"
+        },
+        {
+          "ingredient": "soda",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange slice"
+        },
+        {
+          "ingredient": "cherry",
+          "role": "garnish",
+          "label": "Cocktail cherry"
+        }
+      ],
+      "method": [
+        "Shake rum, lime, syrup, grenadine and bitters with ice.",
+        "Strain into a highball filled with crushed ice.",
+        "Top with soda and garnish."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "A Jamaican classic from the 1800s, built on the old rhyme “one of sour, two of sweet, three of strong, four of weak”."
+    },
+    {
+      "id": "ranch_water",
+      "name": "Ranch Water",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#eef2e4",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "tequila",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 20
+        },
+        {
+          "ingredient": "soda",
+          "role": "required",
+          "ml": 150
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wedge"
+        }
+      ],
+      "method": [
+        "Fill a highball with ice.",
+        "Add tequila and lime juice.",
+        "Top with very cold sparkling water."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "A West Texas favourite: tequila, lime and plenty of sparkling water — light, dry and very refreshing."
+    },
+    {
+      "id": "tequila_sunrise",
+      "name": "Tequila Sunrise",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#f0902e",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "tequila",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "orange",
+          "role": "required",
+          "ml": 100
+        },
+        {
+          "ingredient": "grenadine",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange slice"
+        },
+        {
+          "ingredient": "cherry",
+          "role": "garnish",
+          "label": "Cocktail cherry"
+        }
+      ],
+      "method": [
+        "Build tequila and orange juice over ice.",
+        "Slowly pour grenadine down the side so it sinks.",
+        "Garnish; do not stir."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "The modern version comes from a Sausalito bar in the early 1970s and spread worldwide after the Rolling Stones adopted it on tour. Grenadine sinks to form the sunrise."
+    },
+    {
+      "id": "screwdriver",
+      "name": "Screwdriver",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#f4a83a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "vodka",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "orange",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "orange",
+          "role": "garnish",
+          "label": "Orange slice"
+        }
+      ],
+      "method": [
+        "Pour vodka over ice.",
+        "Top with orange juice and stir."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "A mid-20th-century classic; legend says oil workers stirred vodka into their orange juice with a screwdriver."
     },
     {
       "id": "strawberry_vodka_cooler",
@@ -2539,228 +3928,50 @@
       "description": "A house long drink — vodka and strawberry liqueur lifted with lime and soda, made for summer."
     },
     {
-      "id": "godfather",
-      "name": "Godfather",
-      "category": "Spirit-Forward",
-      "glass": "rocks",
-      "technique": "Stirred",
-      "ice": "One large cube",
-      "color": "#a8642a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "scotch",
-          "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "amaretto",
-          "role": "required",
-          "ml": 22.5
-        }
-      ],
-      "method": [
-        "Stir with ice.",
-        "Strain over a large cube in a rocks glass."
-      ],
-      "notes": "Laphroaig makes a very smoky Godfather — reduce to 35 ml and add 10 ml more amaretto if it's too much.",
-      "image": null,
-      "description": "A 1970s product of the amaretto craze, named after the 1972 film. Two ingredients: Scotch and almond liqueur."
-    },
-    {
-      "id": "french_connection",
-      "name": "French Connection",
-      "category": "Spirit-Forward",
-      "glass": "rocks",
-      "technique": "Stirred",
-      "ice": "One large cube",
-      "color": "#b06a2a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "cognac",
-          "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "amaretto",
-          "role": "required",
-          "ml": 22.5
-        }
-      ],
-      "method": [
-        "Stir with ice.",
-        "Strain over a large cube in a rocks glass."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "The Godfather's sibling, with cognac in place of Scotch, named after the 1971 film."
-    },
-    {
-      "id": "jungle_bird",
-      "name": "Jungle Bird",
-      "category": "Spirit-Forward",
-      "glass": "rocks",
-      "technique": "Shaken",
-      "ice": "Cubes",
-      "color": "#c4492e",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "aged_rum",
-          "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "campari",
-          "role": "required",
-          "ml": 22.5
-        },
-        {
-          "ingredient": "pineapple",
-          "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "lime",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "simple_syrup",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "pineapple",
-          "role": "garnish",
-          "label": "Pineapple wedge or fronds"
-        }
-      ],
-      "method": [
-        "Shake all ingredients with ice.",
-        "Strain over fresh ice in a rocks glass.",
-        "Garnish."
-      ],
-      "notes": "Originally made with blackstrap rum. Demerara syrup is better here than plain simple syrup.",
-      "image": null,
-      "description": "Created in 1978 at the Aviary bar of the Kuala Lumpur Hilton. Forgotten for decades, it was revived by the craft-cocktail movement as a bitter tiki classic."
-    },
-    {
-      "id": "penicillin",
-      "name": "Penicillin",
-      "category": "Spirit-Forward",
-      "glass": "rocks",
-      "technique": "Shaken",
-      "ice": "One large cube",
-      "color": "#e0b25a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "irish_whiskey",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "lemon",
-          "role": "required",
-          "ml": 22.5
-        },
-        {
-          "ingredient": "honey_syrup",
-          "role": "required",
-          "ml": 22.5
-        },
-        {
-          "ingredient": "scotch",
-          "role": "required",
-          "ml": 7.5,
-          "label": "Islay scotch float"
-        },
-        {
-          "ingredient": "lemon",
-          "role": "garnish",
-          "label": "Lemon peel"
-        }
-      ],
-      "method": [
-        "Shake whiskey, lemon and honey syrup with ice.",
-        "Strain over a large cube.",
-        "Float the Islay scotch on top."
-      ],
-      "notes": "Adapted: Irish whiskey base and plain honey syrup instead of honey-ginger. Add fresh ginger if you have it.",
-      "image": null,
-      "description": "Created by Sam Ross at Milk & Honey in New York in 2005 and quickly a modern classic: whisky, lemon, honey and ginger with a smoky Islay float."
-    },
-    {
-      "id": "improved_whiskey_cocktail",
-      "name": "Improved Whiskey Cocktail",
-      "category": "Spirit-Forward",
-      "glass": "rocks",
-      "technique": "Stirred",
-      "ice": "One large cube",
-      "color": "#b8702e",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "american_whiskey",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "maraschino",
-          "role": "required",
-          "ml": 5
-        },
-        {
-          "ingredient": "simple_syrup",
-          "role": "required",
-          "ml": 5
-        },
-        {
-          "ingredient": "absinthe",
-          "role": "required",
-          "amount": "2 dashes"
-        },
-        {
-          "ingredient": "angostura",
-          "role": "required",
-          "amount": "2 dashes"
-        },
-        {
-          "ingredient": "lemon",
-          "role": "garnish",
-          "label": "Lemon twist"
-        }
-      ],
-      "method": [
-        "Stir all ingredients with ice.",
-        "Strain over a large cube in a rocks glass.",
-        "Garnish with a lemon twist."
-      ],
-      "notes": "Demerara syrup is better here than plain simple syrup.",
-      "image": null,
-      "description": "In the 1870s, “improving” a basic cocktail meant adding a touch of maraschino and absinthe. This is the whiskey version, a forerunner of the Sazerac style."
-    },
-    {
-      "id": "irish_whiskey_highball",
-      "name": "Irish Whiskey Highball",
+      "id": "bloody_mary",
+      "name": "Bloody Mary",
       "category": "Highballs",
       "glass": "highball",
-      "technique": "Built",
+      "technique": "Rolled",
       "ice": "Cubes",
-      "color": "#e2c27a",
+      "color": "#b8322a",
       "status": "standard",
       "ingredients": [
         {
-          "ingredient": "irish_whiskey",
+          "ingredient": "vodka",
           "role": "required",
           "ml": 50
         },
         {
-          "ingredient": "ginger_ale",
+          "ingredient": "tomato",
           "role": "required",
           "ml": 120
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "worcestershire",
+          "role": "required",
+          "amount": "4 dashes"
+        },
+        {
+          "ingredient": "tabasco",
+          "role": "required",
+          "amount": "3 dashes"
+        },
+        {
+          "ingredient": "salt",
+          "role": "required",
+          "amount": "A pinch"
+        },
+        {
+          "ingredient": "black_pepper",
+          "role": "required",
+          "amount": "A pinch",
+          "label": "Freshly ground black pepper"
         },
         {
           "ingredient": "lemon",
@@ -2769,268 +3980,199 @@
         }
       ],
       "method": [
-        "Fill a highball with ice.",
-        "Add whiskey and top with ginger ale.",
-        "Stir once and garnish."
+        "Add all ingredients to a shaker tin with ice.",
+        "Roll gently between two tins (pour back and forth) rather than shaking, so the tomato juice doesn't froth.",
+        "Strain into an ice-filled highball.",
+        "Garnish with a lemon wedge."
       ],
-      "notes": "Soda water makes a drier version.",
+      "notes": "Adjust the hot sauce and pepper to taste. A celery stick is the classic extra garnish.",
       "image": null,
-      "description": "A simple highball that shows off the smooth, light character of Irish whiskey."
+      "description": "Usually credited to Fernand Petiot at Harry's New York Bar in Paris in the 1920s, then refined with spice at the St. Regis in New York in the 1930s. The classic brunch and hangover drink."
     },
     {
-      "id": "elder_fashioned",
-      "name": "Elder Fashioned",
-      "category": "Spirit-Forward",
-      "glass": "rocks",
-      "technique": "Stirred",
-      "ice": "One large cube",
-      "color": "#e8d79a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "gin",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "elderflower_liqueur",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "orange_bitters",
-          "role": "required",
-          "amount": "2 dashes"
-        },
-        {
-          "ingredient": "orange",
-          "role": "garnish",
-          "label": "Orange twist"
-        }
-      ],
-      "method": [
-        "Stir all ingredients with ice.",
-        "Strain over a large cube.",
-        "Garnish with an orange twist."
-      ],
-      "notes": "The St-Germain gin version.",
-      "image": null,
-      "description": "The Old Fashioned template sweetened with elderflower liqueur instead of sugar — floral, light and very easy to drink."
-    },
-    {
-      "id": "revolver",
-      "name": "Revolver",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Stirred",
-      "ice": "",
-      "color": "#5e2d17",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "american_whiskey",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "coffee_liqueur",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "orange_bitters",
-          "role": "required",
-          "amount": "2 dashes"
-        },
-        {
-          "ingredient": "orange",
-          "role": "garnish",
-          "label": "Flamed orange peel"
-        }
-      ],
-      "method": [
-        "Add all ingredients to a mixing glass with ice.",
-        "Stir for 20–30 seconds until well chilled.",
-        "Strain into a chilled coupe."
-      ],
-      "notes": "Rye adaptation: rye in place of the original high-rye bourbon.",
-      "image": null,
-      "description": "Created by Jon Santer in San Francisco in the mid-2000s. Whiskey, coffee liqueur and orange bitters, finished with a flamed orange peel."
-    },
-    {
-      "id": "west_indian",
-      "name": "West Indian",
-      "category": "Spirit-Forward",
-      "glass": "rocks",
-      "technique": "Built",
+      "id": "bloody_maria",
+      "name": "Bloody Maria",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Rolled",
       "ice": "Cubes",
-      "color": "#d9b878",
+      "color": "#b83a2a",
       "status": "standard",
       "ingredients": [
         {
-          "ingredient": "gin",
+          "ingredient": "tequila",
           "role": "required",
-          "ml": 60
+          "ml": 50
         },
         {
-          "ingredient": "angostura",
+          "ingredient": "tomato",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "worcestershire",
           "role": "required",
           "amount": "4 dashes"
         },
         {
-          "ingredient": "lemon",
-          "role": "required",
-          "ml": 5
-        },
-        {
-          "ingredient": "simple_syrup",
-          "role": "required",
-          "ml": 5
-        }
-      ],
-      "method": [
-        "Add the syrup and bitters to a rocks glass.",
-        "Add the lemon juice and gin.",
-        "Add ice and stir until well chilled."
-      ],
-      "notes": "Built and stirred in the glass, Savoy-style. Originally made with a sugar cube muddled with the bitters; 5 ml syrup replaces it. 5 ml = 1 teaspoon.",
-      "image": null,
-      "description": "An old recipe recorded in the Savoy era: essentially a gin Old Fashioned with a squeeze of lemon, built and stirred in the glass."
-    },
-    {
-      "id": "japanese_cocktail",
-      "name": "Japanese Cocktail",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Stirred",
-      "ice": "",
-      "color": "#c98f4a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "cognac",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "orgeat",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "angostura",
-          "role": "required",
-          "amount": "2 dashes"
-        },
-        {
-          "ingredient": "lemon",
-          "role": "garnish",
-          "label": "Lemon twist"
-        }
-      ],
-      "method": [
-        "Add all ingredients to a mixing glass with ice.",
-        "Stir for 20–30 seconds until well chilled.",
-        "Strain into a chilled coupe."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "One of the cocktails in Jerry Thomas's 1862 guide, probably named in honour of the first Japanese delegation to visit the United States in 1860. Nothing Japanese inside — just cognac, orgeat and bitters."
-    },
-    {
-      "id": "hanky_panky",
-      "name": "Hanky Panky",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Stirred",
-      "ice": "",
-      "color": "#7a2a1a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "gin",
-          "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "sweet_vermouth",
-          "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "fernet",
-          "role": "required",
-          "ml": 7.5
-        },
-        {
-          "ingredient": "orange",
-          "role": "garnish",
-          "label": "Orange twist"
-        }
-      ],
-      "method": [
-        "Add all ingredients to a mixing glass with ice.",
-        "Stir for 20–30 seconds until well chilled.",
-        "Strain into a chilled coupe."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "Created by Ada Coleman, head bartender at the Savoy's American Bar in the early 1900s, for the actor Sir Charles Hawtrey. Fernet gives the sweet Martini a bitter edge."
-    },
-    {
-      "id": "tuxedo",
-      "name": "Tuxedo",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Stirred",
-      "ice": "",
-      "color": "#f0ecd8",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "gin",
-          "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "dry_vermouth",
-          "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "maraschino",
-          "role": "required",
-          "ml": 5
-        },
-        {
-          "ingredient": "absinthe",
-          "role": "required",
-          "amount": "2 dashes"
-        },
-        {
-          "ingredient": "orange_bitters",
+          "ingredient": "tabasco",
           "role": "required",
           "amount": "3 dashes"
         },
         {
-          "ingredient": "cherry",
-          "role": "garnish",
-          "label": "Cocktail cherry"
+          "ingredient": "salt",
+          "role": "required",
+          "amount": "A pinch"
+        },
+        {
+          "ingredient": "black_pepper",
+          "role": "required",
+          "amount": "A pinch",
+          "label": "Freshly ground black pepper"
         },
         {
           "ingredient": "lemon",
           "role": "garnish",
-          "label": "Lemon twist"
+          "label": "Lemon wedge"
         }
       ],
       "method": [
-        "Add all ingredients to a mixing glass with ice.",
-        "Stir for 20–30 seconds until well chilled.",
-        "Strain into a chilled coupe."
+        "Add all ingredients to a shaker tin with ice.",
+        "Roll gently between two tins rather than shaking, so the tomato juice doesn't froth.",
+        "Strain into an ice-filled highball and garnish."
       ],
-      "notes": "This is the Tuxedo No. 2.",
+      "notes": "",
       "image": null,
-      "description": "Named after the Tuxedo Club in upstate New York around the 1880s–90s. A dry Martini dressed up with maraschino, absinthe and orange bitters."
+      "description": "The Bloody Mary with tequila in place of vodka — earthier and spicier."
+    },
+    {
+      "id": "red_snapper",
+      "name": "Red Snapper",
+      "category": "Highballs",
+      "glass": "highball",
+      "technique": "Rolled",
+      "ice": "Cubes",
+      "color": "#bf3a2c",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "gin",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "tomato",
+          "role": "required",
+          "ml": 120
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "worcestershire",
+          "role": "required",
+          "amount": "4 dashes"
+        },
+        {
+          "ingredient": "tabasco",
+          "role": "required",
+          "amount": "3 dashes"
+        },
+        {
+          "ingredient": "salt",
+          "role": "required",
+          "amount": "A pinch"
+        },
+        {
+          "ingredient": "black_pepper",
+          "role": "required",
+          "amount": "A pinch",
+          "label": "Freshly ground black pepper"
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon wedge"
+        }
+      ],
+      "method": [
+        "Add all ingredients to a shaker tin with ice.",
+        "Roll gently between two tins rather than shaking, so the tomato juice doesn't froth.",
+        "Strain into an ice-filled highball and garnish."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "The gin version of the Bloody Mary. Red Snapper was the name used at New York's St. Regis in the 1930s, when “Bloody Mary” was considered too crude."
+    },
+    {
+      "id": "michelada",
+      "name": "Michelada",
+      "category": "Highballs",
+      "glass": "pint",
+      "technique": "Built",
+      "ice": "Cubes",
+      "color": "#b4482a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "lager",
+          "role": "required",
+          "ml": 330
+        },
+        {
+          "ingredient": "lime",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "tomato",
+          "role": "required",
+          "ml": 60
+        },
+        {
+          "ingredient": "tabasco",
+          "role": "required",
+          "amount": "4 dashes"
+        },
+        {
+          "ingredient": "worcestershire",
+          "role": "required",
+          "amount": "3 dashes"
+        },
+        {
+          "ingredient": "black_pepper",
+          "role": "required",
+          "amount": "A pinch",
+          "label": "Freshly ground black pepper"
+        },
+        {
+          "ingredient": "salt",
+          "role": "garnish",
+          "label": "Salt rim"
+        },
+        {
+          "ingredient": "lime",
+          "role": "garnish",
+          "label": "Lime wedge"
+        }
+      ],
+      "method": [
+        "Run a lime wedge around the rim of a pint glass and dip it in salt.",
+        "Add lime juice, tomato juice, hot sauce, Worcestershire and pepper.",
+        "Fill the glass with ice.",
+        "Top slowly with ice-cold beer and stir gently.",
+        "Garnish with a lime wedge."
+      ],
+      "notes": "Use a light Mexican lager. Chili salt or Tajín on the rim adds extra heat.",
+      "image": null,
+      "description": "Mexico's beer cocktail: ice-cold lager with lime, salt and spice. The name is often explained as “mi chela helada” — my cold beer. Versions range from simple lime-and-salt to this savoury tomato style."
     },
     {
       "id": "espresso_martini",
@@ -3181,6 +4323,40 @@
       "description": "Born in the Cayman Islands in the 1970s as a boozy take on a coffee milkshake."
     },
     {
+      "id": "toasted_almond",
+      "name": "Toasted Almond",
+      "category": "Desserts",
+      "glass": "rocks",
+      "technique": "Shaken",
+      "ice": "Cubes",
+      "color": "#c9a27e",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "amaretto",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "coffee_liqueur",
+          "role": "required",
+          "ml": 30
+        },
+        {
+          "ingredient": "cream",
+          "role": "required",
+          "ml": 30
+        }
+      ],
+      "method": [
+        "Shake all ingredients with ice.",
+        "Strain over fresh ice in a rocks glass."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "A creamy after-dinner drink from the 1970s–80s that tastes of almond and coffee — dessert in a glass."
+    },
+    {
       "id": "b_52",
       "name": "B-52",
       "category": "Desserts",
@@ -3214,6 +4390,35 @@
       "notes": "Grand Marnier is traditional; Cointreau layers less cleanly, so pour very slowly.",
       "image": null,
       "description": "A 1970s layered shot, generally credited to Canada and named after the bomber — or the band. Three neat layers of coffee, cream and orange."
+    },
+    {
+      "id": "baby_guinness",
+      "name": "Baby Guinness",
+      "category": "Desserts",
+      "glass": "shot",
+      "technique": "Layered",
+      "ice": "",
+      "color": "#2b1a12",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "coffee_liqueur",
+          "role": "required",
+          "ml": 22.5
+        },
+        {
+          "ingredient": "irish_cream",
+          "role": "required",
+          "ml": 7.5
+        }
+      ],
+      "method": [
+        "Pour coffee liqueur into a stemmed shot glass.",
+        "Gently float Irish cream on top over the back of a bar spoon."
+      ],
+      "notes": "",
+      "image": null,
+      "description": "An Irish pub shot made to look like a tiny pint of stout: dark coffee liqueur with a cream “head”."
     },
     {
       "id": "irish_coffee",
@@ -3264,33 +4469,96 @@
       "description": "Created by chef Joe Sheridan at Foynes airbase in Ireland in the 1940s for chilled transatlantic passengers, and brought to San Francisco's Buena Vista Cafe in 1952."
     },
     {
-      "id": "baby_guinness",
-      "name": "Baby Guinness",
+      "id": "spanish_coffee",
+      "name": "Spanish Coffee",
       "category": "Desserts",
-      "glass": "shot",
-      "technique": "Layered",
-      "ice": "",
-      "color": "#2b1a12",
+      "glass": "cup",
+      "technique": "Built",
+      "ice": "None (hot)",
+      "color": "#4a2c1c",
       "status": "standard",
       "ingredients": [
         {
-          "ingredient": "coffee_liqueur",
+          "ingredient": "aged_rum",
           "role": "required",
-          "ml": 22.5
+          "ml": 25
         },
         {
-          "ingredient": "irish_cream",
+          "ingredient": "orange_liqueur",
           "role": "required",
-          "ml": 7.5
+          "ml": 15
+        },
+        {
+          "ingredient": "coffee_liqueur",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "coffee",
+          "role": "required",
+          "ml": 90,
+          "label": "Hot coffee"
+        },
+        {
+          "ingredient": "cream",
+          "role": "required",
+          "ml": 30,
+          "label": "Lightly whipped cream"
+        },
+        {
+          "ingredient": "nutmeg",
+          "role": "garnish",
+          "label": "Freshly grated nutmeg"
         }
       ],
       "method": [
-        "Pour coffee liqueur into a stemmed shot glass.",
-        "Gently float Irish cream on top over the back of a bar spoon."
+        "Warm the cup with hot water and discard.",
+        "Add rum, orange liqueur and coffee liqueur, then the hot coffee.",
+        "Float the lightly whipped cream and grate nutmeg over the top."
       ],
-      "notes": "",
+      "notes": "Traditionally the rum is flamed with a sugared rim — only if you're confident.",
       "image": null,
-      "description": "An Irish pub shot made to look like a tiny pint of stout: dark coffee liqueur with a cream “head”."
+      "description": "Made famous at Huber's in Portland, Oregon, where it's flamed tableside: rum, orange liqueur, coffee liqueur, hot coffee and cream."
+    },
+    {
+      "id": "hot_toddy",
+      "name": "Hot Toddy",
+      "category": "Desserts",
+      "glass": "cup",
+      "technique": "Built",
+      "ice": "None (hot)",
+      "color": "#e2b25a",
+      "status": "standard",
+      "ingredients": [
+        {
+          "ingredient": "irish_whiskey",
+          "role": "required",
+          "ml": 50
+        },
+        {
+          "ingredient": "honey_syrup",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "lemon",
+          "role": "required",
+          "ml": 15
+        },
+        {
+          "ingredient": "lemon",
+          "role": "garnish",
+          "label": "Lemon wheel"
+        }
+      ],
+      "method": [
+        "Warm the cup with hot water and discard.",
+        "Add whiskey, honey syrup and lemon juice.",
+        "Top with about 100 ml hot (not boiling) water and stir."
+      ],
+      "notes": "Any whiskey or cognac works.",
+      "image": null,
+      "description": "An old remedy for cold nights — spirit, honey, lemon and hot water — with roots in 18th-century Scotland and Ireland."
     },
     {
       "id": "brandy_plush",
@@ -3389,1274 +4657,6 @@
       "notes": "Some versions infuse the Campari with coffee beans instead of using coffee liqueur.",
       "image": null,
       "description": "A modern twist on the Negroni that pairs Campari's bitterness with coffee — rich, dark and perfect after dinner."
-    },
-    {
-      "id": "boulevardier",
-      "name": "Boulevardier",
-      "category": "Spirit-Forward",
-      "glass": "rocks",
-      "technique": "Stirred",
-      "ice": "One large cube",
-      "color": "#8e2a1c",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "american_whiskey",
-          "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "campari",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "sweet_vermouth",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "orange",
-          "role": "garnish",
-          "label": "Orange peel"
-        }
-      ],
-      "method": [
-        "Stir all ingredients with ice.",
-        "Strain over a large cube in a rocks glass."
-      ],
-      "notes": "Bourbon is traditional; rye makes it spicier.",
-      "image": null,
-      "description": "Created in 1920s Paris and named after Erskine Gwynne's magazine for expatriates — a Negroni with whiskey in place of gin."
-    },
-    {
-      "id": "old_pal",
-      "name": "Old Pal",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Stirred",
-      "ice": "",
-      "color": "#b4482a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "american_whiskey",
-          "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "campari",
-          "role": "required",
-          "ml": 22.5
-        },
-        {
-          "ingredient": "dry_vermouth",
-          "role": "required",
-          "ml": 22.5
-        },
-        {
-          "ingredient": "lemon",
-          "role": "garnish",
-          "label": "Lemon twist"
-        }
-      ],
-      "method": [
-        "Add all ingredients to a mixing glass with ice.",
-        "Stir for 20–30 seconds until well chilled.",
-        "Strain into a chilled coupe."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "From Harry MacElhone's 1922 book, credited to a Paris sportswriter. A drier, sharper cousin of the Boulevardier made with dry vermouth."
-    },
-    {
-      "id": "rob_roy",
-      "name": "Rob Roy",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Stirred",
-      "ice": "",
-      "color": "#9a4a22",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "scotch",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "sweet_vermouth",
-          "role": "required",
-          "ml": 25
-        },
-        {
-          "ingredient": "angostura",
-          "role": "required",
-          "amount": "2 dashes"
-        },
-        {
-          "ingredient": "cherry",
-          "role": "garnish",
-          "label": "Cocktail cherry"
-        }
-      ],
-      "method": [
-        "Add all ingredients to a mixing glass with ice.",
-        "Stir for 20–30 seconds until well chilled.",
-        "Strain into a chilled coupe."
-      ],
-      "notes": "Laphroaig makes a very smoky Rob Roy — a blended Scotch is the usual choice.",
-      "image": null,
-      "description": "Created in New York in 1894 for an operetta named after the Scottish folk hero: a Manhattan made with Scotch."
-    },
-    {
-      "id": "gold_rush",
-      "name": "Gold Rush",
-      "category": "Spirit-Forward",
-      "glass": "rocks",
-      "technique": "Shaken",
-      "ice": "One large cube",
-      "color": "#e4b45a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "american_whiskey",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "lemon",
-          "role": "required",
-          "ml": 22.5
-        },
-        {
-          "ingredient": "honey_syrup",
-          "role": "required",
-          "ml": 22.5
-        }
-      ],
-      "method": [
-        "Shake all ingredients hard with ice.",
-        "Strain over a large cube in a rocks glass."
-      ],
-      "notes": "Bourbon is the original base.",
-      "image": null,
-      "description": "A modern classic from New York's Milk & Honey in the early 2000s — essentially a Whiskey Sour sweetened with honey."
-    },
-    {
-      "id": "ward_eight",
-      "name": "Ward Eight",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Shaken",
-      "ice": "",
-      "color": "#d8643a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "american_whiskey",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "lemon",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "orange",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "grenadine",
-          "role": "required",
-          "ml": 7.5
-        },
-        {
-          "ingredient": "cherry",
-          "role": "garnish",
-          "label": "Cocktail cherry"
-        }
-      ],
-      "method": [
-        "Add all ingredients to a shaker with ice.",
-        "Shake hard for 10–12 seconds.",
-        "Double-strain into a chilled coupe."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "Boston, 1898, named after the city's Ward 8 political district. A rye sour brightened with orange and grenadine."
-    },
-    {
-      "id": "white_lady",
-      "name": "White Lady",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Shaken",
-      "ice": "",
-      "color": "#f2ecd6",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "gin",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "orange_liqueur",
-          "role": "required",
-          "ml": 25
-        },
-        {
-          "ingredient": "lemon",
-          "role": "required",
-          "ml": 20
-        },
-        {
-          "ingredient": "egg",
-          "role": "optional",
-          "ml": 15,
-          "label": "Egg white (half an egg)"
-        },
-        {
-          "ingredient": "lemon",
-          "role": "garnish",
-          "label": "Lemon twist"
-        }
-      ],
-      "method": [
-        "Dry-shake all ingredients without ice if using egg white.",
-        "Add ice and shake hard.",
-        "Double-strain into a chilled coupe."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "Credited to Harry MacElhone and refined by Harry Craddock at the Savoy in the 1920s–30s — a gin Sidecar, sometimes shaken with egg white."
-    },
-    {
-      "id": "gimlet",
-      "name": "Gimlet",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Shaken",
-      "ice": "",
-      "color": "#e6edc4",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "gin",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "lime",
-          "role": "required",
-          "ml": 20
-        },
-        {
-          "ingredient": "simple_syrup",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "lime",
-          "role": "garnish",
-          "label": "Lime wheel"
-        }
-      ],
-      "method": [
-        "Add all ingredients to a shaker with ice.",
-        "Shake hard for 10–12 seconds.",
-        "Double-strain into a chilled coupe."
-      ],
-      "notes": "The original used sweetened lime cordial; fresh lime and syrup make it brighter.",
-      "image": null,
-      "description": "Born in the British Royal Navy, where lime fought scurvy and gin made it go down easier. Originally made with sweetened lime cordial."
-    },
-    {
-      "id": "southside",
-      "name": "Southside",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Shaken",
-      "ice": "",
-      "color": "#dbe8c4",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "gin",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "lemon",
-          "role": "required",
-          "ml": 25
-        },
-        {
-          "ingredient": "simple_syrup",
-          "role": "required",
-          "ml": 20
-        },
-        {
-          "ingredient": "mint",
-          "role": "required",
-          "amount": "6–8 leaves",
-          "label": "Fresh mint leaves"
-        },
-        {
-          "ingredient": "mint",
-          "role": "garnish",
-          "label": "Mint leaf"
-        }
-      ],
-      "method": [
-        "Shake all ingredients hard with ice.",
-        "Double-strain into a chilled coupe.",
-        "Float a mint leaf on top."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "A Prohibition-era gin sour with fresh mint, linked to Chicago's South Side and New York's 21 Club."
-    },
-    {
-      "id": "bronx",
-      "name": "Bronx",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Shaken",
-      "ice": "",
-      "color": "#e2984a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "gin",
-          "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "sweet_vermouth",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "dry_vermouth",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "orange",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "orange",
-          "role": "garnish",
-          "label": "Orange twist"
-        }
-      ],
-      "method": [
-        "Add all ingredients to a shaker with ice.",
-        "Shake hard for 10–12 seconds.",
-        "Double-strain into a chilled coupe."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "Created in New York around 1900 and named after the borough. A Perfect Martini with orange juice, hugely popular before Prohibition."
-    },
-    {
-      "id": "dirty_martini",
-      "name": "Dirty Martini",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Stirred",
-      "ice": "",
-      "color": "#e9e4c8",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "gin",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "dry_vermouth",
-          "role": "required",
-          "ml": 10
-        },
-        {
-          "ingredient": "olive",
-          "role": "required",
-          "ml": 15,
-          "label": "Olive brine"
-        },
-        {
-          "ingredient": "olive",
-          "role": "garnish",
-          "label": "Olives"
-        }
-      ],
-      "method": [
-        "Add all ingredients to a mixing glass with ice.",
-        "Stir for 20–30 seconds until well chilled.",
-        "Strain into a chilled coupe."
-      ],
-      "notes": "More or less brine to taste.",
-      "image": null,
-      "description": "A Martini made savoury with a splash of olive brine; around since the early 1900s and fashionable again from the 1990s."
-    },
-    {
-      "id": "el_presidente",
-      "name": "El Presidente",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Stirred",
-      "ice": "",
-      "color": "#d9824a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "white_rum",
-          "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "dry_vermouth",
-          "role": "required",
-          "ml": 22.5
-        },
-        {
-          "ingredient": "orange_liqueur",
-          "role": "required",
-          "ml": 7.5
-        },
-        {
-          "ingredient": "grenadine",
-          "role": "required",
-          "ml": 5
-        },
-        {
-          "ingredient": "orange",
-          "role": "garnish",
-          "label": "Orange twist"
-        }
-      ],
-      "method": [
-        "Add all ingredients to a mixing glass with ice.",
-        "Stir for 20–30 seconds until well chilled.",
-        "Strain into a chilled coupe."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "A Cuban classic popular with Americans in Prohibition-era Havana and named after a Cuban president: rum, dry vermouth, orange liqueur and grenadine."
-    },
-    {
-      "id": "strawberry_daiquiri",
-      "name": "Strawberry Daiquiri",
-      "category": "Spirit-Forward",
-      "glass": "coupe",
-      "technique": "Shaken",
-      "ice": "",
-      "color": "#e6606a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "white_rum",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "strawberry_liqueur",
-          "role": "required",
-          "ml": 20
-        },
-        {
-          "ingredient": "lime",
-          "role": "required",
-          "ml": 25
-        },
-        {
-          "ingredient": "simple_syrup",
-          "role": "required",
-          "ml": 10
-        },
-        {
-          "ingredient": "lime",
-          "role": "garnish",
-          "label": "Lime wheel"
-        }
-      ],
-      "method": [
-        "Add all ingredients to a shaker with ice.",
-        "Shake hard for 10–12 seconds.",
-        "Double-strain into a chilled coupe."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "The fruity cousin of the Daiquiri. Here strawberry liqueur brings the fruit without a blender."
-    },
-    {
-      "id": "kingston_negroni",
-      "name": "Kingston Negroni",
-      "category": "Spirit-Forward",
-      "glass": "rocks",
-      "technique": "Stirred",
-      "ice": "One large cube",
-      "color": "#a33a22",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "aged_rum",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "campari",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "sweet_vermouth",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "orange",
-          "role": "garnish",
-          "label": "Orange peel"
-        }
-      ],
-      "method": [
-        "Stir all ingredients with ice.",
-        "Strain over a large cube in a rocks glass."
-      ],
-      "notes": "Originally made with funky Jamaican rum.",
-      "image": null,
-      "description": "A rum Negroni made famous at New York's Death & Co with funky Jamaican rum."
-    },
-    {
-      "id": "godmother",
-      "name": "Godmother",
-      "category": "Spirit-Forward",
-      "glass": "rocks",
-      "technique": "Stirred",
-      "ice": "One large cube",
-      "color": "#e8c58a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "vodka",
-          "role": "required",
-          "ml": 45
-        },
-        {
-          "ingredient": "amaretto",
-          "role": "required",
-          "ml": 22.5
-        }
-      ],
-      "method": [
-        "Stir all ingredients with ice.",
-        "Strain over a large cube in a rocks glass."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "The Godfather's 1970s vodka sibling: simply vodka and amaretto."
-    },
-    {
-      "id": "mojito",
-      "name": "Mojito",
-      "category": "Highballs",
-      "glass": "highball",
-      "technique": "Built",
-      "ice": "Crushed",
-      "color": "#e3ead0",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "white_rum",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "lime",
-          "role": "required",
-          "ml": 25
-        },
-        {
-          "ingredient": "simple_syrup",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "mint",
-          "role": "required",
-          "amount": "8–10 leaves",
-          "label": "Fresh mint leaves"
-        },
-        {
-          "ingredient": "soda",
-          "role": "required",
-          "ml": 60,
-          "label": "Soda water, to top"
-        },
-        {
-          "ingredient": "mint",
-          "role": "garnish",
-          "label": "Mint sprig"
-        }
-      ],
-      "method": [
-        "Gently press the mint with the syrup and lime juice in a highball.",
-        "Add the rum and fill with crushed ice.",
-        "Top with soda, stir from the bottom and garnish with a mint sprig."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "Cuba's classic highball of rum, lime, sugar, mint and soda, with roots in 19th-century Havana and famously served at La Bodeguita del Medio."
-    },
-    {
-      "id": "negroni_sbagliato",
-      "name": "Negroni Sbagliato",
-      "category": "Highballs",
-      "glass": "wine",
-      "technique": "Built",
-      "ice": "Cubes",
-      "color": "#c43a2c",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "campari",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "sweet_vermouth",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "sparkling_wine",
-          "role": "required",
-          "ml": 90
-        },
-        {
-          "ingredient": "orange",
-          "role": "garnish",
-          "label": "Orange slice"
-        }
-      ],
-      "method": [
-        "Fill a wine glass with ice.",
-        "Add Campari and vermouth.",
-        "Top with sparkling wine and stir gently."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "“Sbagliato” means “mistaken”: at Milan's Bar Basso in the late 1960s, sparkling wine reportedly went in instead of gin."
-    },
-    {
-      "id": "planters_punch",
-      "name": "Planter's Punch",
-      "category": "Highballs",
-      "glass": "highball",
-      "technique": "Shaken & topped",
-      "ice": "Crushed",
-      "color": "#c8582e",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "aged_rum",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "lime",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "simple_syrup",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "grenadine",
-          "role": "required",
-          "ml": 7.5
-        },
-        {
-          "ingredient": "angostura",
-          "role": "required",
-          "amount": "3 dashes"
-        },
-        {
-          "ingredient": "soda",
-          "role": "required",
-          "ml": 60
-        },
-        {
-          "ingredient": "orange",
-          "role": "garnish",
-          "label": "Orange slice"
-        },
-        {
-          "ingredient": "cherry",
-          "role": "garnish",
-          "label": "Cocktail cherry"
-        }
-      ],
-      "method": [
-        "Shake rum, lime, syrup, grenadine and bitters with ice.",
-        "Strain into a highball filled with crushed ice.",
-        "Top with soda and garnish."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "A Jamaican classic from the 1800s, built on the old rhyme “one of sour, two of sweet, three of strong, four of weak”."
-    },
-    {
-      "id": "ranch_water",
-      "name": "Ranch Water",
-      "category": "Highballs",
-      "glass": "highball",
-      "technique": "Built",
-      "ice": "Cubes",
-      "color": "#eef2e4",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "tequila",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "lime",
-          "role": "required",
-          "ml": 20
-        },
-        {
-          "ingredient": "soda",
-          "role": "required",
-          "ml": 150
-        },
-        {
-          "ingredient": "lime",
-          "role": "garnish",
-          "label": "Lime wedge"
-        }
-      ],
-      "method": [
-        "Fill a highball with ice.",
-        "Add tequila and lime juice.",
-        "Top with very cold sparkling water."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "A West Texas favourite: tequila, lime and plenty of sparkling water — light, dry and very refreshing."
-    },
-    {
-      "id": "horses_neck",
-      "name": "Horse's Neck",
-      "category": "Highballs",
-      "glass": "highball",
-      "technique": "Built",
-      "ice": "Cubes",
-      "color": "#d9a65a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "cognac",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "ginger_ale",
-          "role": "required",
-          "ml": 150
-        },
-        {
-          "ingredient": "angostura",
-          "role": "required",
-          "amount": "2 dashes"
-        },
-        {
-          "ingredient": "lemon",
-          "role": "garnish",
-          "label": "Long spiral of lemon peel"
-        }
-      ],
-      "method": [
-        "Hang a long spiral of lemon peel inside a highball, curling over the rim.",
-        "Fill with ice, add cognac and bitters.",
-        "Top with ginger ale."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "Started in the 1890s as ginger ale with a long lemon peel; the spirit came later. The peel curling over the rim is the horse's neck."
-    },
-    {
-      "id": "mimosa",
-      "name": "Mimosa",
-      "category": "Highballs",
-      "glass": "wine",
-      "technique": "Built",
-      "ice": "None",
-      "color": "#f3b54a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "orange",
-          "role": "required",
-          "ml": 75,
-          "label": "Fresh orange juice"
-        },
-        {
-          "ingredient": "sparkling_wine",
-          "role": "required",
-          "ml": 75
-        }
-      ],
-      "method": [
-        "Pour chilled orange juice into a wine glass.",
-        "Top slowly with chilled sparkling wine."
-      ],
-      "notes": "Fresh-squeezed juice makes all the difference.",
-      "image": null,
-      "description": "Credited to Frank Meier at the Ritz in Paris in 1925: equal parts sparkling wine and orange juice, the brunch staple."
-    },
-    {
-      "id": "fernet_con_coca",
-      "name": "Fernet con Coca",
-      "category": "Highballs",
-      "glass": "highball",
-      "technique": "Built",
-      "ice": "Cubes",
-      "color": "#2e1a12",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "fernet",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "cola",
-          "role": "required",
-          "ml": 150
-        }
-      ],
-      "method": [
-        "Fill a highball with ice.",
-        "Add Fernet, then pour cola slowly down the side (it foams).",
-        "Stir once."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "Argentina's national drink, especially beloved in Córdoba — bitter Fernet softened with cola."
-    },
-    {
-      "id": "kentucky_mule",
-      "name": "Kentucky Mule",
-      "category": "Highballs",
-      "glass": "mug",
-      "technique": "Built",
-      "ice": "Cubes",
-      "color": "#c9934a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "american_whiskey",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "lime",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "ginger_beer",
-          "role": "required",
-          "ml": 120
-        },
-        {
-          "ingredient": "lime",
-          "role": "garnish",
-          "label": "Lime wedge"
-        },
-        {
-          "ingredient": "mint",
-          "role": "garnish",
-          "label": "Mint sprig"
-        }
-      ],
-      "method": [
-        "Fill a copper mug with ice.",
-        "Add whiskey and lime juice.",
-        "Top with ginger beer and stir gently."
-      ],
-      "notes": "Bourbon is traditional.",
-      "image": null,
-      "description": "The Moscow Mule made with American whiskey: spicy ginger beer meets whiskey's caramel and spice."
-    },
-    {
-      "id": "irish_mule",
-      "name": "Irish Mule",
-      "category": "Highballs",
-      "glass": "mug",
-      "technique": "Built",
-      "ice": "Cubes",
-      "color": "#d4b06a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "irish_whiskey",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "lime",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "ginger_beer",
-          "role": "required",
-          "ml": 120
-        },
-        {
-          "ingredient": "lime",
-          "role": "garnish",
-          "label": "Lime wedge"
-        }
-      ],
-      "method": [
-        "Fill a copper mug with ice.",
-        "Add whiskey and lime juice.",
-        "Top with ginger beer and stir gently."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "The Mule with Irish whiskey — softer and smoother than the vodka original."
-    },
-    {
-      "id": "mexican_mule",
-      "name": "Mexican Mule",
-      "category": "Highballs",
-      "glass": "mug",
-      "technique": "Built",
-      "ice": "Cubes",
-      "color": "#e3d79e",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "tequila",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "lime",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "ginger_beer",
-          "role": "required",
-          "ml": 120
-        },
-        {
-          "ingredient": "lime",
-          "role": "garnish",
-          "label": "Lime wedge"
-        }
-      ],
-      "method": [
-        "Fill a copper mug with ice.",
-        "Add tequila and lime juice.",
-        "Top with ginger beer and stir gently."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "The Mule with tequila; lime and ginger suit agave perfectly."
-    },
-    {
-      "id": "death_in_the_afternoon",
-      "name": "Death in the Afternoon",
-      "category": "Highballs",
-      "glass": "coupe",
-      "technique": "Built",
-      "ice": "None",
-      "color": "#e3ead2",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "absinthe",
-          "role": "required",
-          "ml": 20
-        },
-        {
-          "ingredient": "sparkling_wine",
-          "role": "required",
-          "ml": 120
-        }
-      ],
-      "method": [
-        "Pour absinthe into a chilled coupe.",
-        "Slowly top with ice-cold sparkling wine until it turns milky."
-      ],
-      "notes": "Potent — sip slowly.",
-      "image": null,
-      "description": "Ernest Hemingway's contribution to a 1935 celebrity cocktail book: absinthe topped with chilled Champagne until it turns opalescent."
-    },
-    {
-      "id": "bloody_maria",
-      "name": "Bloody Maria",
-      "category": "Highballs",
-      "glass": "highball",
-      "technique": "Rolled",
-      "ice": "Cubes",
-      "color": "#b83a2a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "tequila",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "tomato",
-          "role": "required",
-          "ml": 120
-        },
-        {
-          "ingredient": "lemon",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "worcestershire",
-          "role": "required",
-          "amount": "4 dashes"
-        },
-        {
-          "ingredient": "tabasco",
-          "role": "required",
-          "amount": "3 dashes"
-        },
-        {
-          "ingredient": "salt",
-          "role": "required",
-          "amount": "A pinch"
-        },
-        {
-          "ingredient": "black_pepper",
-          "role": "required",
-          "amount": "A pinch",
-          "label": "Freshly ground black pepper"
-        },
-        {
-          "ingredient": "lemon",
-          "role": "garnish",
-          "label": "Lemon wedge"
-        }
-      ],
-      "method": [
-        "Add all ingredients to a shaker tin with ice.",
-        "Roll gently between two tins rather than shaking, so the tomato juice doesn't froth.",
-        "Strain into an ice-filled highball and garnish."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "The Bloody Mary with tequila in place of vodka — earthier and spicier."
-    },
-    {
-      "id": "red_snapper",
-      "name": "Red Snapper",
-      "category": "Highballs",
-      "glass": "highball",
-      "technique": "Rolled",
-      "ice": "Cubes",
-      "color": "#bf3a2c",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "gin",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "tomato",
-          "role": "required",
-          "ml": 120
-        },
-        {
-          "ingredient": "lemon",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "worcestershire",
-          "role": "required",
-          "amount": "4 dashes"
-        },
-        {
-          "ingredient": "tabasco",
-          "role": "required",
-          "amount": "3 dashes"
-        },
-        {
-          "ingredient": "salt",
-          "role": "required",
-          "amount": "A pinch"
-        },
-        {
-          "ingredient": "black_pepper",
-          "role": "required",
-          "amount": "A pinch",
-          "label": "Freshly ground black pepper"
-        },
-        {
-          "ingredient": "lemon",
-          "role": "garnish",
-          "label": "Lemon wedge"
-        }
-      ],
-      "method": [
-        "Add all ingredients to a shaker tin with ice.",
-        "Roll gently between two tins rather than shaking, so the tomato juice doesn't froth.",
-        "Strain into an ice-filled highball and garnish."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "The gin version of the Bloody Mary. Red Snapper was the name used at New York's St. Regis in the 1930s, when “Bloody Mary” was considered too crude."
-    },
-    {
-      "id": "spanish_coffee",
-      "name": "Spanish Coffee",
-      "category": "Desserts",
-      "glass": "cup",
-      "technique": "Built",
-      "ice": "None (hot)",
-      "color": "#4a2c1c",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "aged_rum",
-          "role": "required",
-          "ml": 25
-        },
-        {
-          "ingredient": "orange_liqueur",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "coffee_liqueur",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "coffee",
-          "role": "required",
-          "ml": 90,
-          "label": "Hot coffee"
-        },
-        {
-          "ingredient": "cream",
-          "role": "required",
-          "ml": 30,
-          "label": "Lightly whipped cream"
-        },
-        {
-          "ingredient": "nutmeg",
-          "role": "garnish",
-          "label": "Freshly grated nutmeg"
-        }
-      ],
-      "method": [
-        "Warm the cup with hot water and discard.",
-        "Add rum, orange liqueur and coffee liqueur, then the hot coffee.",
-        "Float the lightly whipped cream and grate nutmeg over the top."
-      ],
-      "notes": "Traditionally the rum is flamed with a sugared rim — only if you're confident.",
-      "image": null,
-      "description": "Made famous at Huber's in Portland, Oregon, where it's flamed tableside: rum, orange liqueur, coffee liqueur, hot coffee and cream."
-    },
-    {
-      "id": "toasted_almond",
-      "name": "Toasted Almond",
-      "category": "Desserts",
-      "glass": "rocks",
-      "technique": "Shaken",
-      "ice": "Cubes",
-      "color": "#c9a27e",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "amaretto",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "coffee_liqueur",
-          "role": "required",
-          "ml": 30
-        },
-        {
-          "ingredient": "cream",
-          "role": "required",
-          "ml": 30
-        }
-      ],
-      "method": [
-        "Shake all ingredients with ice.",
-        "Strain over fresh ice in a rocks glass."
-      ],
-      "notes": "",
-      "image": null,
-      "description": "A creamy after-dinner drink from the 1970s–80s that tastes of almond and coffee — dessert in a glass."
-    },
-    {
-      "id": "hot_toddy",
-      "name": "Hot Toddy",
-      "category": "Desserts",
-      "glass": "cup",
-      "technique": "Built",
-      "ice": "None (hot)",
-      "color": "#e2b25a",
-      "status": "standard",
-      "ingredients": [
-        {
-          "ingredient": "irish_whiskey",
-          "role": "required",
-          "ml": 50
-        },
-        {
-          "ingredient": "honey_syrup",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "lemon",
-          "role": "required",
-          "ml": 15
-        },
-        {
-          "ingredient": "lemon",
-          "role": "garnish",
-          "label": "Lemon wheel"
-        }
-      ],
-      "method": [
-        "Warm the cup with hot water and discard.",
-        "Add whiskey, honey syrup and lemon juice.",
-        "Top with about 100 ml hot (not boiling) water and stir."
-      ],
-      "notes": "Any whiskey or cognac works.",
-      "image": null,
-      "description": "An old remedy for cold nights — spirit, honey, lemon and hot water — with roots in 18th-century Scotland and Ireland."
     },
     {
       "id": "japanese_coffee_cocktail",

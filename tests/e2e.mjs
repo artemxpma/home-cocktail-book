@@ -148,7 +148,7 @@ await step("made star: toggle in recipe when connected, saved to GitHub, shown o
   assert.ok(gh.read(PATH).made.includes("mojito"));
   await page.keyboard.press("Escape");
   await page.goto(BASE + "#/menu");
-  await page.waitForSelector('a[href="#/cocktail/mojito"] .made-star');
+  await page.waitForSelector('a[href="#/cocktail/mojito"] .made-badge');
   await page.goto(BASE + "#/inventory");
   await page.waitForSelector('[data-toggle="lime"]');
 });

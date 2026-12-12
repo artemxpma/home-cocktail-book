@@ -174,7 +174,7 @@ function updateMenu() {
   const list = $("#menuList");
   if (!list) return;
   const n = counts();
-  $("#menuSummary").innerHTML = `<span class="big">${n.available}</span> of ${n.available + n.missing} cocktails ready to make with what's on the shelf · <span class="made-star">★</span> ${store.madeCount} made${n.pending ? ` · ${n.pending} recipes to confirm` : ""}`;
+  $("#menuSummary").innerHTML = `<span class="big">${n.available}</span> of ${n.available + n.missing} cocktails ready to make with what's on the shelf · <span class="made-mark">★</span> ${store.madeCount} made${n.pending ? ` · ${n.pending} recipes to confirm` : ""}`;
   const { q, category } = ui.menu;
   const catOrder = new Map(store.catalogue.categories.map((c, i) => [c, i]));
   const matches = store.catalogue.cocktails.filter((c) =>
@@ -190,13 +190,11 @@ function updateMenu() {
     if (items.length) html += section(cat, items);
   }
   // Not makeable right now (missing ingredients, then recipes still to record): greyed, at the bottom.
-  const rank = (c) => {
-    const r = store.results.get(c.id);
-    return r.status === "pending" ? 1000 : r.missingRequired.length;
-  };
+  // Same order as the menu above: by category, then family, so similar drinks stay together.
+  const pos = new Map(store.catalogue.cocktails.map((c, i) => [c.id, i]));
   const unavailable = matches
     .filter((c) => store.results.get(c.id).status !== "available")
-    .sort((a, b) => rank(a) - rank(b) || catOrder.get(a.category) - catOrder.get(b.category) || a.name.localeCompare(b.name));
+    .sort((a, b) => catOrder.get(a.category) - catOrder.get(b.category) || pos.get(a.id) - pos.get(b.id));
   if (unavailable.length) html += section("Not available right now", unavailable, "menu-section-unavailable");
   list.innerHTML = html || `<p class="empty">No cocktails match. <button type="button" class="link" id="clearMenu">Clear filters</button></p>`;
   $("#clearMenu")?.addEventListener("click", () => { Object.assign(ui.menu, { q: "", category: "all" }); renderMenu($("#main")); });
@@ -206,10 +204,11 @@ function card(c, note = "") {
   const r = store.results.get(c.id);
   const mains = c.status === "pending" ? ["Recipe not yet recorded"] : mainIngredients(c, store.index);
   return `<a class="card status-${r.status}" href="#/cocktail/${h(c.id)}">
+    ${store.isMade(c.id) ? `<span class="made-badge" title="Made before" aria-label="Made before">★</span>` : ""}
     <div class="card-visual">${visual(c)}</div>
     <div class="card-body">
       <p class="card-cat">${h(c.category)}${note ? ` <span class="tag-opt">${h(note)}</span>` : ""}</p>
-      <h3 class="card-title">${h(c.name)}${store.isMade(c.id) ? ` <span class="made-star" title="Made before" aria-label="Made before">★</span>` : ""}</h3>
+      <h3 class="card-title">${h(c.name)}</h3>
       <p class="card-ings">${mains.map(h).join(" <span class=\"sep\">·</span> ")}</p>
       <div class="card-foot">${statusChip(c, r)}</div>
     </div></a>`;
@@ -472,8 +471,7 @@ function updateIngredient() {
     ? `<header class="section-head"><h2>${stocks.length > 1 ? "On the shelf" : "In stock"}</h2><span class="rule" aria-hidden="true"></span></header>${stocks.map(invRow).join("")}`
     : "";
   const used = cocktailsUsing(ingId);
-  const rank = ({ c }) => { const r = store.results.get(c.id); return r.status === "available" ? -1 : r.status === "pending" ? 1000 : r.missingRequired.length; };
-  used.sort((a, b) => rank(a) - rank(b) || a.c.name.localeCompare(b.c.name));
+  // cocktailsUsing() follows catalogue order, so related drinks stay together.
   const ready = used.filter(({ c }) => store.results.get(c.id).status === "available");
   const notReady = used.filter(({ c }) => store.results.get(c.id).status !== "available");
   const section = (title, items, cls = "") => items.length ? `<section class="menu-section ${cls}">

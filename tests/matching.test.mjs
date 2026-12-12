@@ -52,6 +52,17 @@ test("every cocktail has a short description", () => {
   for (const c of catalogue.cocktails) assert.ok(typeof c.description === "string" && c.description.length > 40, c.id);
 });
 
+test("similar cocktails sit next to each other", () => {
+  const ids = catalogue.cocktails.map((c) => c.id);
+  const runs = [["martini", "dirty_martini", "martinez"], ["negroni", "kingston_negroni", "boulevardier", "old_pal"],
+    ["moscow_mule", "kentucky_mule", "irish_mule", "mexican_mule"], ["bloody_mary", "bloody_maria", "red_snapper"],
+    ["daiquiri", "strawberry_daiquiri"], ["black_russian", "white_russian"], ["godfather", "godmother", "french_connection"]];
+  for (const run of runs) {
+    const at = ids.indexOf(run[0]);
+    assert.deepEqual(ids.slice(at, at + run.length), run, run.join(" → "));
+  }
+});
+
 test("every recipe uses ml or a named small measure, and generic ingredients only", () => {
   const brands = /beefeater|monkey|absolut|russian standard|planteray|havana|olmeca|jameson|bulleit|laphroaig|hennessy|disaronno|kahl|baileys|xuxu/i;
   for (const c of catalogue.cocktails) {
