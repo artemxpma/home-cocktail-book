@@ -487,6 +487,25 @@
       ]
     },
     {
+      "id": "cinnamon",
+      "name": "Cinnamon",
+      "recipeName": "Cinnamon",
+      "aliases": [
+        "Cinnamon stick",
+        "Cinnamon sticks",
+        "Ground cinnamon"
+      ]
+    },
+    {
+      "id": "vanilla",
+      "name": "Vanilla Extract",
+      "recipeName": "Vanilla extract",
+      "aliases": [
+        "Vanilla",
+        "Vanilla essence"
+      ]
+    },
+    {
       "id": "cherry",
       "name": "Cocktail Cherries",
       "recipeName": "Cocktail cherry",
@@ -926,6 +945,20 @@
       "section": "non_alcoholic",
       "category": "Other ingredients",
       "provides": "nutmeg"
+    },
+    {
+      "id": "cinnamon",
+      "name": "Cinnamon",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "cinnamon"
+    },
+    {
+      "id": "vanilla",
+      "name": "Vanilla Extract",
+      "section": "non_alcoholic",
+      "category": "Other ingredients",
+      "provides": "vanilla"
     },
     {
       "id": "cherry",
@@ -4600,14 +4633,26 @@
           "label": "Hot strong black tea"
         },
         {
-          "ingredient": "honey_syrup",
+          "ingredient": "simple_syrup",
           "role": "required",
-          "ml": 15
+          "ml": 15,
+          "label": "Demerara syrup"
         },
         {
           "ingredient": "lemon",
           "role": "required",
           "ml": 15
+        },
+        {
+          "ingredient": "vanilla",
+          "role": "required",
+          "amount": "2–3 drops"
+        },
+        {
+          "ingredient": "cinnamon",
+          "role": "required",
+          "amount": "1 stick",
+          "label": "Cinnamon stick"
         },
         {
           "ingredient": "lemon",
@@ -4617,10 +4662,10 @@
       ],
       "method": [
         "Warm the cup with hot water and discard.",
-        "Add rum, honey syrup and lemon juice.",
-        "Top with the hot tea, stir and garnish with a lemon wheel."
+        "Add rum, demerara syrup, lemon juice and vanilla extract.",
+        "Top with the hot tea, add the cinnamon stick and stir with it; garnish with a lemon wheel."
       ],
-      "notes": "Made with tea and without cloves. Brew the tea strong (about 4 minutes) so it holds up to the rum; honey or sugar to taste.",
+      "notes": "Made with tea and without cloves. Brew the tea strong (about 4 minutes) so it holds up to the rum. Go easy on the vanilla — a few drops is plenty.",
       "image": null,
       "description": "Named after Admiral Edward Vernon, “Old Grog”, who in 1740 ordered the Royal Navy's rum ration cut with water, citrus and sugar. Hot tea in place of the water makes it a winter warmer."
     },

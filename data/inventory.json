@@ -381,6 +381,20 @@
       "quantity": null
     },
     {
+      "id": "cinnamon",
+      "name": "Cinnamon",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
+      "id": "vanilla",
+      "name": "Vanilla Extract",
+      "available": true,
+      "confirmed": true,
+      "quantity": null
+    },
+    {
       "id": "cherry",
       "name": "Cocktail Cherries",
       "available": true,
