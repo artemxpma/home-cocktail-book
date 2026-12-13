@@ -311,6 +311,13 @@
       "quantity": null
     },
     {
+      "id": "tea",
+      "name": "Black Tea",
+      "available": false,
+      "confirmed": false,
+      "quantity": null
+    },
+    {
       "id": "cream",
       "name": "Cream",
       "available": true,
