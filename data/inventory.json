@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T18:35:50.463Z",
+  "updatedAt": "2026-12-13T18:35:53.289Z",
   "items": [
     {
       "id": "absolut",
@@ -236,7 +236,7 @@
     {
       "id": "simple_syrup",
       "name": "Simple / Demerara Syrup",
-      "available": false,
+      "available": true,
       "confirmed": true,
       "quantity": null
     },
