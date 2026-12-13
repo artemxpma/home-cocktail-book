@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T21:13:58.988Z",
+  "updatedAt": "2026-12-13T21:16:56.337Z",
   "items": [
     {
       "id": "absolut",
@@ -435,6 +435,7 @@
     "gin_and_tonic": 2,
     "gin_gin_highball": 2,
     "gin_sour": 2,
+    "grog": 3,
     "hanky_panky": 2,
     "improved_whiskey_cocktail": 2,
     "irish_coffee": 2,
@@ -491,6 +492,7 @@
     "gin_and_tonic",
     "gin_gin_highball",
     "gin_sour",
+    "grog",
     "hanky_panky",
     "improved_whiskey_cocktail",
     "irish_coffee",
