@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T18:36:17.420Z",
+  "updatedAt": "2026-12-13T21:13:58.988Z",
   "items": [
     {
       "id": "absolut",
@@ -313,8 +313,8 @@
     {
       "id": "tea",
       "name": "Black Tea",
-      "available": false,
-      "confirmed": false,
+      "available": true,
+      "confirmed": true,
       "quantity": null
     },
     {
