@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T23:57:47.403Z",
+  "updatedAt": "2026-12-13T18:35:50.463Z",
   "items": [
     {
       "id": "absolut",
@@ -201,35 +201,35 @@
     {
       "id": "lemon",
       "name": "Lemon",
-      "available": false,
+      "available": true,
       "confirmed": true,
       "quantity": null
     },
     {
       "id": "lime",
       "name": "Lime",
-      "available": false,
+      "available": true,
       "confirmed": true,
       "quantity": null
     },
     {
       "id": "orange",
       "name": "Orange / Orange Juice",
-      "available": false,
+      "available": true,
       "confirmed": true,
       "quantity": null
     },
     {
       "id": "pineapple",
       "name": "Pineapple Juice",
-      "available": false,
-      "confirmed": false,
+      "available": true,
+      "confirmed": true,
       "quantity": null
     },
     {
       "id": "tomato",
       "name": "Tomato Juice",
-      "available": false,
+      "available": true,
       "confirmed": true,
       "quantity": null
     },
