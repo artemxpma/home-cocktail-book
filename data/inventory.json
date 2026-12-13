@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T18:35:53.289Z",
+  "updatedAt": "2026-12-13T18:36:04.296Z",
   "items": [
     {
       "id": "absolut",
@@ -264,14 +264,14 @@
     {
       "id": "tonic",
       "name": "Tonic Water",
-      "available": false,
+      "available": true,
       "confirmed": true,
       "quantity": null
     },
     {
       "id": "soda",
       "name": "Soda Water",
-      "available": false,
+      "available": true,
       "confirmed": true,
       "quantity": null
     },
@@ -285,7 +285,7 @@
     {
       "id": "ginger_ale",
       "name": "Ginger Ale",
-      "available": false,
+      "available": true,
       "confirmed": true,
       "quantity": null
     },
