@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T18:36:06.237Z",
+  "updatedAt": "2026-12-13T18:36:08.238Z",
   "items": [
     {
       "id": "absolut",
@@ -313,8 +313,8 @@
     {
       "id": "cream",
       "name": "Cream",
-      "available": false,
-      "confirmed": false,
+      "available": true,
+      "confirmed": true,
       "quantity": null
     },
     {
