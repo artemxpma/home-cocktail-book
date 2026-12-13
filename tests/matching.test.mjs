@@ -28,6 +28,12 @@ test("catalogue matches the agreed list", () => {
   }
 });
 
+test("the cup shows a cream top only when the drink has cream", async () => {
+  const { glassSVG } = await import("../js/glasses.js");
+  assert.match(glassSVG("cup", "#4a2c1c", { cream: true }), /class="cream"/);
+  assert.doesNotMatch(glassSVG("cup", "#b5651d"), /class="cream"/);
+});
+
 test("only the agreed glassware is used, and each one has a drawing", async () => {
   const { GLASS_IDS } = await import("../js/glasses.js");
   const agreed = ["coupe", "rocks", "highball", "mai_tai", "shot", "mug", "cup", "wine", "pint", "margarita"];
@@ -36,9 +42,11 @@ test("only the agreed glassware is used, and each one has a drawing", async () =
   for (const c of catalogue.cocktails) assert.ok(agreed.includes(c.glass), `${c.id}: ${c.glass}`);
 });
 
-test("three menu categories", () => {
-  assert.deepEqual(catalogue.categories, ["Spirit-Forward", "Highballs", "Desserts"]);
+test("four menu categories", () => {
+  assert.deepEqual(catalogue.categories, ["Spirit-Forward", "Highballs", "Desserts", "Hot Cocktails"]);
   for (const c of catalogue.cocktails) assert.ok(catalogue.categories.includes(c.category), c.id);
+  const hot = catalogue.cocktails.filter((c) => c.category === "Hot Cocktails").map((c) => c.id);
+  assert.deepEqual(hot, ["irish_coffee", "spanish_coffee", "hot_toddy", "grog"]);
 });
 
 test("every inventory item is used by a recipe (mint, saline and egg kept on purpose)", () => {

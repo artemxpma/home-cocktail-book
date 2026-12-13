@@ -132,7 +132,7 @@ function statusChip(c, r, { long = false } = {}) {
 
 function visual(c, size = "card") {
   if (c.image) return `<img class="photo photo-${size}" src="${h(c.image)}" alt="${h(c.name)}" loading="lazy">`;
-  return glassSVG(c.glass, c.color, { pending: c.status === "pending", title: `${c.name}, served in a ${store.catalogue.glasses[c.glass] || "glass"}` });
+  return glassSVG(c.glass, c.color, { pending: c.status === "pending", cream: c.ingredients.some((l) => l.ingredient === "cream"), title: `${c.name}, served in a ${store.catalogue.glasses[c.glass] || "glass"}` });
 }
 
 function counts() {

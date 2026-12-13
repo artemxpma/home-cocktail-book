@@ -51,12 +51,12 @@ const GLASS = {
     extra: '<circle cx="40" cy="56" r="1.4" class="dent"/><circle cx="56" cy="62" r="1.6" class="dent"/><circle cx="46" cy="74" r="1.3" class="dent"/><circle cx="60" cy="84" r="1.5" class="dent"/><circle cx="38" cy="90" r="1.3" class="dent"/><circle cx="52" cy="94" r="1.2" class="dent"/>'
       + '<path d="M36 38 A11 11 0 0 1 54 31 Z" class="lime"/>',
   },
-  // Plain cup and saucer, with a cream top and steam.
+  // Plain cup and saucer with steam; a cream top only for drinks made with cream.
   cup: {
     liquid: "M29 62 L31.4 88 Q32.4 95 40 95 L60 95 Q67.6 95 68.6 88 L71 62 Z",
     outline: "M28 56 L31 88 Q32 97 40 97 L60 97 Q68 97 69 88 L72 56 Z M70.7 64 C84 64 85 84 69.4 85 M16 102 Q50 108 84 102",
-    extra: '<path d="M28.6 58 L71.4 58 L70.8 66 L29.2 66 Z" class="cream"/>'
-      + '<path d="M42 48 C38 43 46 39 42 33 M52 48 C48 43 56 39 52 33" class="steam"/>',
+    cream: '<path d="M28.6 58 L71.4 58 L70.8 66 L29.2 66 Z" class="cream"/>',
+    extra: '<path d="M42 48 C38 43 46 39 42 33 M52 48 C48 43 56 39 52 33" class="steam"/>',
   },
   // Rounded wine glass on a tall stem.
   wine: {
@@ -90,7 +90,7 @@ const safeColor = (c) => (/^#[0-9a-f]{3,8}$/i.test(c || "") ? c : "#c9a45c");
 
 export const GLASS_IDS = Object.keys(GLASS);
 
-export function glassSVG(glass, color, { pending = false, title = "" } = {}) {
+export function glassSVG(glass, color, { pending = false, title = "", cream = false } = {}) {
   const g = GLASS[glass] || GLASS.coupe;
   let fill = "";
   if (!pending) {
@@ -98,7 +98,7 @@ export function glassSVG(glass, color, { pending = false, title = "" } = {}) {
     else fill = `<path d="${g.liquid}" fill="${safeColor(color)}" class="liquid"/>`;
   }
   return `<svg viewBox="0 0 100 120" class="glass glass-${glass}${pending ? " is-pending" : ""}" role="img" aria-label="${title ? title.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]) : "Glass illustration"}">
-    ${fill}${pending ? "" : g.extra || ""}
+    ${fill}${pending ? "" : (cream && g.cream) || ""}${pending ? "" : g.extra || ""}
     <path d="${g.outline}" class="line"/>${g.after || ""}
   </svg>`;
 }
