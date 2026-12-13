@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T18:36:04.296Z",
+  "updatedAt": "2026-12-13T18:36:06.237Z",
   "items": [
     {
       "id": "absolut",
@@ -292,8 +292,8 @@
     {
       "id": "cola",
       "name": "Cola",
-      "available": false,
-      "confirmed": false,
+      "available": true,
+      "confirmed": true,
       "quantity": null
     },
     {
