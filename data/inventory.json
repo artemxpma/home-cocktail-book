@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T21:17:30.547Z",
+  "updatedAt": "2026-12-13T21:17:35.236Z",
   "items": [
     {
       "id": "absolut",
@@ -410,7 +410,7 @@
     }
   ],
   "ratings": {
-    "amaretto_sour": 2,
+    "amaretto_sour": 3,
     "americano": 2,
     "bees_knees": 2,
     "between_the_sheets": 2,
