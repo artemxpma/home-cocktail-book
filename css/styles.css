@@ -173,7 +173,8 @@ main:focus, main:focus-visible { outline: none; }
 .card-visual { display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.18); border-right: 1px solid var(--line); padding: 10px 6px; }
 .card-visual .glass { width: 74px; height: 89px; }
 .card-body { padding: 14px 14px 12px 10px; display: flex; flex-direction: column; min-width: 0; }
-.card .made-badge ~ .card-body .card-cat, .card .made-badge ~ .card-body .card-title { padding-right: 22px; }
+.card .made-badge ~ .card-body .card-cat { padding-right: 48px; }
+.card .made-badge ~ .card-body .card-title { padding-right: 22px; }
 .card-cat { margin: 0; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .card-title { font: 600 22px/1.1 var(--serif); margin: 4px 0 6px; }
 .card-ings { margin: 0 0 12px; font-size: 13px; color: var(--text-2); }
@@ -238,23 +239,27 @@ dialog::backdrop { background: rgba(5, 9, 7, 0.72); backdrop-filter: blur(3px); 
 .recipe-visual .photo-large { border-radius: var(--radius-sm); }
 .recipe-title .display { font-size: clamp(34px, 4.6vw, 48px); }
 .recipe-meta { margin: 10px 0 14px; color: var(--text-2); font-size: 13.5px; }
-/* "Made before" star: a green badge in the card's corner, meant to be spotted first */
+/* Star rating (1–3): a green badge in the card's corner, meant to be spotted first */
 .card { position: relative; }
 .made-badge {
   position: absolute; top: 9px; right: 9px; z-index: 1;
-  width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
-  background: rgba(46,125,79,.16); color: #6fbf8a; font-size: 12px; line-height: 1;
+  min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center;
+  background: rgba(46,125,79,.16); color: #6fbf8a; font-size: 11px; line-height: 1; letter-spacing: 1px;
   border: 1px solid rgba(95,207,138,.3);
 }
 .card.status-missing .made-badge, .card.status-pending .made-badge { filter: none; opacity: 1; }
 .made-mark { color: #6fbf8a; }
 .recipe-status { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.made-toggle { display: inline-flex; align-items: center; gap: 6px; font: 500 12px var(--sans); letter-spacing: 0.04em; color: var(--text-2);
-  background: transparent; border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 12px 3px 10px; min-height: 28px; cursor: pointer; }
-.made-toggle:hover:not(:disabled) { border-color: var(--brass); color: var(--brass-bright); }
-.made-toggle.is-made { color: #8fd4a6; background: rgba(46,125,79,.18); border-color: rgba(95,207,138,.4); }
-.made-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
-.made-icon { font-size: 14px; line-height: 1; }
+.rating { display: inline-flex; align-items: center; gap: 2px; }
+.rating .star { font-size: 22px; line-height: 1; color: var(--muted); }
+.rating .star.on { color: #6fbf8a; }
+.rating button.star { background: transparent; border: 0; padding: 2px 3px; min-width: 32px; min-height: 32px; cursor: pointer; border-radius: 6px; }
+.rating button.star:hover, .rating button.star:focus-visible { color: var(--brass-bright); }
+.rating button.star.on:hover { color: #8fd4a6; }
+.rating:hover button.star:hover ~ button.star.on { color: var(--muted); }
+.rating-clear { margin-left: 6px; font: 500 11px var(--sans); letter-spacing: 0.04em; color: var(--text-2); background: transparent;
+  border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 10px; min-height: 26px; cursor: pointer; }
+.rating-clear:hover { border-color: var(--brass); color: var(--brass-bright); }
 .recipe-desc { margin: 22px 0 0; max-width: 68ch; font: italic 500 18px/1.5 var(--serif); color: var(--text-2); }
 .spec tr.is-garnish .ing a { color: var(--text-2); }
 .banner { margin: 20px 0 0; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13.5px; color: var(--text-2); }

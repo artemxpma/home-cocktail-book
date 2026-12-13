@@ -85,10 +85,13 @@ data/inventory.json   shared availability (written by the app)
 ```json
 { "schemaVersion": 1, "updatedAt": "2026-12-11T21:00:00Z",
   "items": [ { "id": "campari", "name": "Campari", "available": true, "quantity": "half bottle" } ],
-  "made": ["negroni", "daiquiri"] }
+  "ratings": { "negroni": 3, "daiquiri": 2 },
+  "made": ["daiquiri", "negroni"] }
 ```
 
-`made` lists the cocktails you've made before (the ★ on the menu). Stars can be toggled in a recipe when GitHub is connected, and they sync like the inventory.
+`ratings` holds each cocktail's star rating, 1 to 3 (no entry means no stars). Only the admin, meaning whoever is connected with the GitHub token, can set, change or clear a rating, from the stars in a recipe; clicking the current rating again, or **Clear**, removes it. Ratings sync like the inventory. On the menu, the **Rating** filter switches from the grouped menu to one flat list, best rated first.
+
+`made` is the older yes/no star list, still written (as every rated cocktail) so older copies of the site keep working. A file that has `made` but no `ratings` is read as 2 stars for each listed cocktail.
 
 Items also carry a `confirmed` flag, kept so older copies of the site keep working. The app no longer shows it.
 

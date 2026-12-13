@@ -8,6 +8,14 @@ import { GitHubClient, GitHubError, detectPagesRepo } from "./github.js";
 const KEYS = { token: "hcb.token", config: "hcb.config", pending: "hcb.pending" };
 const SAVE_DELAY_MS = 1200;
 const SCHEMA_VERSION = 1;
+export const MAX_RATING = 3;
+// Cocktails starred under the old yes/no "made" mark become this rating.
+const LEGACY_MADE_RATING = 2;
+
+const cleanRating = (n) => {
+  const r = Math.round(Number(n));
+  return Number.isFinite(r) ? Math.min(MAX_RATING, Math.max(0, r)) : 0;
+};
 
 const blankValue = () => ({ available: false, confirmed: false, quantity: null });
 const normQty = (q) => {
@@ -51,9 +59,9 @@ export class Store extends EventTarget {
     };
     this.detected = detected;
 
-    this.snapshot = { values: new Map(), made: new Set(), extras: [], updatedAt: null, sha: null, source: "none", loadedAt: null };
+    this.snapshot = { values: new Map(), ratings: new Map(), extras: [], updatedAt: null, sha: null, source: "none", loadedAt: null };
     this.changes = new Map(); // stock id -> {from, to}
-    this.madeChanges = new Map(); // cocktail id -> {from: bool, to: bool}  ("we've made this" stars)
+    this.ratingChanges = new Map(); // cocktail id -> {from: 0..3, to: 0..3}  (star rating; 0 = none)
     this.remoteMissing = false;
     this.conflict = null; // {items:[{id, mine, theirs}], remote}
     this.sync = { status: "loading", message: "", at: null };
@@ -75,14 +83,16 @@ export class Store extends EventTarget {
 
   get connected() { return this.auth.status === "connected"; }
   get hasToken() { return Boolean(this.#token); }
-  get dirtyCount() { return this.changes.size + this.madeChanges.size; }
+  get dirtyCount() { return this.changes.size + this.ratingChanges.size; }
 
-  /** Has this cocktail been made before (the star)? */
-  isMade(id) {
-    const ch = this.madeChanges.get(id);
-    return ch ? ch.to : this.snapshot.made.has(id);
+  /** Star rating of a cocktail, 0 (none) to 3. */
+  rating(id) {
+    const ch = this.ratingChanges.get(id);
+    return ch ? ch.to : this.snapshot.ratings.get(id) || 0;
   }
-  get madeCount() { return this.catalogue.cocktails.filter((c) => this.isMade(c.id)).length; }
+  get ratedCount() { return this.catalogue.cocktails.filter((c) => this.rating(c.id) > 0).length; }
+  /** Only the admin (connected with a GitHub token that can write) sets ratings. */
+  get canRate() { return this.connected; }
 
   /** Effective value of a stock item (snapshot + local change). */
   value(id) {
@@ -126,11 +136,22 @@ export class Store extends EventTarget {
       }));
     }
     for (const s of this.catalogue.stockItems) if (!values.has(s.id)) values.set(s.id, blankValue());
-    const made = new Set(Array.isArray(doc.made) ? doc.made.filter((x) => typeof x === "string") : []);
-    return { values, made, extras, updatedAt: doc.updatedAt || null };
+    return { values, ratings: this.#parseRatings(doc), extras, updatedAt: doc.updatedAt || null };
   }
 
-  #buildDoc(values, updatedAt, made = this.#effectiveMade()) {
+  /** `ratings` {id: 1..3}; older files only have `made` (yes/no stars), which become 2 stars. */
+  #parseRatings(doc) {
+    const ratings = new Map();
+    if (doc.ratings && typeof doc.ratings === "object" && !Array.isArray(doc.ratings)) {
+      for (const [id, n] of Object.entries(doc.ratings)) { const r = cleanRating(n); if (r) ratings.set(id, r); }
+    } else if (Array.isArray(doc.made)) {
+      for (const id of doc.made) if (typeof id === "string") ratings.set(id, LEGACY_MADE_RATING);
+    }
+    return ratings;
+  }
+
+  #buildDoc(values, updatedAt, ratings = this.#effectiveRatings()) {
+    const ids = [...ratings.keys()].filter((id) => ratings.get(id) > 0).sort();
     return {
       schemaVersion: SCHEMA_VERSION,
       updatedAt,
@@ -138,14 +159,16 @@ export class Store extends EventTarget {
         ...this.catalogue.stockItems.map((s) => ({ id: s.id, name: s.name, ...cleanValue(values.get(s.id)) })),
         ...this.snapshot.extras,
       ],
-      made: [...made].sort(),
+      ratings: Object.fromEntries(ids.map((id) => [id, ratings.get(id)])),
+      // Kept for older copies of the site still open somewhere: they read stars from here.
+      made: ids,
     };
   }
 
-  #effectiveMade() {
-    const made = new Set(this.snapshot.made);
-    for (const [id, ch] of this.madeChanges) { if (ch.to) made.add(id); else made.delete(id); }
-    return made;
+  #effectiveRatings() {
+    const ratings = new Map(this.snapshot.ratings);
+    for (const [id, ch] of this.ratingChanges) { if (ch.to) ratings.set(id, ch.to); else ratings.delete(id); }
+    return ratings;
   }
 
   #effectiveValues() {
@@ -159,17 +182,23 @@ export class Store extends EventTarget {
     if (!this.dirtyCount) { this.local.remove(KEYS.pending); return; }
     const changes = {};
     for (const [id, ch] of this.changes) changes[id] = ch;
-    const made = {};
-    for (const [id, ch] of this.madeChanges) made[id] = ch;
-    this.local.set(KEYS.pending, JSON.stringify({ savedAt: new Date().toISOString(), changes, made }));
+    const ratings = {};
+    for (const [id, ch] of this.ratingChanges) ratings[id] = ch;
+    this.local.set(KEYS.pending, JSON.stringify({ savedAt: new Date().toISOString(), changes, ratings }));
   }
   #restorePending() {
     const data = this.#readJSON(this.local.get(KEYS.pending));
     for (const [id, ch] of Object.entries(data?.changes || {})) {
       if (this.index.stockById.has(id) && ch?.from && ch?.to) this.changes.set(id, { from: cleanValue(ch.from), to: cleanValue(ch.to) });
     }
+    for (const [id, ch] of Object.entries(data?.ratings || {})) {
+      if (this.index.cocktailById.has(id) && ch && "to" in ch) this.ratingChanges.set(id, { from: cleanRating(ch.from), to: cleanRating(ch.to) });
+    }
+    // Unsaved yes/no stars from before ratings existed.
     for (const [id, ch] of Object.entries(data?.made || {})) {
-      if (this.index.cocktailById.has(id) && typeof ch?.to === "boolean") this.madeChanges.set(id, { from: Boolean(ch.from), to: ch.to });
+      if (this.index.cocktailById.has(id) && typeof ch?.to === "boolean") {
+        this.ratingChanges.set(id, { from: ch.from ? LEGACY_MADE_RATING : 0, to: ch.to ? LEGACY_MADE_RATING : 0 });
+      }
     }
   }
 
@@ -179,11 +208,12 @@ export class Store extends EventTarget {
    * - remote unchanged from my base → change kept
    * - remote changed to something else → conflict (never silently overwritten)
    */
-  #rebase(remoteValues, remoteMade = new Set()) {
-    // Stars are yes/no: if the other device set the same value, drop mine; otherwise mine still applies.
-    for (const [id, ch] of this.madeChanges) {
-      if (remoteMade.has(id) === ch.to) this.madeChanges.delete(id);
-      else ch.from = remoteMade.has(id);
+  #rebase(remoteValues, remoteRatings = new Map()) {
+    // Ratings: if the other device set the same value, drop mine; otherwise the latest edit (mine) applies.
+    for (const [id, ch] of this.ratingChanges) {
+      const theirs = remoteRatings.get(id) || 0;
+      if (theirs === ch.to) this.ratingChanges.delete(id);
+      else ch.from = theirs;
     }
     const conflicts = [];
     for (const [id, ch] of this.changes) {
@@ -225,7 +255,7 @@ export class Store extends EventTarget {
 
   #applyRemote(remote) {
     const parsed = this.#parseDoc(remote.doc);
-    const conflicts = this.#rebase(parsed.values, parsed.made);
+    const conflicts = this.#rebase(parsed.values, parsed.ratings);
     this.snapshot = { ...parsed, sha: remote.sha, source: remote.source, loadedAt: new Date() };
     this.remoteMissing = Boolean(remote.missing);
     return conflicts;
@@ -298,7 +328,7 @@ export class Store extends EventTarget {
 
   discardChanges() {
     this.changes.clear();
-    this.madeChanges.clear();
+    this.ratingChanges.clear();
     this.conflict = null;
     this.#persistPending();
     this.#recompute();
@@ -312,26 +342,27 @@ export class Store extends EventTarget {
     this.#saveTimer = setTimeout(() => this.save(), delay);
   }
 
-  #commitMessage(sending, sendingMade = new Map()) {
+  #commitMessage(sending, sendingRatings = new Map()) {
     const parts = [...sending.keys()].map((id) => {
       const s = this.index.stockById.get(id);
       const to = sending.get(id).to;
       return `${s.name}: ${to.available ? "available" : "unavailable"}${to.quantity ? ` (${to.quantity})` : ""}`;
     });
-    for (const [id, ch] of sendingMade) parts.push(`${ch.to ? "★" : "☆"} ${this.index.cocktailById.get(id)?.name || id}`);
+    for (const [id, ch] of sendingRatings) parts.push(`${ch.to ? "★".repeat(ch.to) : "☆"} ${this.index.cocktailById.get(id)?.name || id}`);
     const head = parts.slice(0, 3).join("; ");
     return `Inventory — ${head}${parts.length > 3 ? `; +${parts.length - 3} more` : ""}`;
   }
 
-  /** Star / unstar a cocktail as "made". Only saved when GitHub is connected. */
-  setMade(id, made) {
-    if (!this.index.cocktailById.has(id) || !this.connected) return false;
-    const base = this.snapshot.made.has(id);
-    if (Boolean(made) === base) this.madeChanges.delete(id);
-    else this.madeChanges.set(id, { from: base, to: Boolean(made) });
+  /** Set a cocktail's star rating (0 clears it). Admin only: needs a connected GitHub token. */
+  setRating(id, stars) {
+    if (!this.index.cocktailById.has(id) || !this.canRate) return false;
+    const to = cleanRating(stars);
+    const base = this.snapshot.ratings.get(id) || 0;
+    if (to === base) this.ratingChanges.delete(id);
+    else this.ratingChanges.set(id, { from: base, to });
     this.#persistPending();
     if (!this.#saving && this.sync.status !== "conflict") this.#setSync(this.#idleStatus());
-    this.#emit("made");
+    this.#emit("rating");
     this.scheduleSave();
     return true;
   }
@@ -350,27 +381,27 @@ export class Store extends EventTarget {
     try {
       for (let attempt = 0; attempt < 3; attempt++) {
         const sending = new Map(this.changes);
-        const sendingMade = new Map(this.madeChanges);
+        const sendingRatings = new Map(this.ratingChanges);
         const values = new Map(this.snapshot.values);
         for (const [id, ch] of sending) values.set(id, ch.to);
-        const made = new Set(this.snapshot.made);
-        for (const [id, ch] of sendingMade) { if (ch.to) made.add(id); else made.delete(id); }
-        const doc = this.#buildDoc(values, new Date().toISOString(), made);
+        const ratings = new Map(this.snapshot.ratings);
+        for (const [id, ch] of sendingRatings) { if (ch.to) ratings.set(id, ch.to); else ratings.delete(id); }
+        const doc = this.#buildDoc(values, new Date().toISOString(), ratings);
         try {
-          const msg = sending.size || sendingMade.size ? this.#commitMessage(sending, sendingMade) : "Create inventory file";
+          const msg = sending.size || sendingRatings.size ? this.#commitMessage(sending, sendingRatings) : "Create inventory file";
           const sha = await this.#client().writeJson(doc, this.snapshot.sha, msg);
           // success: promote sent values into the snapshot
-          this.snapshot = { ...this.snapshot, values, made, updatedAt: doc.updatedAt, sha, source: "github", loadedAt: new Date() };
+          this.snapshot = { ...this.snapshot, values, ratings, updatedAt: doc.updatedAt, sha, source: "github", loadedAt: new Date() };
           this.remoteMissing = false;
           for (const [id, ch] of sending) {
             const now = this.changes.get(id);
             if (now === ch) this.changes.delete(id);
             else if (now) now.from = values.get(id); // edited again while saving
           }
-          for (const [id, ch] of sendingMade) {
-            const now = this.madeChanges.get(id);
-            if (now === ch) this.madeChanges.delete(id);
-            else if (now) now.from = made.has(id);
+          for (const [id, ch] of sendingRatings) {
+            const now = this.ratingChanges.get(id);
+            if (now === ch) this.ratingChanges.delete(id);
+            else if (now) now.from = ratings.get(id) || 0;
           }
           ok = true;
           break;
@@ -529,12 +560,13 @@ export class Store extends EventTarget {
       const next = cleanValue({ ...before, ...patch });
       if (!sameValue(before, next)) { this.#forceValue(id, next); report.changed++; }
     }
-    if (Array.isArray(json?.made)) {
-      const want = new Set(json.made);
+    if (Array.isArray(json?.made) || (json?.ratings && typeof json.ratings === "object")) {
+      const want = this.#parseRatings(json);
       for (const c of this.catalogue.cocktails) {
-        const base = this.snapshot.made.has(c.id);
-        if (want.has(c.id) === base) this.madeChanges.delete(c.id);
-        else this.madeChanges.set(c.id, { from: base, to: want.has(c.id) });
+        const base = this.snapshot.ratings.get(c.id) || 0;
+        const to = want.get(c.id) || 0;
+        if (to === base) this.ratingChanges.delete(c.id);
+        else this.ratingChanges.set(c.id, { from: base, to });
       }
     }
     if (!report.recognised) throw new Error("No items in this file match the inventory.");

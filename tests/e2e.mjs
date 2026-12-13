@@ -139,16 +139,49 @@ await step("quantity field saves", async () => {
   assert.equal(gh.read(PATH).items.find((i) => i.id === "campari").quantity, "half bottle");
 });
 
-await step("made star: toggle in recipe when connected, saved to GitHub, shown on the card", async () => {
+await step("rating: admin sets stars in the recipe, saved to GitHub, shown on the card", async () => {
   await page.goto(BASE + "#/cocktail/mojito");
-  await page.waitForSelector("#recipeDialog[open] #madeToggle");
-  assert.equal(await page.isDisabled("#madeToggle"), false);
-  await page.click("#madeToggle");
+  await page.waitForSelector('#recipeDialog[open] [data-rate="3"]');
+  await page.click('#recipeDialog [data-rate="3"]');
   await page.waitForFunction(() => document.querySelector("#syncPill").dataset.status === "saved", null, { timeout: 8000 });
-  assert.ok(gh.read(PATH).made.includes("mojito"));
+  assert.equal(gh.read(PATH).ratings.mojito, 3);
+  await page.screenshot({ path: `${OUT}/rating-recipe.png` });
+  await page.click('#recipeDialog button.star[data-rate="1"]');
+  await page.waitForFunction(() => document.querySelector("#syncPill").dataset.status === "saved", null, { timeout: 8000 });
+  await page.waitForTimeout(300);
+  assert.equal(gh.read(PATH).ratings.mojito, 1);
+  await page.click('#recipeDialog [data-rate="2"]');
+  await page.waitForFunction(() => document.querySelector("#syncPill").dataset.status === "saved", null, { timeout: 8000 });
+  await page.waitForTimeout(300);
+  assert.equal(gh.read(PATH).ratings.mojito, 2);
+  await page.keyboard.press("Escape");
+  // martini: rate, then clear
+  await page.goto(BASE + "#/cocktail/martini");
+  await page.waitForSelector('#recipeDialog[open] [data-rate="3"]');
+  await page.click('#recipeDialog [data-rate="3"]');
+  await page.waitForFunction(() => document.querySelector("#syncPill").dataset.status === "saved", null, { timeout: 8000 });
+  await page.waitForTimeout(300);
+  assert.equal(gh.read(PATH).ratings.martini, 3);
+  await page.click("#recipeDialog .rating-clear");
+  await page.waitForFunction(() => document.querySelector("#syncPill").dataset.status === "saved", null, { timeout: 8000 });
+  await page.waitForTimeout(300);
+  assert.equal(gh.read(PATH).ratings.martini, undefined);
   await page.keyboard.press("Escape");
   await page.goto(BASE + "#/menu");
   await page.waitForSelector('a[href="#/cocktail/mojito"] .made-badge');
+  assert.equal(await page.textContent('a[href="#/cocktail/mojito"] .made-badge'), "★★");
+});
+
+await step("rating filter: flat list without category groups", async () => {
+  await page.selectOption("#menuRating", "rated");
+  await page.waitForSelector(".menu-section-flat");
+  assert.equal(await page.locator(".menu-section").count(), 1);
+  assert.deepEqual(await page.$$eval(".menu-section-flat .card", (as) => as.map((a) => a.getAttribute("href"))), ["#/cocktail/mojito"]);
+  await page.screenshot({ path: `${OUT}/rating-filter.png` });
+  await page.selectOption("#menuRating", "0");
+  assert.ok(await page.locator(".menu-section-flat .card").count() > 50);
+  await page.selectOption("#menuRating", "all");
+  assert.ok(await page.locator(".menu-section").count() > 2, "groups are back");
   await page.goto(BASE + "#/inventory");
   await page.waitForSelector('[data-toggle="lime"]');
 });
@@ -219,10 +252,14 @@ await step("disconnect removes the token", async () => {
   assert.match(await page.locator("#connStatus").textContent(), /Not connected/);
 });
 
-await step("without a token the star can't be toggled", async () => {
+await step("without a token ratings are read-only", async () => {
+  await page.goto(BASE + "#/cocktail/mojito");
+  await page.waitForSelector("#recipeDialog[open] #ratingStars.rating-readonly");
+  assert.equal(await page.locator("#recipeDialog [data-rate]").count(), 0);
+  await page.keyboard.press("Escape");
   await page.goto(BASE + "#/cocktail/negroni");
-  await page.waitForSelector("#recipeDialog[open] #madeToggle");
-  assert.equal(await page.isDisabled("#madeToggle"), true);
+  await page.waitForSelector("#recipeDialog[open] .recipe-status");
+  assert.equal(await page.locator("#recipeDialog [data-rate]").count(), 0);
   await page.keyboard.press("Escape");
 });
 

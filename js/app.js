@@ -1,5 +1,5 @@
 // UI layer: routing, rendering and event wiring. All state lives in Store.
-import { Store } from "./store.js";
+import { Store, MAX_RATING } from "./store.js";
 import { glassSVG } from "./glasses.js";
 import { mainIngredients, cocktailMatchesQuery, unlockRanking, formatAmount, normalizeName } from "./matching.js";
 
@@ -10,12 +10,14 @@ const h = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<"
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const time = (d) => (d ? new Date(d).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—");
 const dateTime = (d) => (d ? new Date(d).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—");
+const stars = (n) => "★".repeat(n);
+const starsLabel = (n) => (n ? `${n} star${n === 1 ? "" : "s"}` : "No stars");
 const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 
 let store;
 const ui = {
   view: null,
-  menu: { q: "", category: "all" },
+  menu: { q: "", category: "all", rating: "all" },
   inventory: { q: "", category: "all", show: "all" },
   importMessage: "",
 };
@@ -162,28 +164,61 @@ function renderMenu(main) {
       <label class="field field-select"><span class="sr-only">Category</span>
         <select id="menuCategory"><option value="all">All categories</option>
           ${cats.map((c) => `<option ${ui.menu.category === c ? "selected" : ""}>${h(c)}</option>`).join("")}</select></label>
+      <label class="field field-select field-rating"><span class="sr-only">Rating</span>
+        <select id="menuRating">
+          ${RATING_FILTERS.map(([v, l]) => `<option value="${v}" ${ui.menu.rating === v ? "selected" : ""}>${h(l)}</option>`).join("")}
+        </select></label>
     </div>
     <div id="menuList" class="menu-list"></div>
   </section>`;
   $("#menuSearch").addEventListener("input", debounce((e) => { ui.menu.q = e.target.value; updateMenu(); }, 120));
   $("#menuCategory").addEventListener("change", (e) => { ui.menu.category = e.target.value; updateMenu(); });
+  $("#menuRating").addEventListener("change", (e) => { ui.menu.rating = e.target.value; updateMenu(); });
   updateMenu();
+}
+
+// "all" keeps the usual grouped menu; any other choice shows one flat list.
+const RATING_FILTERS = [
+  ["all", "Any rating"],
+  ["rated", "Rated, best first"],
+  ...Array.from({ length: MAX_RATING }, (_, i) => MAX_RATING - i).map((n) => [String(n), `${stars(n)} ${starsLabel(n).toLowerCase()}`]),
+  ["0", "No stars"],
+];
+function ratingMatches(c, filter) {
+  const r = store.rating(c.id);
+  if (filter === "all") return true;
+  if (filter === "rated") return r > 0;
+  return r === Number(filter);
 }
 
 function updateMenu() {
   const list = $("#menuList");
   if (!list) return;
   const n = counts();
-  $("#menuSummary").innerHTML = `<span class="big">${n.available}</span> of ${n.available + n.missing} cocktails ready to make with what's on the shelf · <span class="made-mark">★</span> ${store.madeCount} made${n.pending ? ` · ${n.pending} recipes to confirm` : ""}`;
-  const { q, category } = ui.menu;
+  $("#menuSummary").innerHTML = `<span class="big">${n.available}</span> of ${n.available + n.missing} cocktails ready to make with what's on the shelf · <span class="made-mark">★</span> ${store.ratedCount} rated${n.pending ? ` · ${n.pending} recipes to confirm` : ""}`;
+  const { q, category, rating } = ui.menu;
   const catOrder = new Map(store.catalogue.categories.map((c, i) => [c, i]));
+  const pos = new Map(store.catalogue.cocktails.map((c, i) => [c.id, i]));
   const matches = store.catalogue.cocktails.filter((c) =>
-    (category === "all" || c.category === category) && cocktailMatchesQuery(c, q, store.index));
+    (category === "all" || c.category === category) && ratingMatches(c, rating) && cocktailMatchesQuery(c, q, store.index));
   const section = (title, items, extraClass = "") => `<section class="menu-section ${extraClass}">
       <header class="section-head"><h2>${h(title)}</h2><span class="rule" aria-hidden="true"></span><span class="count">${items.length}</span></header>
       <div class="cards">${items.map((c) => card(c)).join("")}</div></section>`;
 
   let html = "";
+  if (rating !== "all") {
+    // Filtering by rating: no groups, one flat list. Best rated first, then ready to make, then menu order.
+    const ready = (c) => (store.results.get(c.id).status === "available" ? 0 : 1);
+    const flat = [...matches].sort((a, b) => store.rating(b.id) - store.rating(a.id) || ready(a) - ready(b)
+      || catOrder.get(a.category) - catOrder.get(b.category) || pos.get(a.id) - pos.get(b.id));
+    const title = RATING_FILTERS.find(([v]) => v === rating)?.[1] || "Rated";
+    list.innerHTML = flat.length
+      ? `<section class="menu-section menu-section-flat"><header class="section-head"><h2>${h(title)}</h2><span class="rule" aria-hidden="true"></span><span class="count">${flat.length}</span></header>
+        <div class="cards">${flat.map((c) => card(c)).join("")}</div></section>`
+      : emptyMenu();
+    wireClearMenu();
+    return;
+  }
   // Ready to make: grouped by category, on top.
   for (const cat of store.catalogue.categories) {
     const items = matches.filter((c) => c.category === cat && store.results.get(c.id).status === "available");
@@ -191,20 +226,24 @@ function updateMenu() {
   }
   // Not makeable right now (missing ingredients, then recipes still to record): greyed, at the bottom.
   // Same order as the menu above: by category, then family, so similar drinks stay together.
-  const pos = new Map(store.catalogue.cocktails.map((c, i) => [c.id, i]));
   const unavailable = matches
     .filter((c) => store.results.get(c.id).status !== "available")
     .sort((a, b) => catOrder.get(a.category) - catOrder.get(b.category) || pos.get(a.id) - pos.get(b.id));
   if (unavailable.length) html += section("Not available right now", unavailable, "menu-section-unavailable");
-  list.innerHTML = html || `<p class="empty">No cocktails match. <button type="button" class="link" id="clearMenu">Clear filters</button></p>`;
-  $("#clearMenu")?.addEventListener("click", () => { Object.assign(ui.menu, { q: "", category: "all" }); renderMenu($("#main")); });
+  list.innerHTML = html || emptyMenu();
+  wireClearMenu();
+}
+
+const emptyMenu = () => `<p class="empty">No cocktails match. <button type="button" class="link" id="clearMenu">Clear filters</button></p>`;
+function wireClearMenu() {
+  $("#clearMenu")?.addEventListener("click", () => { Object.assign(ui.menu, { q: "", category: "all", rating: "all" }); renderMenu($("#main")); });
 }
 
 function card(c, note = "") {
   const r = store.results.get(c.id);
   const mains = c.status === "pending" ? ["Recipe not yet recorded"] : mainIngredients(c, store.index);
   return `<a class="card status-${r.status}" href="#/cocktail/${h(c.id)}">
-    ${store.isMade(c.id) ? `<span class="made-badge" title="Made before" aria-label="Made before">★</span>` : ""}
+    ${store.rating(c.id) ? `<span class="made-badge rating-${store.rating(c.id)}" title="${starsLabel(store.rating(c.id))}" aria-label="${starsLabel(store.rating(c.id))}">${stars(store.rating(c.id))}</span>` : ""}
     <div class="card-visual">${visual(c)}</div>
     <div class="card-body">
       <p class="card-cat">${h(c.category)}${note ? ` <span class="tag-opt">${h(note)}</span>` : ""}</p>
@@ -252,9 +291,7 @@ function refreshRecipe() {
         <h2 id="recipeTitle" class="display">${h(c.name)}</h2>
         <p class="recipe-meta">${meta}</p>
         <div class="recipe-status">${statusChip(c, r, { long: true })}
-          <button type="button" class="made-toggle${store.isMade(c.id) ? " is-made" : ""}" id="madeToggle" aria-pressed="${store.isMade(c.id)}"
-            ${store.connected ? "" : `disabled title="Connect GitHub in Settings to mark cocktails as made"`}>
-            <span class="made-icon" aria-hidden="true">${store.isMade(c.id) ? "★" : "☆"}</span>${store.isMade(c.id) ? "Made it" : "Mark as made"}</button>
+          ${ratingControl(c)}
         </div>
       </div>
     </header>
@@ -282,10 +319,26 @@ function refreshRecipe() {
       </section>
     </div>` : ""}
   </article>`;
-  $("#madeToggle")?.addEventListener("click", () => {
-    const made = !store.isMade(c.id);
-    if (store.setMade(c.id, made)) toast(made ? `★ ${c.name} marked as made.` : `${c.name} unmarked.`);
-  });
+  $$("[data-rate]", dlg).forEach((b) => b.addEventListener("click", () => {
+    const n = Number(b.dataset.rate);
+    // Clicking the current rating again removes it.
+    const next = n === store.rating(c.id) ? 0 : n;
+    if (store.setRating(c.id, next)) toast(next ? `${stars(next)} ${c.name}: ${starsLabel(next).toLowerCase()}.` : `${c.name}: rating removed.`);
+  }));
+}
+
+/** Star rating in the recipe: buttons for the admin, read-only stars for everyone else. */
+function ratingControl(c) {
+  const r = store.rating(c.id);
+  if (!store.canRate) {
+    if (!r) return "";
+    return `<span class="rating rating-readonly" id="ratingStars" title="${starsLabel(r)}" aria-label="Rating: ${starsLabel(r)}">${
+      Array.from({ length: MAX_RATING }, (_, i) => `<span class="star${i < r ? " on" : ""}" aria-hidden="true">${i < r ? "★" : "☆"}</span>`).join("")}</span>`;
+  }
+  return `<span class="rating" id="ratingStars" role="group" aria-label="Rating: ${starsLabel(r)}">${
+    Array.from({ length: MAX_RATING }, (_, i) => i + 1).map((n) => `<button type="button" class="star${n <= r ? " on" : ""}" data-rate="${n}"
+      aria-pressed="${n === r}" title="${n === r ? "Remove rating" : starsLabel(n)}" aria-label="${n === r ? `Remove rating (${starsLabel(n).toLowerCase()})` : starsLabel(n)}">${n <= r ? "★" : "☆"}</button>`).join("")}${
+    r ? `<button type="button" class="rating-clear" data-rate="${r}" title="Remove rating">Clear</button>` : ""}</span>`;
 }
 
 // ------------------------------------------------------------------ INVENTORY

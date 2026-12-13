@@ -208,26 +208,56 @@ test("retired inventory items are dropped from the file on the next save", async
   assert.ok(!ids.includes("agave_syrup"));
 });
 
-test("made stars: only with a token, saved to GitHub, survive reload, merge with other devices", async () => {
+test("ratings: admin only, 0–3 stars, saved to GitHub, survive reload, merge with other devices", async () => {
   const { store, gh } = setup();
   await store.load();
-  assert.equal(store.setMade("negroni", true), false, "read-only: cannot star");
+  assert.equal(store.canRate, false);
+  assert.equal(store.setRating("negroni", 3), false, "read-only: cannot rate");
+  assert.equal(store.rating("negroni"), 0);
   await store.connect(gh.token);
-  assert.equal(store.isMade("negroni"), false);
-  assert.equal(store.setMade("negroni", true), true);
-  assert.equal(store.isMade("negroni"), true);
+  assert.equal(store.canRate, true);
+  assert.equal(store.setRating("negroni", 3), true);
+  assert.equal(store.rating("negroni"), 3);
   assert.equal(store.dirtyCount, 1);
   assert.equal(await store.save(), true);
-  assert.deepEqual(gh.read(PATH).made, ["negroni"]);
-  // another device stars a different cocktail; ours still merges cleanly
-  gh.externalWrite(PATH, (doc) => { doc.made = [...doc.made, "mojito"].sort(); });
-  store.setMade("daiquiri", true);
-  store.setMade("negroni", false);
+  assert.deepEqual(gh.read(PATH).ratings, { negroni: 3 });
+  assert.deepEqual(gh.read(PATH).made, ["negroni"], "legacy list kept for older copies of the site");
+  // out-of-range values are clamped
+  store.setRating("martini", 7);
+  assert.equal(store.rating("martini"), 3);
+  store.setRating("martini", 0);
+  assert.equal(store.dirtyCount, 0);
+  // another device rates a different cocktail; ours still merges cleanly
+  gh.externalWrite(PATH, (doc) => { doc.ratings = { ...doc.ratings, mojito: 1 }; });
+  store.setRating("daiquiri", 2);
+  store.setRating("negroni", 0);
   assert.equal(await store.save(), true);
-  assert.deepEqual(gh.read(PATH).made, ["daiquiri", "mojito"]);
-  // a fresh session sees the stars
+  assert.deepEqual(gh.read(PATH).ratings, { daiquiri: 2, mojito: 1 });
+  // a fresh session sees the ratings
   const other = setup({ files: { [PATH]: JSON.stringify(gh.read(PATH)) } });
   await other.store.connect(other.gh.token);
-  assert.equal(other.store.isMade("mojito"), true);
-  assert.equal(other.store.isMade("negroni"), false);
+  assert.equal(other.store.rating("mojito"), 1);
+  assert.equal(other.store.rating("daiquiri"), 2);
+  assert.equal(other.store.rating("negroni"), 0);
+});
+
+test("old yes/no stars become 2-star ratings; everything else has none", async () => {
+  const legacy = JSON.parse(defaultInventory);
+  legacy.made = ["negroni", "martini"];
+  const { store, gh } = setup({ files: { [PATH]: JSON.stringify(legacy) } });
+  await store.connect(gh.token);
+  assert.equal(store.rating("negroni"), 2);
+  assert.equal(store.rating("martini"), 2);
+  assert.equal(store.rating("mojito"), 0);
+  assert.equal(store.ratedCount, 2);
+  store.setRating("martini", 0);
+  assert.equal(await store.save(), true);
+  assert.deepEqual(gh.read(PATH).ratings, { negroni: 2 });
+  // Once `ratings` exists it wins over `made`.
+  gh.externalWrite(PATH, (doc) => { doc.made = ["negroni", "martini", "mojito"]; });
+  const other = setup({ files: { [PATH]: JSON.stringify(gh.read(PATH)) } });
+  await other.store.load();
+  await other.store.connect(other.gh.token);
+  assert.equal(other.store.rating("mojito"), 0);
+  assert.equal(other.store.rating("negroni"), 2);
 });
