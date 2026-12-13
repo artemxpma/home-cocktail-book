@@ -16,7 +16,8 @@
     "mug": "Moscow Mule copper mug",
     "cup": "Cup",
     "wine": "Wine glass",
-    "pint": "Pint glass (nonic)"
+    "pint": "Pint glass (nonic)",
+    "margarita": "Margarita glass"
   },
   "excluded": [
     "Mary Pickford"
@@ -2719,7 +2720,7 @@
       "id": "margarita",
       "name": "Margarita",
       "category": "Spirit-Forward",
-      "glass": "coupe",
+      "glass": "margarita",
       "technique": "Shaken",
       "ice": "",
       "color": "#dfe3a1",
@@ -2752,9 +2753,9 @@
         }
       ],
       "method": [
-        "Salt half the rim of a chilled coupe (optional).",
+        "Salt half the rim of a chilled margarita glass (optional).",
         "Shake all ingredients with ice.",
-        "Double-strain into the coupe, or over fresh ice in a rocks glass."
+        "Double-strain into the margarita glass, or over fresh ice in a rocks glass."
       ],
       "notes": "",
       "image": null,

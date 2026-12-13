@@ -30,7 +30,7 @@ test("catalogue matches the agreed list", () => {
 
 test("only the agreed glassware is used, and each one has a drawing", async () => {
   const { GLASS_IDS } = await import("../js/glasses.js");
-  const agreed = ["coupe", "rocks", "highball", "mai_tai", "shot", "mug", "cup", "wine", "pint"];
+  const agreed = ["coupe", "rocks", "highball", "mai_tai", "shot", "mug", "cup", "wine", "pint", "margarita"];
   assert.deepEqual(Object.keys(catalogue.glasses), agreed);
   assert.deepEqual(GLASS_IDS, agreed);
   for (const c of catalogue.cocktails) assert.ok(agreed.includes(c.glass), `${c.id}: ${c.glass}`);

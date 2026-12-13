@@ -74,6 +74,16 @@ const GLASS = {
       + '<path d="M26 30.6 L74 30.6" class="salt"/>'
       + '<path d="M63 31 A10 10 0 0 1 79 25 Z" class="lime"/>',
   },
+  // Margarita glass: wide flared brim over a small lower bowl ("upside-down sombrero"),
+  // half-salted rim and a lime wheel.
+  margarita: {
+    liquid: "M15.6 34 C19 40 28 43.5 38.2 45.4 C36.6 53.6 41.6 58.6 50 59 C58.4 58.6 63.4 53.6 61.8 45.4 C72 43.5 81 40 84.4 34 Z",
+    outline: "M12 27 C14 38 26 43 36 45 C34 55 40 61.5 50 62 C60 61.5 66 55 64 45 C74 43 86 38 88 27 Z M50 62 L50 101",
+    after: foot(104),
+    extra: '<path d="M12.5 27.6 L50 27.6" class="salt"/>'
+      + '<circle cx="80" cy="21" r="7.5" class="lime"/>'
+      + '<path d="M80 14.5 L80 27.5 M73.5 21 L86.5 21 M75.4 16.4 L84.6 25.6 M84.6 16.4 L75.4 25.6" class="lime-spokes"/>',
+  },
 };
 
 const safeColor = (c) => (/^#[0-9a-f]{3,8}$/i.test(c || "") ? c : "#c9a45c");

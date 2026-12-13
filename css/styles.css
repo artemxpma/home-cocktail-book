@@ -216,6 +216,7 @@ main:focus, main:focus-visible { outline: none; }
 .glass .straw { fill: none; stroke: #d9534f; stroke-width: 2.2; stroke-linecap: round; }
 .glass .dent { fill: rgba(255,220,180,.35); }
 .glass .lime { fill: #9cbf4a; stroke: #d6e8a8; stroke-width: 0.8; opacity: 0.9; }
+.glass .lime-spokes { fill: none; stroke: #d6e8a8; stroke-width: 0.8; stroke-linecap: round; }
 .glass .mint { fill: #4f8f4a; opacity: 0.9; }
 .glass .steam { fill: none; stroke: rgba(236,229,211,.35); stroke-width: 1.3; stroke-linecap: round; }
 .glass.is-pending .line { stroke: var(--muted); stroke-dasharray: 3 3; }
