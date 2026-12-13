@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T18:36:08.238Z",
+  "updatedAt": "2026-12-13T18:36:17.420Z",
   "items": [
     {
       "id": "absolut",
@@ -320,7 +320,7 @@
     {
       "id": "egg",
       "name": "Eggs / Egg White",
-      "available": false,
+      "available": true,
       "confirmed": true,
       "quantity": null
     },
